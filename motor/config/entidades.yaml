@@ -27,6 +27,7 @@ umbrales:
 textos:
   hora_estimada: "Hora estimada"
   hora_por_confirmar: "Hora por confirmar"
+  hora_segun_guia: "Hora estimada · según la guía de TV"
   rival_por_decidir: "Rival por decidir"
 
 normalizacion:

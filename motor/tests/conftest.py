@@ -47,6 +47,11 @@ def resultado(cfg, proveedor, ahora):
 
 
 @pytest.fixture(scope="session")
+def estados_fuente(resultado):
+    return resultado[1]
+
+
+@pytest.fixture(scope="session")
 def eventos(resultado):
     return resultado[0]
 

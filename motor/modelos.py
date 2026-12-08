@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, field_serializer, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator
 
 SCHEMA_VERSION = "1.0"
 ZONA = "Europe/Madrid"
@@ -71,6 +71,8 @@ class Evento(_Base):
     broadcasts: list[Emision] = []
     sources: list[str]
     last_updated_utc: datetime
+    # Interno (no se publica): la hora la garantiza una fuente oficial o una excepción manual
+    hora_oficial: bool = Field(default=False, exclude=True)
 
     @field_validator("start_time_utc", "last_updated_utc")
     @classmethod
@@ -89,6 +91,8 @@ class EstadoFuente(_Base):
     error: Optional[str] = None
     aviso: Optional[str] = None
     epg_generated: Optional[datetime] = None
+    # Horas corregidas (o discrepancias sin cambio) según la guía de TV; solo la fuente epg_doblem
+    correcciones: list[dict] = []
 
     @field_serializer("last_ok_utc", "epg_generated")
     def _ser(self, v: Optional[datetime]) -> Optional[str]:

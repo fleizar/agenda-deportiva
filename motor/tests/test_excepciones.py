@@ -72,7 +72,7 @@ def test_correccion_de_hora(cfg, eventos):
         {"entidad": "alaves", "fecha": "2026-12-12", "rival": "Levante", "hora": "16:15", "motivo": "prueba"}]})
     assert excepciones.aplicar_correcciones(cfg2, [ev]) == 1
     assert ev.start_time_utc == datetime(2026, 12, 12, 15, 15, tzinfo=UTC)
-    assert ev.time_status == "confirmed" and "excepciones" in ev.sources
+    assert ev.time_status == "confirmed" and "excepciones" in ev.sources and ev.hora_oficial
 
 
 def test_correccion_sin_partido_no_hace_nada(cfg, eventos):

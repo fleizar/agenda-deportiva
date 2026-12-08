@@ -139,6 +139,8 @@ def construir_evento(cfg: Config, grupo: Grupo, ahora: datetime, avisos: list[st
         broadcasts=emisiones or estimadas,
         sources=sorted({p.fuente for p in grupo.partidos} | ({"derechos"} if estimadas else set())),
         last_updated_utc=ahora,
+        hora_oficial=any(p.fuente == "excepciones" or (p.fuente in ("espn", "euroliga") and p.hora_oficial)
+                         for p in grupo.partidos),
     )
 
 

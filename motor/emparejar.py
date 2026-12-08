@@ -214,20 +214,68 @@ def buscar(cfg: Config, eventos: list[Evento], programas: list[Programa]) -> lis
     return encontradas
 
 
-def discrepancias_de_hora(cfg: Config, eventos: list[Evento], programas: list[Programa]) -> list[tuple[Evento, Programa]]:
-    """Emisiones «DIRECTO» del mismo partido el mismo día pero fuera de la ventana: la guía del operador
-    y el calendario no coinciden en la hora. No se corrige nada (la guía empieza antes del partido y la
-    hora real no se deduce de ella); se avisa para revisarlo o fijarlo en `excepciones.yaml`."""
-    encontradas = []
-    for programa, an in _preparar(cfg, programas):
-        if an is None or not an.directo:
+@dataclass(frozen=True)
+class CorreccionHora:
+    evento_id: str
+    canales: tuple[str, ...]          # canales de la guía que emiten el partido en directo
+    hora_calendario: datetime
+    hora_guia: datetime               # inicio de la emisión
+    hora_nueva: datetime              # inicio redondeado al cuarto de hora siguiente
+    aplicada: bool
+    motivo: str = ""                  # por qué no se aplicó
+
+
+def cuarto_de_hora_siguiente(valor: datetime) -> datetime:
+    """12:21 -> 12:30; 12:30 -> 12:30; 12:31 -> 12:45."""
+    base = valor.replace(second=0, microsecond=0)
+    resto = base.minute % 15
+    if resto == 0 and valor == base:
+        return base
+    return base + timedelta(minutes=15 - resto)
+
+
+_TOLERANCIA_EMISIONES = timedelta(minutes=30)
+
+
+def corregir_horas(cfg: Config, eventos: list[Evento], programas: list[Programa]) -> list[CorreccionHora]:
+    """Si la guía emite en directo el partido otro rato del mismo día, manda la guía (PLAN.md, regla de la hora).
+
+    Condiciones: emisión de la lista blanca con la entidad y el rival en el título, «DIRECTO», categoría del
+    deporte correcto, mismo día de Madrid que el calendario y fuera de la ventana de -25/+15 min. Las
+    reposiciones (sin «DIRECTO»), las previas, los resúmenes y las emisiones de otro día no mueven nada. La hora
+    nueva es el inicio de la emisión redondeado al cuarto de hora siguiente y sale `estimated`. Una hora oficial
+    (Euroliga, ESPN con `timeValid`, excepciones.yaml) no se toca: solo se registra la discrepancia.
+    """
+    preparados = [(p, a) for p, a in _preparar(cfg, programas) if a is not None and a.directo]
+    resultado: list[CorreccionHora] = []
+    for ev in eventos:
+        if ev.time_status == "tbd":
             continue
-        for ev in eventos:
-            if (ev.time_status != "tbd" and not en_ventana(cfg, ev, programa)
-                    and utc_a_madrid_fecha(programa.inicio_utc) == utc_a_madrid_fecha(ev.start_time_utc)
-                    and any(coincide(cfg, ev, programa, an, cfg.entidad(i)) for i in ev.entity_ids)):
-                encontradas.append((ev, programa))
-    return encontradas
+        dia = utc_a_madrid_fecha(ev.start_time_utc)
+        candidatas = [p for p, a in preparados
+                      if utc_a_madrid_fecha(p.inicio_utc) == dia and not en_ventana(cfg, ev, p)
+                      and any(coincide(cfg, ev, p, a, cfg.entidad(i)) for i in ev.entity_ids)]
+        if not candidatas:
+            continue
+        en_hora = any(en_ventana(cfg, ev, p) and any(coincide(cfg, ev, p, a, cfg.entidad(i)) for i in ev.entity_ids)
+                      for p, a in preparados)
+        inicio = min(p.inicio_utc for p in candidatas)
+        nueva = cuarto_de_hora_siguiente(inicio)
+        canales = tuple(sorted({p.canal_id for p in candidatas}))
+        motivo = ""
+        if en_hora:
+            motivo = "otra emisión en directo coincide con la hora del calendario"
+        elif max(p.inicio_utc for p in candidatas) - inicio > _TOLERANCIA_EMISIONES:
+            motivo = "las emisiones en directo no coinciden entre sí"
+        elif ev.hora_oficial:
+            motivo = "la hora la confirma una fuente oficial"
+        c = CorreccionHora(ev.id, canales, ev.start_time_utc, inicio, nueva, aplicada=not motivo, motivo=motivo)
+        if c.aplicada:
+            ev.start_time_utc = nueva
+            ev.time_status, ev.time_note = "estimated", cfg.textos["hora_segun_guia"]
+            ev.sources = sorted(set(ev.sources) | {candidatas[0].fuente})
+        resultado.append(c)
+    return resultado
 
 
 def _retransmisiones(cfg: Config, ev: Evento, programas: list[Programa], canales: list[str]) -> list[Programa]:

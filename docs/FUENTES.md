@@ -456,3 +456,7 @@ Aprobadas por el usuario el 8/12/2026 y trasladadas a `docs/PLAN.md` (regla de f
 - **Etiquetas de futbolenlatv.** `DAZN (Ver en directo)` es un canal genérico (`dazn`): se descarta si el partido ya tiene un canal concreto de DAZN. `M+ #Vamos Bar` y `LaLiga TV Bar/M3` son bares y se ignoran. Una etiqueta que no esté en `canales.yaml` se conserva como «desconocida» y aparece en `sources.futbolenlatv.aviso`.
 - **tdtchannels** queda configurado (`canales.yaml › epg.respaldo`, modo `solo_si_doblem_falla`, solo canales en abierto: ETB1, ETB1 ON, ETB2, ETB2 ON, TVG2, Teledeporte). No se ha probado en red; la prueba usa un fragmento con el formato documentado en el apartado 4. epgshare01 y open-epg siguen sin usarse.
 - **Sin caché de la EPG todavía.** `ProveedorRed.abrir` descarga los 8 MB cada ejecución en un fichero temporal. `If-None-Match` / `If-Modified-Since` necesitan guardar el `ETag` entre ejecuciones y llegan con la rama `datos` (fase 3).
+
+## Decisiones tomadas tras la fase 2
+
+- **La guía de TV corrige la hora del calendario** cuando emite el partido en directo otro rato del mismo día (regla completa en `docs/PLAN.md`, «La guía de TV corrige la hora», código en `motor/emparejar.py › corregir_horas`). Caso real: Básquet Coruña - Baskonia (13/12) pasa de 17:00 (futbolenlatv) a 12:30 de Madrid (11:30Z), `estimated`, con DAZN Baloncesto 2 y M+ Vamos confirmados. La hora oficial (Euroliga, ESPN `timeValid=true`, `excepciones.yaml`) manda sobre la guía. Sustituye al aviso que se registraba en la fase 2 sin corregir nada.

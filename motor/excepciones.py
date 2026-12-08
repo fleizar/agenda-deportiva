@@ -94,7 +94,7 @@ def aplicar_correcciones(cfg: Config, eventos: list[Evento]) -> int:
             log.warning("Corrección sin partido: %s %s %s", fila["entidad"], fila["fecha"], fila["rival"])
             continue
         ev.start_time_utc = madrid_a_utc(_fecha(fila["fecha"]), _hora(fila["hora"]))
-        ev.time_status, ev.time_note = "confirmed", None
+        ev.time_status, ev.time_note, ev.hora_oficial = "confirmed", None, True
         ev.sources = sorted(set(ev.sources) | {FUENTE})
         n += 1
     return n
