@@ -1,0 +1,49 @@
+name: Árbol de picons_dobleM (fase 3b)
+
+# Solo manual. Lista las rutas de iconos del repositorio público davidmuma/picons_dobleM con la API de GitHub
+# (desde Actions sí está habilitada) y deja solo la lista de rutas en la rama `muestras`. No se sube ninguna imagen.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sondeo
+  cancel-in-progress: false
+
+jobs:
+  arbol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Listar el árbol de picons_dobleM
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/arbol"
+          gh api "repos/davidmuma/picons_dobleM/git/trees/master?recursive=1" > "$RUNNER_TEMP/arbol.json"
+          python3 - <<'PY'
+          import json, os
+          t = json.load(open(os.environ["RUNNER_TEMP"] + "/arbol.json"))
+          rutas = sorted(x["path"] for x in t["tree"] if x["type"] == "blob")
+          open(os.environ["RUNNER_TEMP"] + "/arbol/picons_dobleM_rutas.txt", "w", encoding="utf-8").write("\n".join(rutas) + "\n")
+          print(len(rutas), "rutas; truncado:", t.get("truncated"))
+          PY
+
+      - name: Añadir la lista a la rama `muestras` (sin borrar lo que ya hay)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" clone -q --branch muestras "https://github.com/${REPO}.git" "$RUNNER_TEMP/m"
+          cp "$RUNNER_TEMP/arbol/picons_dobleM_rutas.txt" "$RUNNER_TEMP/m/"
+          cd "$RUNNER_TEMP/m"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Lista de rutas de picons_dobleM ($(date -u +%Y-%m-%dT%H:%M:%SZ))" || { echo "sin cambios"; exit 0; }
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" push "https://github.com/${REPO}.git" HEAD:refs/heads/muestras
