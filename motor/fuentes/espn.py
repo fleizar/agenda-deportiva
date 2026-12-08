@@ -34,6 +34,13 @@ def _fecha(texto: str) -> datetime:
     return d.astimezone(timezone.utc) if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
 
+def _logo(equipo: dict) -> str | None:
+    """Logo del equipo: `logo` o el `logos[]` por defecto (rel «default»), o el primero. Solo https."""
+    candidatos = [equipo.get("logo")] + [
+        l.get("href") for l in sorted(equipo.get("logos") or [], key=lambda l: "default" not in (l.get("rel") or []))]
+    return next((u for u in candidatos if isinstance(u, str) and u.startswith("https://")), None)
+
+
 def interpretar(datos: dict, cfg: Config, entidad_id: str, liga: str) -> list[Partido]:
     ent = cfg.entidad(entidad_id)
     comp = cfg.competicion_por_espn(liga)
@@ -61,6 +68,8 @@ def interpretar(datos: dict, cfg: Config, entidad_id: str, liga: str) -> list[Pa
                 rival=rival, es_local=es_local, inicio_utc=inicio, fecha_local=utc_a_madrid_fecha(inicio),
                 fase=fase, estadio=(c.get("venue") or {}).get("fullName"),
                 hora_oficial=valido, id_origen=str(e.get("id")),
+                logo_local=_logo(propio["team"] if es_local else rival_c["team"]),
+                logo_visitante=_logo(rival_c["team"] if es_local else propio["team"]),
             ))
         except (KeyError, IndexError, StopIteration, ValueError, TypeError) as err:
             log.warning("Evento de ESPN descartado (%s): %s", e.get("id"), err)

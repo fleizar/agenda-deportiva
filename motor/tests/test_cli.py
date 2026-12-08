@@ -23,7 +23,7 @@ def agenda(salida):
 
 
 def test_contrato_json(agenda):
-    assert agenda["schema_version"] == "1.0" and agenda["timezone"] == "Europe/Madrid"
+    assert agenda["schema_version"] == "1.1" and agenda["timezone"] == "Europe/Madrid"
     assert agenda["generated_utc"] == "2026-12-08T17:00:00Z"
     assert set(agenda["sources"]) == {"futbolenlatv", "espn", "euroliga", "epg_doblem"}
     assert all(s["ok"] for s in agenda["sources"].values())

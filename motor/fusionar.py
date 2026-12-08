@@ -134,6 +134,8 @@ def construir_evento(cfg: Config, grupo: Grupo, ahora: datetime, avisos: list[st
         id=f"evt_{fecha:%Y%m%d}_{base.entidad}_{base.competicion_clave}_{slug(rival)}",
         entity_id=base.entidad, entity_ids=[base.entidad], sport=base.deporte,
         competition=base.competicion, stage=fase, home_team=local, away_team=visitante,
+        home_logo_url=_primero(grupo, ("espn", "euroliga"), "logo_local"),
+        away_logo_url=_primero(grupo, ("espn", "euroliga"), "logo_visitante"),
         is_home=base.es_local, venue=_primero(grupo, PRIORIDAD_ESTADIO, "estadio"),
         start_time_utc=inicio, time_status=estado, time_note=nota,
         broadcasts=emisiones + estimadas,

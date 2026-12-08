@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .config import Config
-from .modelos import Agenda, EstadoFuente, EstadoTenis, Evento
+from .modelos import Agenda, CanalPublico, EntidadPublica, EstadoFuente, EstadoTenis, Evento
 from .normalizar import utc_a_madrid_fecha
 
 
@@ -29,9 +29,34 @@ def estado_tenis(eventos: list[Evento], ahora: datetime) -> EstadoTenis:
     )
 
 
+def canales_usados(cfg: Config, eventos: list[Evento]) -> list[CanalPublico]:
+    """Catálogo de los canales que aparecen en alguna emisión, en el orden de `canales.yaml`."""
+    usados = {b.channel_id for e in eventos for b in e.broadcasts}
+    salida = []
+    for c in cfg.catalogo.canales.values():
+        if c.id in usados:
+            salida.append(CanalPublico(
+                id=c.id, name=c.nombre, platform=c.plataforma, is_free_to_air=c.abierto, scope=c.ambito,
+                venue_only=c.solo_hosteleria, dial=c.dial if c.dial else None, logo_url=c.logo_url))
+    return salida
+
+
+def entidades_publicas(cfg: Config) -> list[EntidadPublica]:
+    """Entidades de `entidades.yaml` con los colores y escudos de `recursos/marca/entidades_marca.json`."""
+    salida = []
+    for e in cfg.entidades:
+        m = cfg.marca.get(e.id, {})
+        salida.append(EntidadPublica(
+            id=e.id, name=m.get("nombre", e.nombre), abbreviation=m.get("abreviatura"), sport=e.deporte,
+            shape=m.get("forma"), colors=m.get("colores", {}), crest_urls=m.get("escudo_urls", []),
+            fallback_svg=m.get("svg_respaldo")))
+    return salida
+
+
 def construir_agenda(cfg: Config, eventos: list[Evento], estados: dict[str, EstadoFuente], ahora: datetime) -> Agenda:
     visibles = filtrar_ventana(cfg, eventos, ahora)
-    return Agenda(generated_utc=ahora, sources=estados, tennis_status=estado_tenis(visibles, ahora), events=visibles)
+    return Agenda(generated_utc=ahora, sources=estados, tennis_status=estado_tenis(visibles, ahora),
+                  channels=canales_usados(cfg, visibles), entities=entidades_publicas(cfg), events=visibles)
 
 
 def escribir(agenda: Agenda, salida: Path, cache: list[dict] | None = None) -> None:

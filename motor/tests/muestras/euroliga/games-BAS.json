@@ -42,14 +42,20 @@
     "name": "Maccabi Rapyd Tel Aviv",
     "abbreviatedName": "Maccabi",
     "tla": "MTA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVU1",
@@ -95,14 +101,20 @@
     "name": "Armani Olimpia Milan",
     "abbreviatedName": "Milan",
     "tla": "MIL",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ASX8",
@@ -148,14 +160,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "ASV",
     "name": "LDLC ASVEL Villeurbanne",
     "abbreviatedName": "LDLC ASVEL",
     "tla": "ASV",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -201,14 +219,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "MUN",
     "name": "FC Bayern Munich",
     "abbreviatedName": "Bayern Munich",
     "tla": "BAY",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -254,14 +278,20 @@
     "name": "Anadolu Efes Istanbul",
     "abbreviatedName": "Anadolu Efes",
     "tla": "EFS",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVG2",
@@ -307,14 +337,20 @@
     "name": "Dubai Basketball",
     "abbreviatedName": "Dubai",
     "tla": "DUB",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ACA4",
@@ -360,14 +396,20 @@
     "name": "Real Madrid",
     "abbreviatedName": "Real Madrid",
     "tla": "RMB",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ATI7",
@@ -413,14 +455,20 @@
     "name": "FC Barcelona",
     "abbreviatedName": "FC Barcelona",
     "tla": "BAR",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AMH",
@@ -466,14 +514,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "PAN",
     "name": "Panathinaikos AKTOR Athens",
     "abbreviatedName": "Panathinaikos",
     "tla": "PAO",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -519,14 +573,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "PAR",
     "name": "Partizan Mozzart Bet Belgrade",
     "abbreviatedName": "Partizan",
     "tla": "PAR",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -572,14 +632,20 @@
     "name": "Hapoel IBI Tel Aviv",
     "abbreviatedName": "Hapoel TLV",
     "tla": "HTA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVK1",
@@ -625,14 +691,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "RED",
     "name": "Crvena Zvezda Meridianbet Belgrade",
     "abbreviatedName": "Crvena Zvezda",
     "tla": "CZV",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -678,14 +750,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "ULK",
     "name": "Fenerbahce Tarfin Istanbul",
     "abbreviatedName": "Fenerbahce",
     "tla": "FBT",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -731,14 +809,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "ZAL",
     "name": "Zalgiris Kaunas",
     "abbreviatedName": "Zalgiris",
     "tla": "ZAL",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -784,14 +868,20 @@
     "name": "Paris Basketball",
     "abbreviatedName": "Paris",
     "tla": "PBB",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVB11",
@@ -837,14 +927,20 @@
     "name": "Besiktas Fuzul Istanbul",
     "abbreviatedName": "Besiktas",
     "tla": "BJK",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVG2",
@@ -890,14 +986,20 @@
     "name": "Olympiacos Piraeus",
     "abbreviatedName": "Olympiacos",
     "tla": "OLY",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ASF6",
@@ -943,14 +1045,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "VIR",
     "name": "Virtus Bologna",
     "abbreviatedName": "Virtus Bologna",
     "tla": "VIR",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -996,14 +1104,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "PAM",
     "name": "Valencia Basket",
     "abbreviatedName": "Valencia",
     "tla": "VBC",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1049,14 +1163,20 @@
     "name": "Crvena Zvezda Meridianbet Belgrade",
     "abbreviatedName": "Crvena Zvezda",
     "tla": "CZV",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ATM8",
@@ -1102,14 +1222,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "PRS",
     "name": "Paris Basketball",
     "abbreviatedName": "Paris",
     "tla": "PBB",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1155,14 +1281,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "BAR",
     "name": "FC Barcelona",
     "abbreviatedName": "FC Barcelona",
     "tla": "BAR",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1208,14 +1340,20 @@
     "name": "Zalgiris Kaunas",
     "abbreviatedName": "Zalgiris",
     "tla": "ZAL",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 0
+    "score": 0,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ATJ",
@@ -1261,14 +1399,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 89
+    "score": 89,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "TEL",
     "name": "Maccabi Rapyd Tel Aviv",
     "abbreviatedName": "Maccabi",
     "tla": "MTA",
-    "score": 64
+    "score": 64,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1314,14 +1458,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 86
+    "score": 86,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "IST",
     "name": "Anadolu Efes Istanbul",
     "abbreviatedName": "Anadolu Efes",
     "tla": "EFS",
-    "score": 81
+    "score": 81,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1367,14 +1517,20 @@
     "name": "FC Bayern Munich",
     "abbreviatedName": "Bayern Munich",
     "tla": "BAY",
-    "score": 100
+    "score": 100,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 81
+    "score": 81,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVE1",
@@ -1420,14 +1576,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 82
+    "score": 82,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "HTA",
     "name": "Hapoel IBI Tel Aviv",
     "abbreviatedName": "Hapoel TLV",
     "tla": "HTA",
-    "score": 85
+    "score": 85,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1473,14 +1635,20 @@
     "name": "Partizan Mozzart Bet Belgrade",
     "abbreviatedName": "Partizan",
     "tla": "PAR",
-    "score": 80
+    "score": 80,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 66
+    "score": 66,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "ATM8",
@@ -1526,14 +1694,20 @@
     "name": "Fenerbahce Tarfin Istanbul",
     "abbreviatedName": "Fenerbahce",
     "tla": "FBT",
-    "score": 84
+    "score": 84,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 65
+    "score": 65,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AMY",
@@ -1579,14 +1753,20 @@
     "name": "LDLC ASVEL Villeurbanne",
     "abbreviatedName": "LDLC ASVEL",
     "tla": "ASV",
-    "score": 94
+    "score": 94,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 79
+    "score": 79,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AUZ1",
@@ -1632,14 +1812,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 86
+    "score": 86,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "MAD",
     "name": "Real Madrid",
     "abbreviatedName": "Real Madrid",
     "tla": "RMB",
-    "score": 104
+    "score": 104,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1685,14 +1871,20 @@
     "name": "Panathinaikos AKTOR Athens",
     "abbreviatedName": "Panathinaikos",
     "tla": "PAO",
-    "score": 85
+    "score": 85,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 79
+    "score": 79,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AUM6",
@@ -1738,14 +1930,20 @@
     "name": "Virtus Bologna",
     "abbreviatedName": "Virtus Bologna",
     "tla": "VIR",
-    "score": 86
+    "score": 86,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 78
+    "score": 78,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AIG",
@@ -1791,14 +1989,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 79
+    "score": 79,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "DUB",
     "name": "Dubai Basketball",
     "abbreviatedName": "Dubai",
     "tla": "DUB",
-    "score": 93
+    "score": 93,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1844,14 +2048,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 84
+    "score": 84,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "BES",
     "name": "Besiktas Fuzul Istanbul",
     "abbreviatedName": "Besiktas",
     "tla": "BJK",
-    "score": 92
+    "score": 92,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1897,14 +2107,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 86
+    "score": 86,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "MIL",
     "name": "Armani Olimpia Milan",
     "abbreviatedName": "Milan",
     "tla": "MIL",
-    "score": 76
+    "score": 76,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png"
+    }
    },
    "venue": {
     "code": "AUC",
@@ -1950,14 +2166,20 @@
     "name": "Valencia Basket",
     "abbreviatedName": "Valencia",
     "tla": "VBC",
-    "score": 111
+    "score": 111,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png"
+    }
    },
    "away": {
     "code": "BAS",
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 88
+    "score": 88,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "venue": {
     "code": "AVJ1",
@@ -2003,14 +2225,20 @@
     "name": "Kosner Baskonia Vitoria-Gasteiz",
     "abbreviatedName": "Baskonia",
     "tla": "KBA",
-    "score": 89
+    "score": 89,
+    "imageUrls": {
+     "crest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png"
+    }
    },
    "away": {
     "code": "OLY",
     "name": "Olympiacos Piraeus",
     "abbreviatedName": "Olympiacos",
     "tla": "OLY",
-    "score": 106
+    "score": 106,
+    "imageUrls": {
+     "crest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png"
+    }
    },
    "venue": {
     "code": "AUC",

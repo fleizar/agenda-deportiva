@@ -47,6 +47,15 @@ def _fase(cfg: Config, juego: dict) -> str | None:
     return fase
 
 
+def _logo(club: dict) -> str | None:
+    """`imageUrls.crest` (juegos) o `images.crest` (clubes). Solo https."""
+    for campo in ("imageUrls", "images"):
+        url = (club.get(campo) or {}).get("crest")
+        if isinstance(url, str) and url.startswith("https://"):
+            return url
+    return None
+
+
 def interpretar(datos: dict, cfg: Config, entidad_id: str) -> list[Partido]:
     ent = cfg.entidad(entidad_id)
     comp = cfg.competiciones["euroliga"]
@@ -72,6 +81,7 @@ def interpretar(datos: dict, cfg: Config, entidad_id: str) -> list[Partido]:
                 rival=rival, es_local=es_local, inicio_utc=inicio, fecha_local=utc_a_madrid_fecha(inicio),
                 fase=_fase(cfg, g), estadio=_titulo(g["venue"]["name"]) if g.get("venue") else None,
                 hora_oficial=oficial, id_origen=str(g.get("identifier") or g.get("id")),
+                logo_local=_logo(g["home"]), logo_visitante=_logo(g["away"]),
             ))
         except (KeyError, ValueError, TypeError) as err:
             log.warning("Partido de Euroliga descartado (%s): %s", g.get("identifier"), err)

@@ -1,6 +1,7 @@
 """Carga y validación de la configuración YAML (todos los nombres de equipos viven ahí)."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
@@ -11,6 +12,7 @@ from .canales import Catalogo, cargar_catalogo
 from .normalizar import plano
 
 DIR_CONFIG = Path(__file__).parent / "config"
+FICHERO_MARCA = Path(__file__).resolve().parents[1] / "recursos" / "marca" / "entidades_marca.json"
 
 
 @dataclass
@@ -61,6 +63,7 @@ class Config:
     emparejamiento: dict[str, Any] = field(default_factory=dict)
     catalogo: Optional[Catalogo] = None
     excepciones: dict[str, Any] = field(default_factory=dict)
+    marca: dict[str, Any] = field(default_factory=dict)   # recursos/marca/entidades_marca.json (id -> datos de marca)
 
     def entidad(self, id_: str) -> Entidad:
         for e in self.entidades:
@@ -119,6 +122,14 @@ def _leer(nombre: str, dir_config: Path) -> dict:
     return datos
 
 
+def _leer_marca() -> dict[str, Any]:
+    """Datos de marca (colores, escudos). Si el fichero no está, las entidades salen sin ellos."""
+    try:
+        return json.loads(FICHERO_MARCA.read_text(encoding="utf-8")).get("entidades", {})
+    except (OSError, ValueError):
+        return {}
+
+
 def cargar(dir_config: Path | None = None) -> Config:
     d = dir_config or DIR_CONFIG
     ent = _leer("entidades.yaml", d)
@@ -150,4 +161,5 @@ def cargar(dir_config: Path | None = None) -> Config:
         emparejamiento=ent.get("emparejamiento", {}),
         catalogo=cargar_catalogo(_leer("canales.yaml", d)),
         excepciones=_leer("excepciones.yaml", d),
+        marca=_leer_marca(),
     )

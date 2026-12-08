@@ -59,7 +59,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -69,7 +78,16 @@
         "id": "97",
         "displayName": "Osasuna",
         "shortDisplayName": "Osasuna",
-        "abbreviation": "OSA"
+        "abbreviation": "OSA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -122,7 +140,16 @@
         "id": "90",
         "displayName": "Deportivo",
         "shortDisplayName": "Deportivo",
-        "abbreviation": "DEP"
+        "abbreviation": "DEP",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -132,7 +159,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -185,7 +221,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -195,7 +240,16 @@
         "id": "2922",
         "displayName": "Getafe",
         "shortDisplayName": "Getafe",
-        "abbreviation": "GET"
+        "abbreviation": "GET",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -248,7 +302,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -258,7 +321,16 @@
         "id": "1538",
         "displayName": "Levante",
         "shortDisplayName": "Levante",
-        "abbreviation": "LEV"
+        "abbreviation": "LEV",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -311,7 +383,16 @@
         "id": "99",
         "displayName": "Málaga",
         "shortDisplayName": "Málaga",
-        "abbreviation": "MCF"
+        "abbreviation": "MCF",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -321,7 +402,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -374,7 +464,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -384,7 +483,16 @@
         "id": "244",
         "displayName": "Real Betis",
         "shortDisplayName": "Betis",
-        "abbreviation": "BET"
+        "abbreviation": "BET",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -437,7 +545,16 @@
         "id": "101",
         "displayName": "Rayo Vallecano",
         "shortDisplayName": "Rayo",
-        "abbreviation": "RAY"
+        "abbreviation": "RAY",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -447,7 +564,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -500,7 +626,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -510,7 +645,16 @@
         "id": "93",
         "displayName": "Athletic Club",
         "shortDisplayName": "Athletic",
-        "abbreviation": "ATH"
+        "abbreviation": "ATH",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -563,7 +707,16 @@
         "id": "243",
         "displayName": "Sevilla",
         "shortDisplayName": "Sevilla",
-        "abbreviation": "SEV"
+        "abbreviation": "SEV",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -573,7 +726,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -626,7 +788,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -636,7 +807,16 @@
         "id": "94",
         "displayName": "Valencia",
         "shortDisplayName": "Valencia",
-        "abbreviation": "VAL"
+        "abbreviation": "VAL",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -689,7 +869,16 @@
         "id": "102",
         "displayName": "Villarreal",
         "shortDisplayName": "Villarreal",
-        "abbreviation": "VIL"
+        "abbreviation": "VIL",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -699,7 +888,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -752,7 +950,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -762,7 +969,16 @@
         "id": "88",
         "displayName": "Espanyol",
         "shortDisplayName": "Espanyol",
-        "abbreviation": "ESP"
+        "abbreviation": "ESP",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -815,7 +1031,16 @@
         "id": "85",
         "displayName": "Celta Vigo",
         "shortDisplayName": "Celta Vigo",
-        "abbreviation": "CEL"
+        "abbreviation": "CEL",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -825,7 +1050,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -878,7 +1112,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -888,7 +1131,16 @@
         "id": "1068",
         "displayName": "Atlético Madrid",
         "shortDisplayName": "Atlético",
-        "abbreviation": "ATM"
+        "abbreviation": "ATM",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -941,7 +1193,16 @@
         "id": "97",
         "displayName": "Osasuna",
         "shortDisplayName": "Osasuna",
-        "abbreviation": "OSA"
+        "abbreviation": "OSA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -951,7 +1212,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1004,7 +1274,16 @@
         "id": "2922",
         "displayName": "Getafe",
         "shortDisplayName": "Getafe",
-        "abbreviation": "GET"
+        "abbreviation": "GET",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1014,7 +1293,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1067,7 +1355,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1077,7 +1374,16 @@
         "id": "3751",
         "displayName": "Elche",
         "shortDisplayName": "Elche",
-        "abbreviation": "ELC"
+        "abbreviation": "ELC",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1130,7 +1436,16 @@
         "id": "1538",
         "displayName": "Levante",
         "shortDisplayName": "Levante",
-        "abbreviation": "LEV"
+        "abbreviation": "LEV",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1140,7 +1455,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1193,7 +1517,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1203,7 +1536,16 @@
         "id": "83",
         "displayName": "Barcelona",
         "shortDisplayName": "Barcelona",
-        "abbreviation": "BAR"
+        "abbreviation": "BAR",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1256,7 +1598,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1266,7 +1617,16 @@
         "id": "87",
         "displayName": "Racing Santander",
         "shortDisplayName": "Racing",
-        "abbreviation": "RAC"
+        "abbreviation": "RAC",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1319,7 +1679,16 @@
         "id": "96",
         "displayName": "Alavés",
         "shortDisplayName": "Alavés",
-        "abbreviation": "ALA"
+        "abbreviation": "ALA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1329,7 +1698,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -1382,7 +1760,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -1392,7 +1779,16 @@
         "id": "90",
         "displayName": "Deportivo",
         "shortDisplayName": "Deportivo",
-        "abbreviation": "DEP"
+        "abbreviation": "DEP",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],

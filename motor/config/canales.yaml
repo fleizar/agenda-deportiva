@@ -7,6 +7,8 @@
 #
 # Campos de cada canal:
 #   nombre, plataforma        texto visible
+#   logo_url                  PNG del logotipo (icono de la EPG dobleM o, si no hay, de davidmuma/picons_dobleM); null si no existe.
+#                             Solo URLs: la app lo descarga en el móvil, nunca se suben imágenes al repositorio
 #   abierto                   en abierto (por defecto false)
 #   ambito                    national (por defecto) o regional (autonómicas: solo visibles en su comunidad)
 #   solo_hosteleria           canal para bares y hostelería (no se ve en casa): `venue_only` en la emisión
@@ -49,194 +51,231 @@ canales:
   movistar_plus:
     nombre: "Movistar Plus+"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png"
     dial: {movistar: 8}
     doblem: ["Movistar Plus HD"]
     futbolenlatv: ["Movistar Plus+", "Movistar+"]
   mplus_laliga:
     nombre: "M+ LaLiga"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png"
     dial: {movistar: 54, orange: 110}
     doblem: ["M+ LaLiga HD"]
     futbolenlatv: ["M+ LALIGA"]
   mplus_laliga_hdr:
     nombre: "M+ LaLiga HDR"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png"
     dial: {movistar: 440, orange: 111}
     doblem: ["M+ LaLiga HDR"]
     futbolenlatv: ["M+ LALIGA HDR"]
   mplus_laliga_2:
     nombre: "M+ LaLiga 2"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png"
     doblem: ["M+ LaLiga 2 HD", "M+ LaLiga 2 HDR"]
     futbolenlatv: ["M+ LALIGA 2"]
   mplus_laliga_3:
     nombre: "M+ LaLiga 3"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%203.png"
     doblem: ["M+ LaLiga 3 HD"]
     futbolenlatv: ["M+ LALIGA 3"]
   mplus_laliga_4:
     nombre: "M+ LaLiga 4"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%204.png"
     doblem: ["M+ LaLiga 4"]
     futbolenlatv: ["M+ LALIGA 4"]
   mplus_laliga_5:
     nombre: "M+ LaLiga 5"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%205.png"
     doblem: ["M+ LaLiga 5"]
     futbolenlatv: ["M+ LALIGA 5"]
   mplus_laliga_6:
     nombre: "M+ LaLiga 6"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%206.png"
     doblem: ["M+ LaLiga 6"]
     futbolenlatv: ["M+ LALIGA 6"]
   mplus_liga_campeones:
     nombre: "M+ Liga de Campeones"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png"
     dial: {movistar: 60, orange: 115}
     doblem: ["M+ Liga de Campeones HD"]
     futbolenlatv: ["M+ Liga de Campeones"]
   mplus_liga_campeones_2:
     nombre: "M+ Liga de Campeones 2"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%202.png"
     doblem: ["M+ Liga de Campeones 2 HD"]
     futbolenlatv: ["M+ Liga de Campeones 2"]
   mplus_liga_campeones_3:
     nombre: "M+ Liga de Campeones 3"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%203.png"
     doblem: ["M+ Liga de Campeones 3 HD"]
     futbolenlatv: ["M+ Liga de Campeones 3"]
   mplus_liga_campeones_4:
     nombre: "M+ Liga de Campeones 4"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%204.png"
     dial: {movistar: 180, orange: 119}
     doblem: ["M+ Liga de Campeones 4"]
     futbolenlatv: ["M+ Liga de Campeones 4"]
   mplus_liga_campeones_5:
     nombre: "M+ Liga de Campeones 5"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%205.png"
     doblem: ["M+ Liga de Campeones 5"]
     futbolenlatv: ["M+ Liga de Campeones 5"]
   mplus_liga_campeones_6:
     nombre: "M+ Liga de Campeones 6"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%206.png"
     doblem: ["M+ Liga de Campeones 6"]
     futbolenlatv: ["M+ Liga de Campeones 6"]
   mplus_liga_campeones_7:
     nombre: "M+ Liga de Campeones 7"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%207.png"
     doblem: ["M+ Liga de Campeones 7"]
     futbolenlatv: ["M+ Liga de Campeones 7"]
   mplus_liga_campeones_8:
     nombre: "M+ Liga de Campeones 8"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%208.png"
     doblem: ["M+ Liga de Campeones 8"]
     futbolenlatv: ["M+ Liga de Campeones 8"]
   mplus_liga_campeones_9:
     nombre: "M+ Liga de Campeones 9"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%209.png"
     doblem: ["M+ Liga de Campeones 9"]
     futbolenlatv: ["M+ Liga de Campeones 9"]
   mplus_liga_campeones_10:
     nombre: "M+ Liga de Campeones 10"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%2010.png"
     doblem: ["M+ Liga de Campeones 10"]
     futbolenlatv: ["M+ Liga de Campeones 10"]
   mplus_liga_campeones_11:
     nombre: "M+ Liga de Campeones 11"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%2011.png"
     doblem: ["M+ Liga de Campeones 11"]
     futbolenlatv: ["M+ Liga de Campeones 11"]
   mplus_liga_campeones_12:
     nombre: "M+ Liga de Campeones 12"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%2012.png"
     doblem: ["M+ Liga de Campeones 12"]
     futbolenlatv: ["M+ Liga de Campeones 12"]
   mplus_liga_campeones_13:
     nombre: "M+ Liga de Campeones 13"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%2013.png"
     doblem: ["M+ Liga de Campeones 13"]
     futbolenlatv: ["M+ Liga de Campeones 13"]
   mplus_baloncesto:
     nombre: "M+ Baloncesto"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto.png"
     dial: {movistar: 66}
     doblem: ["M+ Baloncesto"]
     futbolenlatv: ["M+ Baloncesto"]
   mplus_baloncesto_2:
     nombre: "M+ Baloncesto 2"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%202.png"
     dial: {movistar: 67}
     doblem: ["M+ Baloncesto 2"]
     futbolenlatv: ["M+ Baloncesto 2"]
   mplus_baloncesto_3:
     nombre: "M+ Baloncesto 3"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%203.png"
     doblem: ["M+ Baloncesto 3"]
     futbolenlatv: ["M+ Baloncesto 3"]
   mplus_baloncesto_4:
     nombre: "M+ Baloncesto 4"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%204.png"
     doblem: ["M+ Baloncesto 4"]
     futbolenlatv: ["M+ Baloncesto 4"]
   mplus_baloncesto_5:
     nombre: "M+ Baloncesto 5"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%205.png"
     doblem: ["M+ Baloncesto 5"]
     futbolenlatv: ["M+ Baloncesto 5"]
   mplus_deportes:
     nombre: "M+ Deportes"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes.png"
     doblem: ["M+ Deportes HD"]
     futbolenlatv: ["M+ Deportes"]
   mplus_deportes_2:
     nombre: "M+ Deportes 2"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%202.png"
     dial: {movistar: 64}
     doblem: ["M+ Deportes 2 HD"]
     futbolenlatv: ["M+ Deportes 2"]
   mplus_deportes_3:
     nombre: "M+ Deportes 3"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%203.png"
     doblem: ["M+ Deportes 3"]
     futbolenlatv: ["M+ Deportes 3"]
   mplus_deportes_4:
     nombre: "M+ Deportes 4"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%204.png"
     doblem: ["M+ Deportes 4"]
     futbolenlatv: ["M+ Deportes 4"]
   mplus_deportes_5:
     nombre: "M+ Deportes 5"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%205.png"
     doblem: ["M+ Deportes 5"]
     futbolenlatv: ["M+ Deportes 5"]
   mplus_deportes_6:
     nombre: "M+ Deportes 6"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%206.png"
     doblem: ["M+ Deportes 6"]
     futbolenlatv: ["M+ Deportes 6"]
   mplus_deportes_7:
     nombre: "M+ Deportes 7"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%207.png"
     doblem: ["M+ Deportes 7"]
     futbolenlatv: ["M+ Deportes 7"]
   mplus_deportes_8:
     nombre: "M+ Deportes 8"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%208.png"
     doblem: ["M+ Deportes 8"]
     futbolenlatv: ["M+ Deportes 8"]
   mplus_vamos:
     nombre: "M+ Vamos"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos.png"
     doblem: ["M+ Vamos HD"]
     futbolenlatv: ["M+ Vamos", "M+ #Vamos"]
   mplus_vamos_2:
     nombre: "M+ Vamos 2"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%202.png"
     doblem: ["M+ Vamos 2"]
     futbolenlatv: ["M+ Vamos 2"]
   mplus_vamos_3:
     nombre: "M+ Vamos 3"
     plataforma: "Movistar Plus+"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%203.png"
     doblem: ["M+ Vamos 3"]
     futbolenlatv: ["M+ Vamos 3"]
 
@@ -244,16 +283,19 @@ canales:
   laliga_tv_bar:
     nombre: "LaLiga TV Bar"
     plataforma: "Hostelería"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20BAR.png"
     solo_hosteleria: true
     futbolenlatv: ["LaLiga TV Bar"]
   laliga_tv:
     nombre: "LaLiga TV"
     plataforma: "Hostelería"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%2B.png"
     solo_hosteleria: true
     futbolenlatv: ["LaLiga TV M3", "M3 LaLiga TV", "LaLiga TV"]
   mplus_vamos_bar:
     nombre: "M+ #Vamos Bar"
     plataforma: "Hostelería"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Vamos%20BAR.png"
     solo_hosteleria: true
     futbolenlatv: ["M+ #Vamos Bar"]
 
@@ -261,58 +303,69 @@ canales:
   dazn:
     nombre: "DAZN"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN.png"
     generico: true
     futbolenlatv: ["DAZN"]
   dazn_gratis:
     nombre: "DAZN gratis"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN.png"
     abierto: true
     futbolenlatv: ["DAZN App Gratis"]
   dazn_laliga:
     nombre: "DAZN LaLiga"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png"
     dial: {movistar: 55, orange: 113}
     doblem: ["DAZN LaLiga HD", "DAZN LALIGA EA SPORTS"]
     futbolenlatv: ["DAZN LaLiga"]
   dazn_laliga_2:
     nombre: "DAZN LaLiga 2"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%202.png"
     doblem: ["DAZN LaLiga 2 HD", "DAZN LALIGA EA SPORTS 2"]
     futbolenlatv: ["DAZN LaLiga 2"]
   dazn_laliga_3:
     nombre: "DAZN LaLiga 3"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%203.png"
     doblem: ["DAZN LaLiga 3"]
     futbolenlatv: ["DAZN LaLiga 3"]
   dazn_laliga_4:
     nombre: "DAZN LaLiga 4"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%204.png"
     doblem: ["DAZN LaLiga 4"]
     futbolenlatv: ["DAZN LaLiga 4"]
   dazn_laliga_5:
     nombre: "DAZN LaLiga 5"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%205.png"
     doblem: ["DAZN LaLiga 5"]
     futbolenlatv: ["DAZN LaLiga 5"]
   dazn_laliga_6:
     nombre: "DAZN LaLiga 6"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%206.png"
     doblem: ["DAZN LaLiga 6"]
     futbolenlatv: ["DAZN LaLiga 6"]
   dazn_baloncesto:
     nombre: "DAZN Baloncesto"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png"
     doblem: ["DAZN Baloncesto"]
     futbolenlatv: ["DAZN Baloncesto"]
   dazn_baloncesto_2:
     nombre: "DAZN Baloncesto 2"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%202.png"
     dial: {movistar: 75, orange: 127}
     doblem: ["DAZN Baloncesto 2"]
     futbolenlatv: ["DAZN Baloncesto 2"]
   dazn_baloncesto_3:
     nombre: "DAZN Baloncesto 3"
     plataforma: "DAZN"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%203.png"
     doblem: ["DAZN Baloncesto 3"]
     futbolenlatv: ["DAZN Baloncesto 3"]
 
@@ -320,52 +373,63 @@ canales:
   eurosport:
     nombre: "Eurosport"
     plataforma: "Eurosport"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png"
     generico: true
     futbolenlatv: ["Eurosport"]
   eurosport_1:
     nombre: "Eurosport 1"
     plataforma: "Eurosport"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png"
     doblem: ["Eurosport 1 HD"]
     futbolenlatv: ["Eurosport 1"]
   eurosport_2:
     nombre: "Eurosport 2"
     plataforma: "Eurosport"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%202.png"
     doblem: ["Eurosport 2"]
     futbolenlatv: ["Eurosport 2"]
   hbo_max:
     nombre: "HBO Max"
     plataforma: "HBO Max"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/HBO%20Max%20Avances.png"
     futbolenlatv: ["HBO MAX"]
   netflix:
     nombre: "Netflix"
     plataforma: "Netflix"
+    logo_url: null
     futbolenlatv: ["Netflix"]
   amazon_prime_video:
     nombre: "Amazon Prime Video"
     plataforma: "Amazon Prime Video"
+    logo_url: null
     futbolenlatv: ["Amazon Prime Video"]
   atp_tennis_tv:
     nombre: "ATP Tennis TV"
     plataforma: "ATP Tennis TV"
+    logo_url: null
     futbolenlatv: ["ATP Tennis TV"]
   youtube_world_team_tennis:
     nombre: "World Team Tennis (YouTube)"
     plataforma: "YouTube"
+    logo_url: null
     abierto: true
     futbolenlatv: ["World Team Tennis YouTube"]
   youtube_liga_u:
     nombre: "Liga U (YouTube)"
     plataforma: "YouTube"
+    logo_url: null
     abierto: true
     futbolenlatv: ["Liga U YouTube"]
   youtube_marca:
     nombre: "Marca (YouTube)"
     plataforma: "YouTube"
+    logo_url: null
     abierto: true
     futbolenlatv: ["Marca YouTube"]
   youtube_fiba:
     nombre: "FIBA (YouTube)"
     plataforma: "YouTube"
+    logo_url: null
     abierto: true
     futbolenlatv: ["FIBA YouTube"]
 
@@ -373,17 +437,20 @@ canales:
   tve:
     nombre: "TVE"
     plataforma: "RTVE"
+    logo_url: null
     abierto: true
     generico: true
   la_1:
     nombre: "La 1"
     plataforma: "RTVE"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%201.png"
     abierto: true
     doblem: ["La 1 HD"]
     futbolenlatv: ["La 1"]
   teledeporte:
     nombre: "Teledeporte"
     plataforma: "RTVE"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png"
     abierto: true
     doblem: ["Teledeporte"]
     tdtchannels: ["TDP.TV"]
@@ -391,6 +458,7 @@ canales:
   rtve_play:
     nombre: "RTVE Play"
     plataforma: "RTVE"
+    logo_url: null
     abierto: true
     futbolenlatv: ["RTVE Play"]
 
@@ -398,6 +466,7 @@ canales:
   etb1:
     nombre: "ETB1"
     plataforma: "EITB"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/etb1.png"
     abierto: true
     ambito: regional
     doblem: ["etb1", "etb1 euskera"]
@@ -406,6 +475,7 @@ canales:
   etb1_on:
     nombre: "ETB1 ON"
     plataforma: "EITB"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/etb1ON.png"
     abierto: true
     ambito: regional
     doblem: ["etb1ON", "etb1ON euskera", "etb1ON TDT euskera"]
@@ -414,6 +484,7 @@ canales:
   etb2:
     nombre: "ETB2"
     plataforma: "EITB"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/etb2.png"
     abierto: true
     ambito: regional
     doblem: ["etb2", "etb2 euskera"]
@@ -422,6 +493,7 @@ canales:
   etb2_on:
     nombre: "ETB2 ON"
     plataforma: "EITB"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/etb2ON.png"
     abierto: true
     ambito: regional
     doblem: ["etb2ON", "etb2ON euskera"]
@@ -430,6 +502,7 @@ canales:
   tvg2:
     nombre: "TVG2"
     plataforma: "CRTVG"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/TVG2.png"
     abierto: true
     ambito: regional
     doblem: ["TVG2"]
@@ -438,30 +511,35 @@ canales:
   tvg:
     nombre: "TVG"
     plataforma: "CRTVG"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/TVG.png"
     abierto: true
     ambito: regional
     futbolenlatv: ["TVG"]
   tv3:
     nombre: "TV3"
     plataforma: "CCMA"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/TV3.png"
     abierto: true
     ambito: regional
     futbolenlatv: ["TV3"]
   esport3:
     nombre: "Esport3"
     plataforma: "CCMA"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Esport3%20Catalunya.png"
     abierto: true
     ambito: regional
     futbolenlatv: ["Esport3"]
   aragon_tv:
     nombre: "Aragón TV"
     plataforma: "CARTV"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Arag%C3%B3n%20TV.png"
     abierto: true
     ambito: regional
     futbolenlatv: ["Aragón TV"]
   popular_tv_murcia:
     nombre: "Popular TV Murcia"
     plataforma: "Popular TV"
+    logo_url: "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Popular%20TV%20Regi%C3%B3n%20de%20Murcia.png"
     abierto: true
     ambito: regional
     futbolenlatv: ["Popular TV Murcia"]

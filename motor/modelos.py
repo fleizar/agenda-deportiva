@@ -11,7 +11,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"   # 1.1 (aditiva): `channels`, `entities` y logos de equipos en los eventos
 ZONA = "Europe/Madrid"
 
 TimeStatus = Literal["confirmed", "estimated", "tbd"]
@@ -70,6 +70,9 @@ class Evento(_Base):
     start_time_utc: datetime
     time_status: TimeStatus
     time_note: Optional[str] = None
+    # Logos de los equipos (solo URLs; la app los descarga en el móvil). Nulos si ninguna fuente los da (tenis, ACB…)
+    home_logo_url: Optional[str] = None
+    away_logo_url: Optional[str] = None
     broadcasts: list[Emision] = []
     sources: list[str]
     last_updated_utc: datetime
@@ -103,6 +106,30 @@ class EstadoFuente(_Base):
         return iso_z(v) if v else None
 
 
+class CanalPublico(_Base):
+    """Entrada de `channels`: catálogo de los canales que aparecen en alguna emisión."""
+    id: str
+    name: str
+    platform: str
+    is_free_to_air: bool
+    scope: Ambito = "national"
+    venue_only: bool = False
+    dial: Optional[Dial] = None
+    logo_url: Optional[str] = None   # null: la app pinta una pastilla de texto
+
+
+class EntidadPublica(_Base):
+    """Entrada de `entities`: nombre, colores y escudos de lo que sigue el usuario (de motor/config y recursos/marca)."""
+    id: str
+    name: str
+    abbreviation: Optional[str] = None
+    sport: str
+    shape: Optional[str] = None
+    colors: dict[str, str] = {}
+    crest_urls: list[str] = []
+    fallback_svg: Optional[str] = None   # ruta relativa en recursos/marca/ (la app lo lleva empaquetado)
+
+
 class EstadoTenis(_Base):
     current_tournament: Optional[str] = None
     next_tournament: Optional[str] = None
@@ -115,6 +142,8 @@ class Agenda(_Base):
     timezone: str = ZONA
     sources: dict[str, EstadoFuente]
     tennis_status: EstadoTenis
+    channels: list[CanalPublico] = []
+    entities: list[EntidadPublica] = []
     events: list[Evento]
 
     @field_serializer("generated_utc")
@@ -145,3 +174,5 @@ class Partido:
     canal_real: bool = False         # futbolenlatv: hay al menos un canal asignado (no «por confirmar»)
     canales_raw: list[str] = field(default_factory=list)  # etiquetas originales, para la fase 2
     id_origen: Optional[str] = None
+    logo_local: Optional[str] = None      # URL del logo del equipo local, si la fuente lo da
+    logo_visitante: Optional[str] = None

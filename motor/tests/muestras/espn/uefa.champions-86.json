@@ -59,7 +59,16 @@
         "id": "359",
         "displayName": "Arsenal",
         "shortDisplayName": "Arsenal",
-        "abbreviation": "ARS"
+        "abbreviation": "ARS",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -69,7 +78,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -122,7 +140,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -132,7 +159,16 @@
         "id": "4411",
         "displayName": "LASK Linz",
         "shortDisplayName": "LASK Linz",
-        "abbreviation": "LAS"
+        "abbreviation": "LAS",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],
@@ -185,7 +221,16 @@
         "id": "493",
         "displayName": "Shakhtar Donetsk",
         "shortDisplayName": "Shakhtar",
-        "abbreviation": "SHK"
+        "abbreviation": "SHK",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       },
       {
@@ -195,7 +240,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],

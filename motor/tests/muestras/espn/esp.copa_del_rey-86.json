@@ -69,7 +69,16 @@
         "id": "86",
         "displayName": "Real Madrid",
         "shortDisplayName": "Real Madrid",
-        "abbreviation": "RMA"
+        "abbreviation": "RMA",
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "rel": [
+           "full",
+           "default"
+          ]
+         }
+        ]
        }
       }
      ],

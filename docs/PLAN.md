@@ -226,7 +226,7 @@ agenda-deportiva/
 
 ```json
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "generated_utc": "2026-12-08T17:17:00Z",
   "timezone": "Europe/Madrid",
   "sources": {
@@ -239,6 +239,16 @@ agenda-deportiva/
     "next_tournament": "Open de Australia",
     "next_start": "2027-01-17"
   },
+  "channels": [
+    {"id": "mplus_vamos", "name": "M+ Vamos", "platform": "Movistar Plus+", "is_free_to_air": false, "scope": "national",
+     "venue_only": false, "dial": {"movistar": 8, "orange": null},
+     "logo_url": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos.png"}
+  ],
+  "entities": [
+    {"id": "baskonia", "name": "Baskonia", "abbreviation": "BKN", "sport": "basketball", "shape": "shield",
+     "colors": {"primary": "#B0172D", "secondary": "#002D5B", "accent": "#FFFFFF", "surface_dark": "#1A0A10", "text_on_primary": "#FFFFFF"},
+     "crest_urls": ["https://…"], "fallback_svg": "svg/baskonia.svg"}
+  ],
   "events": [
     {
       "id": "evt_20261216_baskonia_euroliga_barca",
@@ -249,6 +259,8 @@ agenda-deportiva/
       "home_team": "Kosner Baskonia",
       "away_team": "Barça",
       "is_home": true,
+      "home_logo_url": "https://media-cdn.incrowdsports.com/….png",
+      "away_logo_url": "https://media-cdn.incrowdsports.com/….png",
       "venue": "Fernando Buesa Arena",
       "start_time_utc": "2026-12-16T19:30:00Z",
       "time_status": "confirmed",
@@ -284,6 +296,11 @@ El ejemplo es ilustrativo: la jornada, el pabellón y la fecha del Open de Austr
 | `broadcasts[].scope` | `national`, `regional` | `regional` para ETB, TVG, TV3 y demás autonómicas |
 | `broadcasts[].is_free_to_air` | `true` / `false` | `true` para TDT, autonómicas y DAZN gratis |
 | `sources` | Lista | Qué fuentes aportaron el evento; se muestra en el detalle |
+| `channels` (v1.1) | Lista | Catálogo de los canales que aparecen en alguna emisión (`id`, `name`, `platform`, `is_free_to_air`, `scope`, `venue_only`, `dial`, `logo_url`). `logo_url` es la URL del PNG (icono de la EPG dobleM o de `picons_dobleM`) o `null`: entonces la app pinta una pastilla de texto |
+| `entities` (v1.1) | Lista | Nombre visible, abreviatura, deporte, colores, `crest_urls` y `fallback_svg` de cada entidad, leídos de `motor/config` y `recursos/marca/entidades_marca.json` |
+| `home_logo_url`, `away_logo_url` (v1.1) | URL o `null` | Logo de cada equipo: `team.logos` de ESPN o `imageUrls.crest` de la Euroliga. `null` en tenis y cuando solo hay calendario de futbolenlatv (ACB, Liga F…). Solo URLs: la app los descarga en el móvil y los guarda en caché; nunca se suben imágenes al repositorio |
+
+**Versión 1.1 (aditiva).** Solo añade `channels`, `entities` y los dos logos de cada evento; la app de la versión 1.0 los ignoraría sin más.
 
 La hora siempre viaja en UTC. La conversión a `Europe/Madrid` la hace la app con `java.time`, así los cambios de horario (28 de marzo de 2027) no dependen del motor.
 

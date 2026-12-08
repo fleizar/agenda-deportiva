@@ -55,6 +55,7 @@ class Canal:
     doblem: tuple[str, ...] = ()
     tdtchannels: tuple[str, ...] = ()
     futbolenlatv: tuple[str, ...] = ()
+    logo_url: Optional[str] = None   # solo la URL: la app descarga el PNG en el móvil
 
 
 @dataclass
@@ -139,7 +140,7 @@ def cargar_catalogo(datos: dict[str, Any]) -> Catalogo:
             ambito=c.get("ambito", "national"), generico=bool(c.get("generico", False)),
             solo_hosteleria=bool(c.get("solo_hosteleria", False)), dial=dial,
             doblem=tuple(c.get("doblem", ())), tdtchannels=tuple(c.get("tdtchannels", ())),
-            futbolenlatv=tuple(c.get("futbolenlatv", ())),
+            futbolenlatv=tuple(c.get("futbolenlatv", ())), logo_url=c.get("logo_url") or None,
         )
     return Catalogo(
         canales=canales, epg=datos.get("epg", {}),
