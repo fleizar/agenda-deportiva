@@ -1,0 +1,6 @@
+# Dependencias del motor (versiones fijadas; comprobadas con Python 3.13, objetivo de producción 3.12)
+httpx==0.29.0
+selectolax==1.0.2
+rapidfuzz==3.14.7
+pydantic==2.14.4
+PyYAML==6.0.4

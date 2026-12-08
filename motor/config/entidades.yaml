@@ -1,0 +1,156 @@
+# Entidades, competiciones, alias y umbrales del motor.
+# Aquí viven todos los nombres de equipos: el código Python no los contiene.
+# Los alias se comparan normalizados (minúsculas, sin tildes ni puntuación) y por IGUALDAD,
+# nunca por «contiene»: así «Real Madrid Baloncesto» no se confunde con el Real Madrid
+# y «Deportivo» (RC Deportivo) nunca identifica al Alavés.
+
+version: 1
+
+umbrales:
+  # Ventana para considerar que dos fuentes hablan del mismo partido (horas a cada lado)
+  ventana_fusion_horas: 36
+  # Similitud mínima (rapidfuzz token_set_ratio, 0-100) entre rivales para fusionar
+  rival_similitud: 80
+  # Si solo hay un candidato en la ventana con la misma entidad y competición, basta esta similitud
+  rival_unico: 40
+  # Un canal real asignado en futbolenlatv solo confirma la hora dentro de este horizonte (días).
+  # Más allá, los canales vienen de reglas de derechos y la hora sigue siendo provisional.
+  horizonte_hora_confirmada_dias: 35
+  # Ventana de publicación
+  publicar_dias_adelante: 120
+  publicar_horas_atras: 24
+
+textos:
+  hora_estimada: "Hora estimada"
+  hora_por_confirmar: "Hora por confirmar"
+  rival_por_decidir: "Rival por decidir"
+
+normalizacion:
+  # Palabras que se descartan al comparar nombres de rivales (patrocinadores y sufijos)
+  ignorar: [kosner, surne, monbus, leyma, casademont, fiatc, rio, cf, fc, sad, rcd, club, de,
+            futbol, meridianbet, mozzart, bet, mts, ldlc, tarfin, aktor, ibi, rapyd, fuzul, td, systems]
+  # Nombre visible de rivales ambiguos
+  rivales_visibles:
+    deportivo: "RC Deportivo"
+
+entidades:
+  - id: real_madrid
+    nombre: "Real Madrid"            # chip, insignia
+    nombre_equipo: "Real Madrid"     # home_team / away_team
+    deporte: football
+    alias: [real madrid, real madrid cf, r madrid, rma]
+    excluir: [castilla, femenino, madrid cff, liga f, juvenil, youth, u19, baloncesto, euroliga, liga endesa, real madrid tv]
+    espn:
+      equipo: "86"
+      ligas: [esp.1, esp.copa_del_rey, uefa.champions, esp.super_cup]
+    futbolenlatv:
+      paginas: [/equipo/real-madrid]
+
+  # Deportivo Alavés de Vitoria, fútbol masculino, primer equipo, Primera División (ESPN 96).
+  # Su nombre visible es «Alavés»; el RC Deportivo (ESPN 90) es solo un rival.
+  - id: alaves
+    nombre: "Alavés"
+    nombre_equipo: "Alavés"
+    deporte: football
+    alias: [alaves, deportivo alaves, d alaves, dep alaves, ala]
+    excluir: [liga f, femenino, gloriosas, alaves b]
+    espn:
+      equipo: "96"
+      ligas: [esp.1, esp.copa_del_rey]
+    futbolenlatv:
+      paginas: [/equipo/alaves]
+
+  - id: baskonia
+    nombre: "Baskonia"
+    nombre_equipo: "Baskonia"
+    deporte: basketball
+    alias: [baskonia, kosner baskonia, saski baskonia, td systems baskonia, bkn, bas]
+    excluir: [femenino]
+    euroliga:
+      codigo: BAS
+    futbolenlatv:
+      paginas: [/deporte/baloncesto]
+
+  - id: alcaraz
+    nombre: "Carlos Alcaraz"
+    nombre_equipo: "Carlos Alcaraz"
+    deporte: tennis
+    alias: [alcaraz, c alcaraz, carlos alcaraz, alcaraz garfia]
+    excluir: [entrevista]
+    futbolenlatv:
+      paginas: [/deporte/tenis]
+
+# Páginas de futbolenlatv (una petición por página)
+futbolenlatv:
+  base: "https://www.futbolenlatv.es"
+  # Texto del canal que significa «sin canal asignado»
+  canal_pendiente: ["canal por confirmar"]
+  # Canales que no cuentan como emisión real (bares)
+  canales_ignorados: ["laliga tv bar", "laliga tv m3"]
+  # Texto de «hora por determinar»
+  hora_pd: "PD"
+
+espn:
+  base: "https://site.api.espn.com/apis/site/v2/sports/soccer"
+
+euroliga:
+  base: "https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026"
+
+# Competiciones. «clave» enlaza con derechos.yaml.
+competiciones:
+  laliga:
+    nombre: "LaLiga EA Sports"
+    deporte: football
+    alias: ["la liga ea sports", "laliga ea sports", "laliga", "spanish laliga"]
+    espn: esp.1
+  copa_rey:
+    nombre: "Copa del Rey"
+    deporte: football
+    alias: ["copa del rey"]
+    espn: esp.copa_del_rey
+  champions:
+    nombre: "Champions League"
+    deporte: football
+    alias: ["champions league", "uefa champions league"]
+    espn: uefa.champions
+  supercopa:
+    nombre: "Supercopa de España"
+    deporte: football
+    alias: ["supercopa de espana", "supercopa"]
+    espn: esp.super_cup
+  liga_endesa:
+    nombre: "Liga Endesa"
+    deporte: basketball
+    alias: ["liga endesa", "endesa liga"]
+  copa_acb:
+    nombre: "Copa ACB"
+    deporte: basketball
+    alias: ["copa del rey", "copa acb"]
+  euroliga:
+    nombre: "Euroliga"
+    deporte: basketball
+    alias: ["euroliga", "euroleague"]
+
+# Traducción de fases (clave normalizada → texto visible)
+fases:
+  "liga regular": "Liga regular"
+  "regular season": "Liga regular"
+  "round of 32": "1/16 de final"
+  "1 16 de final": "1/16 de final"
+  "round of 16": "Octavos de final"
+  "quarterfinals": "Cuartos de final"
+  "semifinals": "Semifinales"
+  "final": "Final"
+  "league phase": "Fase liga"
+  "fase liga": "Fase liga"
+  "knockout round playoffs": "Playoff de eliminatoria"
+  "play in": "Play-In"
+  "playoffs": "Playoffs"
+  "final four": "Final Four"
+
+# Fases del feed de Euroliga (phaseType.code)
+fases_euroliga:
+  RS: "Liga regular"
+  PI: "Play-In"
+  PO: "Playoffs"
+  FF: "Final Four"

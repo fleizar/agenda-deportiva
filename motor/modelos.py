@@ -1,0 +1,138 @@
+"""Contrato JSON de `agenda.json` (PLAN.md, «Modelo de datos y contrato JSON») y modelos internos.
+
+La hora siempre viaja en UTC y se serializa como `AAAA-MM-DDTHH:MM:SSZ`.
+La conversión a Europe/Madrid la hace la app.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
+from typing import Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, field_serializer, field_validator
+
+SCHEMA_VERSION = "1.0"
+ZONA = "Europe/Madrid"
+
+TimeStatus = Literal["confirmed", "estimated", "tbd"]
+Confianza = Literal["confirmed", "probable", "estimated"]
+Ambito = Literal["national", "regional"]
+
+
+def a_utc(valor: datetime) -> datetime:
+    """Normaliza a UTC con zona; un datetime ingenuo se rechaza para evitar errores de zona."""
+    if valor.tzinfo is None:
+        raise ValueError("Se exige una fecha con zona horaria (UTC)")
+    return valor.astimezone(timezone.utc).replace(microsecond=0)
+
+
+def iso_z(valor: datetime) -> str:
+    return a_utc(valor).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class _Base(BaseModel):
+    # La app ignora campos desconocidos; el motor también lo tolera al releer su propia salida.
+    model_config = ConfigDict(extra="ignore")
+
+
+class Dial(_Base):
+    movistar: Optional[int] = None
+    orange: Optional[int] = None
+
+
+class Emision(_Base):
+    channel_id: str
+    channel_name: str
+    platform: str
+    is_free_to_air: bool
+    scope: Ambito = "national"
+    dial: Optional[Dial] = None
+    confidence: Confianza
+    sources: list[str]
+
+
+class Evento(_Base):
+    id: str
+    entity_id: str
+    # Todas las entidades implicadas (p. ej. Real Madrid - Alavés cuenta para las dos).
+    # `entity_id` es la primera; la app filtra por esta lista.
+    entity_ids: list[str]
+    sport: Literal["football", "basketball", "tennis"]
+    competition: str
+    stage: Optional[str] = None
+    home_team: str
+    away_team: str
+    is_home: Optional[bool] = None  # None en tenis
+    venue: Optional[str] = None
+    start_time_utc: datetime
+    time_status: TimeStatus
+    time_note: Optional[str] = None
+    broadcasts: list[Emision] = []
+    sources: list[str]
+    last_updated_utc: datetime
+
+    @field_validator("start_time_utc", "last_updated_utc")
+    @classmethod
+    def _utc(cls, v: datetime) -> datetime:
+        return a_utc(v)
+
+    @field_serializer("start_time_utc", "last_updated_utc")
+    def _ser(self, v: datetime) -> str:
+        return iso_z(v)
+
+
+class EstadoFuente(_Base):
+    ok: bool
+    last_ok_utc: Optional[datetime] = None
+    events: int = 0
+    error: Optional[str] = None
+    aviso: Optional[str] = None
+    epg_generated: Optional[datetime] = None
+
+    @field_serializer("last_ok_utc", "epg_generated")
+    def _ser(self, v: Optional[datetime]) -> Optional[str]:
+        return iso_z(v) if v else None
+
+
+class EstadoTenis(_Base):
+    current_tournament: Optional[str] = None
+    next_tournament: Optional[str] = None
+    next_start: Optional[str] = None  # AAAA-MM-DD, fecha de Madrid
+
+
+class Agenda(_Base):
+    schema_version: str = SCHEMA_VERSION
+    generated_utc: datetime
+    timezone: str = ZONA
+    sources: dict[str, EstadoFuente]
+    tennis_status: EstadoTenis
+    events: list[Evento]
+
+    @field_serializer("generated_utc")
+    def _ser(self, v: datetime) -> str:
+        return iso_z(v)
+
+
+# --------------------------------------------------------------------------------------
+# Modelo interno: lo que devuelve cada fuente antes de fusionar
+# --------------------------------------------------------------------------------------
+@dataclass
+class Partido:
+    fuente: str                      # «espn», «euroliga», «futbolenlatv»
+    entidad: str                     # id de la entidad
+    deporte: str
+    competicion_clave: str
+    competicion: str                 # nombre visible
+    local: str                       # nombre visible del local
+    visitante: str
+    rival: str                       # nombre visible del contrario a la entidad
+    es_local: Optional[bool]         # None en tenis
+    inicio_utc: datetime             # con zona UTC; si hora_pd, es un marcador (12:00 de Madrid)
+    fecha_local: date                # fecha de Madrid
+    fase: Optional[str] = None
+    estadio: Optional[str] = None
+    hora_oficial: bool = False       # la fuente garantiza la hora (ESPN timeValid / Euroliga confirmedTime)
+    hora_pd: bool = False            # «PD»: hora por determinar
+    canal_real: bool = False         # futbolenlatv: hay al menos un canal asignado (no «por confirmar»)
+    canales_raw: list[str] = field(default_factory=list)  # etiquetas originales, para la fase 2
+    id_origen: Optional[str] = None

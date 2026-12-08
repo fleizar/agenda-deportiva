@@ -1,0 +1,35 @@
+# Reglas de derechos de emisión en España, temporada 2026/27 (PLAN.md, «Derechos de emisión»).
+# Solo se usan cuando una emisión no está confirmada por la guía: salen como «estimated».
+# Revisar al empezar cada temporada. Los ids de canal son provisionales hasta que la fase 2
+# cree el catálogo canales.yaml.
+
+version: 1
+
+canales:
+  movistar_plus:      {nombre: "Movistar Plus+", plataforma: "Movistar Plus+", abierto: false, ambito: national}
+  mplus_liga_campeones: {nombre: "M+ Liga de Campeones", plataforma: "Movistar Plus+", abierto: false, ambito: national}
+  mplus_baloncesto:   {nombre: "M+ Baloncesto", plataforma: "Movistar Plus+", abierto: false, ambito: national}
+  dazn:               {nombre: "DAZN", plataforma: "DAZN", abierto: false, ambito: national}
+  eurosport:          {nombre: "Eurosport", plataforma: "Eurosport", abierto: false, ambito: national}
+  hbo_max:            {nombre: "HBO Max", plataforma: "HBO Max", abierto: false, ambito: national}
+  tve:                {nombre: "TVE", plataforma: "RTVE", abierto: true, ambito: national}
+
+# competición (clave) → canales estimados
+reglas:
+  laliga: [movistar_plus, dazn]            # «Movistar Plus+ o DAZN»
+  champions: [mplus_liga_campeones]
+  copa_rey: [movistar_plus]                # algunos partidos en abierto en La 1 / Teledeporte
+  supercopa: [movistar_plus]
+  liga_endesa: [dazn]
+  copa_acb: [dazn]
+  euroliga: [mplus_baloncesto]
+
+# Tenis: la competición varía, se decide por patrón sobre el nombre normalizado (el primero que case)
+tenis:
+  - patron: "open de australia|australian open|roland garros"
+    canales: [eurosport, hbo_max]
+  - patron: "mutua madrid open|madrid open"
+    canales: [movistar_plus, tve]
+  - patron: "wimbledon|us open|masters 1000|atp 500|atp finals|copa davis|davis cup"
+    canales: [movistar_plus]
+  # Exhibiciones y resto: sin regla («Por confirmar»)
