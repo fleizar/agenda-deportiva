@@ -7,7 +7,7 @@ El motor publica un único `agenda.json` en la rama `datos` cada 3 horas; la app
 ## Estructura prevista
 
 ```
-motor/               paquete Python (python -m motor)     [fase 1 completada: calendario]
+motor/               paquete Python (python -m motor)     [fases 1 y 2 completadas: calendario y canales]
 app/                 proyecto Android                      [fase 4 en adelante]
 .github/workflows/   sondeo.yml (fase 0), motor.yml, construir-apk.yml
 .github/scripts/     scripts auxiliares del sondeo
@@ -18,7 +18,7 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 ## Estado
 
-**Fase 1 completada:** motor de calendario (ESPN, Euroliga y fechas de futbolenlatv, fusión y reglas de derechos). Todavía sin canales confirmados por EPG (fase 2), sin flujo de producción (fase 3) ni app (fase 4).
+**Fases 1 y 2 completadas:** motor de calendario (ESPN, Euroliga y fechas de futbolenlatv, fusión y reglas de derechos) y de canales (EPG de dobleM, catálogo `canales.yaml`, emparejamiento y excepciones manuales). Todavía sin flujo de producción (fase 3) ni app (fase 4).
 
 Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decisiones tomadas tras ella.
 
@@ -33,5 +33,9 @@ python -m motor --sin-red --muestras motor/tests/muestras --salida dist/
 ```
 
 Sin `--sin-red` el motor descarga las fuentes (User-Agent propio, 2 s entre peticiones al mismo dominio). `--ahora 2026-12-08T17:00:00Z` fija la fecha de referencia para resultados reproducibles. La salida (`dist/agenda.json`, `dist/estado.json`) no se sube al repositorio.
+
+Configuración (sin tocar Python): `motor/config/entidades.yaml` (alias y exclusiones), `canales.yaml` (lista blanca de canales y ids de las guías), `derechos.yaml` (reglas de derechos) y `excepciones.yaml` (partidos de ETB, correcciones de hora y partidos manuales).
+
+Prueba con la guía entera de dobleM (95 MB, no se guarda en el repositorio): `AGENDA_EPG_COMPLETA=guiatv.xml.gz python -m pytest motor/tests/test_emparejar.py`.
 
 Para regenerar las muestras de las fuentes: pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».
