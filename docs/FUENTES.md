@@ -413,3 +413,25 @@ Los títulos usan `·` como separador de competición, `T26/27` como temporada, 
 - Fechas de Euroliga: `.../games?teamCode=BAS`.
 - Fechas de ACB y tenis: futbolenlatv (`/deporte/baloncesto`, `/deporte/tenis`), con `PD` → `tbd`.
 - Canales: futbolenlatv (`li[title]` + dial) y dobleM (ids literales de las tablas anteriores).
+
+## Decisiones tomadas tras la fase 0
+
+Decididas por el usuario el 8/12/2026, después de revisar este documento.
+
+1. **Lista blanca de canales (fase 2):** se añaden `DAZN LALIGA EA SPORTS` y `Movistar Plus HD` a los ids de dobleM de PLAN.md. Este último es el canal por el que M+ emite un partido de ACB por jornada; el primero es el canal de eventos de DAZN y da 12 días de antelación.
+2. **Regla de la hora (implementada en la fase 1, `motor/fusionar.py`).** Sustituye a la regla de fusión de PLAN.md solo en lo que cambia la decisión; el resto (identidad por entidad + fecha ±36 h + rival normalizado, nunca pisar con «PD») sigue igual. Por orden:
+   1. futbolenlatv con **canal real asignado** (cualquiera salvo «Canal por confirmar» y `LaLiga TV Bar`), hora distinta de «PD» y partido dentro del horizonte: gana futbolenlatv, `confirmed`.
+   2. Hora oficial (`timeValid=true` en ESPN; `confirmedDate` y `confirmedTime` en Euroliga): `confirmed`.
+   3. Hora de ESPN o Euroliga provisional (`timeValid=false`): `estimated`, `time_note` «Hora estimada».
+   4. Solo futbolenlatv: «PD» → `tbd` («Hora por confirmar»); con hora, `confirmed` si está dentro del horizonte y (hay canal real o no es fútbol), y `estimated` en otro caso.
+
+   **Refinamiento propio que conviene validar:** el punto 1 solo vale dentro de `horizonte_hora_confirmada_dias` (35 días, en `entidades.yaml`). Motivo: futbolenlatv asigna canales por contrato a partidos lejanos conservando una hora provisional; por ejemplo, el Real Madrid - Barcelona del 9/5/2027 trae `M+ LALIGA` y las 17:00 locales, mientras que ESPN tiene `timeValid=false`. Sin el límite saldría como `confirmed`. Con él sale `estimated`, que es lo correcto. Igual criterio para ACB y tenis, que solo vienen de futbolenlatv: más allá de 35 días la hora es `estimated`.
+3. **EPG alternativas:** desactivadas por defecto. `tdtchannels` queda configurado como respaldo solo para canales en abierto (ETB, Teledeporte, TVG2). Se implementa en la fase 2.
+4. **Alavés:** la entidad es el Deportivo Alavés de Vitoria, fútbol masculino, primer equipo, Primera División (ESPN id 96). Su nombre visible en la app y en el JSON es «Alavés», nunca «Deportivo». El RC Deportivo (ESPN id 90) es solo un rival y sale como «RC Deportivo». Liga F, Alavés B y cualquier otro equipo del club quedan fuera. Nombres visibles de las entidades: «Real Madrid», «Alavés», «Baskonia» y «Carlos Alcaraz» (coherentes con `recursos/marca/entidades_marca.json`).
+
+### Hallazgos de la fase 1
+
+- ESPN: cubrir al Real Madrid (LaLiga, Copa, Champions, Supercopa) y al Alavés (LaLiga, Copa) exige **6 peticiones** por ejecución, no las 3 que preveía PLAN.md. Con 2 s de pausa son 12 s por ejecución. Se propone ampliar el límite a 6.
+- En las muestras, futbolenlatv y el feed de Euroliga coinciden en la hora de los 23 partidos pendientes del Baskonia salvo uno: Hapoel - Baskonia del 10/2/2027 (19:00 en la guía frente a 19:45 en el feed, sin canal asignado). La regla elige el feed, que es oficial.
+- Una página de futbolenlatv sin tablas de día se trata como fallo de fuente. Con un fallo parcial (una página mala de cuatro), se publican las páginas buenas y la fuente queda con `ok: false`.
+- Los partidos con hora «PD» (tenis, Copa ACB) llevan `start_time_utc` = 12:00 de Madrid de ese día como marcador y `time_status: "tbd"`: la app debe mostrar «Hora por confirmar» e ignorar la hora.
