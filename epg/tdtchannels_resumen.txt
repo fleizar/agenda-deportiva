@@ -1,0 +1,8 @@
+bytes: 640785
+tipo detectado: gzip
+primeros bytes: b'\x1f\x8b\x08\x08d\r\x18k'
+atributos de <tv>: {}
+canales: 189
+programas: 12228
+primer inicio (UTC): 2026-12-07 23:00:00+00:00
+último inicio (UTC): 2026-12-11 22:30:00+00:00

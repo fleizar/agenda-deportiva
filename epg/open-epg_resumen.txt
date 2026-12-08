@@ -1,0 +1,8 @@
+bytes: 1340515
+tipo detectado: gzip
+primeros bytes: b'\x1f\x8b\x08\x08\xe88\x18k'
+atributos de <tv>: {'generator-info-name': 'Open-EPG Visual Processor v1.0', 'generator-info-url': 'https://www.open-epg.com'}
+canales: 552
+programas: 29116
+primer inicio (UTC): 2026-12-06 22:30:00+00:00
+último inicio (UTC): 2026-12-10 17:05:28+00:00
