@@ -25,7 +25,7 @@ def agenda(salida):
 def test_contrato_json(agenda):
     assert agenda["schema_version"] == "1.0" and agenda["timezone"] == "Europe/Madrid"
     assert agenda["generated_utc"] == "2026-12-08T17:00:00Z"
-    assert set(agenda["sources"]) == {"futbolenlatv", "espn", "euroliga"}
+    assert set(agenda["sources"]) == {"futbolenlatv", "espn", "euroliga", "epg_doblem"}
     assert all(s["ok"] for s in agenda["sources"].values())
     assert set(agenda["tennis_status"]) == {"current_tournament", "next_tournament", "next_start"}
     Agenda.model_validate(agenda)  # el JSON cumple el modelo
@@ -38,7 +38,8 @@ def test_campos_de_cada_evento(agenda):
         assert e["entity_id"] == e["entity_ids"][0]
         assert e["id"].startswith("evt_")
         for b in e["broadcasts"]:
-            assert b["confidence"] == "estimated" and b["scope"] in ("national", "regional")
+            assert b["confidence"] in ("confirmed", "probable", "estimated")
+            assert b["scope"] in ("national", "regional") and b["sources"]
 
 
 def test_proximos_partidos_de_las_cuatro_entidades(agenda):

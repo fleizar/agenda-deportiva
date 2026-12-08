@@ -21,6 +21,7 @@ import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, time
 
+from .canales import añadir
 from .config import Config
 from .derechos import emisiones_estimadas
 from .modelos import Evento, Partido
@@ -28,8 +29,8 @@ from .normalizar import madrid_a_utc, similitud, slug, utc_a_madrid_fecha
 
 log = logging.getLogger("motor.fusionar")
 
-PRIORIDAD_NOMBRES = ("futbolenlatv", "euroliga", "espn")  # de dónde se toma el nombre visible del rival
-PRIORIDAD_ESTADIO = ("euroliga", "futbolenlatv", "espn")
+PRIORIDAD_NOMBRES = ("excepciones", "futbolenlatv", "euroliga", "espn")  # de dónde se toma el nombre visible del rival
+PRIORIDAD_ESTADIO = ("excepciones", "euroliga", "futbolenlatv", "espn")
 
 
 @dataclass
@@ -79,6 +80,12 @@ def resolver_hora(cfg: Config, grupo: Grupo, ahora: datetime) -> tuple[datetime,
     def dentro(p: Partido) -> bool:
         return p.inicio_utc - ahora <= horizonte
 
+    manual = next((p for p in grupo.partidos if p.fuente == "excepciones"), None)
+    if manual:  # las excepciones escritas a mano mandan sobre todo
+        if manual.hora_pd:
+            return manual.inicio_utc, "tbd", textos["hora_por_confirmar"]
+        return manual.inicio_utc, "confirmed", None
+
     if fel and not fel.hora_pd and fel.canal_real and dentro(fel):
         return fel.inicio_utc, "confirmed", None
     if oficiales:
@@ -102,7 +109,7 @@ def _primero(grupo: Grupo, orden: tuple[str, ...], campo: str):
     return None
 
 
-def construir_evento(cfg: Config, grupo: Grupo, ahora: datetime) -> Evento:
+def construir_evento(cfg: Config, grupo: Grupo, ahora: datetime, avisos: list[str] | None = None) -> Evento:
     base = grupo.base
     inicio, estado, nota = resolver_hora(cfg, grupo, ahora)
     rival = _primero(grupo, PRIORIDAD_NOMBRES, "rival") or base.rival
@@ -117,14 +124,20 @@ def construir_evento(cfg: Config, grupo: Grupo, ahora: datetime) -> Evento:
     fase = _primero(grupo, ("euroliga", "futbolenlatv", "espn"), "fase") if base.competicion_clave == "euroliga" \
         else _primero(grupo, ("futbolenlatv", "euroliga", "espn"), "fase")
     fecha = utc_a_madrid_fecha(inicio)
+    # Canales de futbolenlatv = confirmados. Las reglas de derechos solo si no hay ninguno.
+    fel = next((p for p in grupo.partidos if p.fuente == "futbolenlatv"), None)
+    emisiones, desconocidas = cfg.catalogo.convertir_etiquetas(fel.canales_raw) if fel else ([], [])
+    if avisos is not None:
+        avisos.extend(desconocidas)
+    estimadas = [] if emisiones else emisiones_estimadas(cfg, base)
     return Evento(
         id=f"evt_{fecha:%Y%m%d}_{base.entidad}_{base.competicion_clave}_{slug(rival)}",
         entity_id=base.entidad, entity_ids=[base.entidad], sport=base.deporte,
         competition=base.competicion, stage=fase, home_team=local, away_team=visitante,
         is_home=base.es_local, venue=_primero(grupo, PRIORIDAD_ESTADIO, "estadio"),
         start_time_utc=inicio, time_status=estado, time_note=nota,
-        broadcasts=emisiones_estimadas(cfg, base),
-        sources=sorted({p.fuente for p in grupo.partidos} | ({"derechos"} if emisiones_estimadas(cfg, base) else set())),
+        broadcasts=emisiones or estimadas,
+        sources=sorted({p.fuente for p in grupo.partidos} | ({"derechos"} if estimadas else set())),
         last_updated_utc=ahora,
     )
 
@@ -143,8 +156,8 @@ def _mismo_encuentro_entre_entidades(cfg: Config, a: Evento, b: Evento) -> bool:
     return eb.es_este(rival(a, ea)) and ea.es_este(rival(b, eb)) and {a.home_team, a.away_team} == {b.home_team, b.away_team}
 
 
-def fusionar(cfg: Config, partidos: list[Partido], ahora: datetime) -> list[Evento]:
-    eventos = [construir_evento(cfg, g, ahora) for g in agrupar(cfg, partidos)]
+def fusionar(cfg: Config, partidos: list[Partido], ahora: datetime, avisos: list[str] | None = None) -> list[Evento]:
+    eventos = [construir_evento(cfg, g, ahora, avisos) for g in agrupar(cfg, partidos)]
     orden = {e.id: i for i, e in enumerate(cfg.entidades)}
     eventos.sort(key=lambda e: (e.start_time_utc, orden[e.entity_id]))
     resultado: list[Evento] = []
@@ -153,6 +166,8 @@ def fusionar(cfg: Config, partidos: list[Partido], ahora: datetime) -> list[Even
         if previo:
             previo.entity_ids = sorted(set(previo.entity_ids) | set(e.entity_ids), key=lambda i: orden[i])
             previo.sources = sorted(set(previo.sources) | set(e.sources))
+            for b in e.broadcasts:
+                añadir(previo, b)
             continue
         resultado.append(e)
     # ids únicos y estables

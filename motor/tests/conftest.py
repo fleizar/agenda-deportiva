@@ -35,3 +35,36 @@ def partidos(cfg, proveedor, ahora):
         assert estado.ok, (nombre, estado.error)
         out[nombre] = ps
     return out
+
+
+@pytest.fixture(scope="session")
+def resultado(cfg, proveedor, ahora):
+    """Motor completo sobre las muestras: (eventos, estados de fuente, programas de la EPG)."""
+    from motor.__main__ import calcular
+    r = calcular(cfg, proveedor, ahora)
+    assert r is not None
+    return r
+
+
+@pytest.fixture(scope="session")
+def eventos(resultado):
+    return resultado[0]
+
+
+@pytest.fixture(scope="session")
+def programas(resultado):
+    return resultado[2]
+
+
+def buscar_evento(eventos, entidad: str, dia: str, rival: str):
+    """Evento de una entidad en una fecha de Madrid (AAAA-MM-DD) cuyo rival contiene `rival`."""
+    from motor.normalizar import plano, utc_a_madrid_fecha
+    hallados = [e for e in eventos if entidad in e.entity_ids
+                and utc_a_madrid_fecha(e.start_time_utc).isoformat() == dia
+                and plano(rival) in plano(f"{e.home_team} {e.away_team}")]
+    assert len(hallados) == 1, (entidad, dia, rival, [e.id for e in hallados])
+    return hallados[0]
+
+
+def canales(evento, confianza: str | None = None) -> set[str]:
+    return {b.channel_id for b in evento.broadcasts if confianza in (None, b.confidence)}

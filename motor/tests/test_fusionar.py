@@ -145,7 +145,7 @@ def test_levante_alaves_es_13z_confirmado(cfg, partidos, ahora):
     assert ev.start_time_utc == datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc)
     assert ev.time_status == "confirmed" and ev.time_note is None
     assert (ev.home_team, ev.away_team, ev.is_home) == ("Levante", "Alavés", False)
-    assert ev.venue and ev.sources == ["derechos", "espn", "futbolenlatv"]
+    assert ev.venue and ev.sources == ["espn", "futbolenlatv"]  # con canales de futbolenlatv no hacen falta las reglas de derechos
 
 
 def test_hora_provisional_sale_estimada(cfg, partidos, ahora):
