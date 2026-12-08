@@ -86,6 +86,9 @@ fetch espn "$E/soccer/uefa.champions/teams/86/schedule?fixture=true&season=2026"
 fetch espn "$E/soccer/uefa.champions/teams" espn/champions-teams.json
 fetch espn "$E/soccer/uefa.champions/scoreboard" espn/champions-scoreboard.json
 fetch espn "$E/soccer/uefa.champions/scoreboard?dates=20261209" espn/champions-scoreboard-20261209.json
+# Supercopa de España (se prueba el identificador de liga más probable)
+fetch espn "$E/soccer/esp.super_cup/teams/86/schedule?fixture=true" espn/supercopa-realmadrid-schedule-fixture.json
+fetch espn "$E/soccer/esp.super_cup/scoreboard" espn/supercopa-scoreboard.json
 # Tenis
 fetch espn "$E/tennis/atp/scoreboard" espn/tenis-atp-scoreboard.json
 
@@ -93,6 +96,15 @@ echo "== Euroliga =="
 F=https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026
 fetch euroliga "$F/games" euroliga/feeds-games.json
 fetch euroliga "$F/clubs" euroliga/feeds-clubs.json
+# El feed devuelve páginas de 50 partidos: se prueban las variantes de paginación habituales
+if ok euroliga/feeds-games.json; then
+  fetch euroliga "$F/games?pageNumber=1" euroliga/feeds-games-pageNumber1.json
+  fetch euroliga "$F/games?pageSize=400" euroliga/feeds-games-pageSize400.json
+  fetch euroliga "$F/games?page=1&size=100" euroliga/feeds-games-page1-size100.json
+  fetch euroliga "$F/games?limit=400" euroliga/feeds-games-limit400.json
+  fetch euroliga "$F/games?teamCode=BAS" euroliga/feeds-games-teamCodeBAS.json
+  fetch euroliga "$F/games?pageSize=400&sort=date" euroliga/feeds-games-pageSize400-sortdate.json
+fi
 if ! ok euroliga/feeds-games.json; then
   A=https://api-live.euroleague.net
   fetch euroliga "$A/v2/competitions/E/seasons/E2026/games" euroliga/apilive-v2-games.json

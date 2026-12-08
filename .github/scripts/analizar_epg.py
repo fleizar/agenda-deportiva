@@ -31,7 +31,7 @@ def parse_fecha(s):
 
 
 canales, programas, entidades = {}, {}, []
-patron = re.compile(r"alav[eé]s|real madrid|baskonia|alcaraz", re.I)
+patron = re.compile(r"alav[eé]s|real madrid|baskonia|alcaraz|obradoiro|retransmisi[oó]n deportiva|euroliga|liga endesa", re.I)
 primero = ultimo = None
 total = 0
 try:
@@ -60,7 +60,7 @@ try:
                 primero = ini if primero is None or ini < primero else primero
                 ultimo = ini if ultimo is None or ini > ultimo else ultimo
             titulo = (el.findtext("title") or "").strip()
-            if len(entidades) < 60 and patron.search(titulo):
+            if len(entidades) < 400 and patron.search(titulo):
                 cat = ",".join(c.text or "" for c in el.findall("category"))
                 entidades.append((cid, el.get("start", ""), titulo, cat))
             el.clear()
