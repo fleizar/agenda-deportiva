@@ -82,7 +82,9 @@ El motor combina cuatro fuentes automáticas y un fichero de excepciones escrito
 
 **Regla de fusión de fechas:** un partido se identifica por entidad + fecha (±36 h) + rival normalizado. Si dos fuentes discrepan en la hora, gana la más específica en este orden: excepciones → EPG en directo → futbolenlatv → Euroliga/ESPN → football-data. Una hora de futbolenlatv marcada «PD» nunca pisa una hora real de otra fuente.
 
-**Frecuencia y respeto a las fuentes:** el motor corre cada 3 horas entre las 6:17 y las 0:17 (hora de Madrid en invierno), más una vez de madrugada. En cada ejecución hace como máximo 4 peticiones a futbolenlatv, 3 a ESPN, 1 a Euroliga y 1 descarga de la EPG (8 MB comprimida). Usa `If-None-Match` / `If-Modified-Since` cuando el servidor lo admite, un User-Agent propio con contacto y 2 segundos de pausa entre peticiones al mismo dominio.
+**Regla de la hora (decidida tras la fase 0, ajustada tras la fase 1):** una hora de ESPN con `timeValid=false` (o de Euroliga sin `confirmedTime`) es provisional y sale como `estimated` con la nota «Hora estimada». Solo es `confirmed` si hay hora oficial o si futbolenlatv ya tiene el partido con un **canal real** asignado (no «Canal por confirmar»); en ese caso gana futbolenlatv. Esa segunda vía solo vale para partidos dentro de un **horizonte de 35 días** (`horizonte_hora_confirmada_dias` en `entidades.yaml`): más allá, futbolenlatv asigna canales por contrato conservando una hora provisional, así que la hora sigue siendo `estimated`. Con «PD» el estado es `tbd`.
+
+**Frecuencia y respeto a las fuentes:** el motor corre cada 3 horas entre las 6:17 y las 0:17 (hora de Madrid en invierno), más una vez de madrugada. En cada ejecución hace como máximo 4 peticiones a futbolenlatv, 6 a ESPN (Real Madrid: LaLiga, Copa, Champions y Supercopa; Alavés: LaLiga y Copa), 1 a Euroliga y 1 descarga de la EPG (8 MB comprimida). Usa `If-None-Match` / `If-Modified-Since` cuando el servidor lo admite, un User-Agent propio con contacto y 2 segundos de pausa entre peticiones al mismo dominio.
 
 ## Canales: EPG y emparejamiento de nombres
 
