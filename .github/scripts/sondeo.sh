@@ -24,12 +24,18 @@ fetch() {
   local out
   out="$(curl -sS -L --compressed --max-time 90 --connect-timeout 20 --max-filesize 157286400 \
         -A "$UA" -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' \
-        -o "$destino" -w '%{http_code}\t%{content_type}' "$url" 2>"$err")"
+        -D "$TMP/cabeceras.txt" -o "$destino" -w '%{http_code}\t%{content_type}' "$url" 2>"$err")"
   local rc=$?
   code="${out%%$'\t'*}"; ctype="${out#*$'\t'}"
   [ -n "$code" ] || code="000"
   local bytes=0
   [ -f "$destino" ] && bytes="$(wc -c < "$destino" | tr -d ' ')"
+  # Cabeceras útiles para el diseño de la caché (de la última respuesta, tras redirecciones)
+  local cab=""
+  if [ -f "$TMP/cabeceras.txt" ]; then
+    cab="$(tr -d '\r' < "$TMP/cabeceras.txt" | awk '{l=tolower($0)} l ~ /^http\//{b=""} l ~ /^(etag|last-modified|cache-control|content-encoding|server|retry-after|x-ratelimit-remaining):/{b=b $0 "; "} END{print b}' | cut -c1-300)"
+    rm -f "$TMP/cabeceras.txt"
+  fi
   local nota=""
   [ $rc -ne 0 ] && nota="curl rc=$rc: $(tr '\n' ' ' < "$err" | cut -c1-160)"
   # En respuestas no 2xx solo se conservan los primeros 20 KB (páginas de error)
@@ -37,7 +43,7 @@ fetch() {
     case "$code" in 2??) ;; *) head -c 20000 "$destino" > "$destino.tmp" && mv "$destino.tmp" "$destino";; esac
   fi
   [ "$guardar" = "si" ] || rel="(no se sube) $rel"
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$fuente" "$url" "$code" "$bytes" "$fecha" "$ctype" "$rel" "$nota" >> "$TSV"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$fuente" "$url" "$code" "$bytes" "$fecha" "$ctype" "$rel" "$nota" "$cab" >> "$TSV"
   echo "[$code] $bytes B  $url"
   sleep 2   # cortesía: 2 s entre peticiones
   return 0
