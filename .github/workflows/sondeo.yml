@@ -1,0 +1,49 @@
+name: Sondeo de fuentes (fase 0)
+
+# Solo manual. Descarga cada fuente una vez y sube las muestras a la rama huérfana `muestras`.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sondeo
+  cancel-in-progress: false
+
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar las fuentes (ninguna falla el trabajo)
+        env:
+          SALIDA: ${{ runner.temp }}/muestras
+          TMP: ${{ runner.temp }}/sondeo_tmp
+        run: bash .github/scripts/sondeo.sh
+
+      - name: Resumen en el panel de Actions
+        if: always()
+        run: |
+          if [ -f "${{ runner.temp }}/muestras/informe.md" ]; then
+            cat "${{ runner.temp }}/muestras/informe.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Subir a la rama huérfana `muestras` (push forzado)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd "${{ runner.temp }}/muestras"
+          git init -q -b muestras
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Muestras del sondeo de fuentes ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            push --force "https://github.com/${REPO}.git" HEAD:refs/heads/muestras

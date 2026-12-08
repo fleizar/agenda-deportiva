@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+app/app/build/
+**/build/
+*.apk
+*.aab
+
+# Firma: nunca se sube (va en secrets)
+*.jks
+*.keystore
+keystore*.b64
+*.pem
+.env
+.env.*
+
+# Muestras y volcados locales de pruebas
+/tmp/
