@@ -1,0 +1,1473 @@
+{
+ "timestamp": "2026-12-08T17:56:02Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 14357,
+  "name": "2026-27 LALIGA",
+  "displayName": "2026-27 Spanish LALIGA",
+  "half": 1
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 14357,
+  "name": "2026-27 LALIGA",
+  "displayName": "2026-27 Spanish LALIGA"
+ },
+ "team": {
+  "id": "96",
+  "abbreviation": "ALA",
+  "displayName": "Alavés"
+ },
+ "events": [
+  {
+   "id": "401882771",
+   "date": "2026-12-12T13:00Z",
+   "name": "Alavés at Levante",
+   "shortName": "ALA @ LEV",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882771",
+     "date": "2026-12-12T13:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadi Ciutat de València"
+     },
+     "competitors": [
+      {
+       "id": "1538",
+       "homeAway": "home",
+       "team": {
+        "id": "1538",
+        "displayName": "Levante",
+        "shortDisplayName": "Levante",
+        "abbreviation": "LEV"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882766",
+   "date": "2026-12-20T17:30Z",
+   "name": "Elche at Alavés",
+   "shortName": "ELC @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882766",
+     "date": "2026-12-20T17:30Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "3751",
+       "homeAway": "away",
+       "team": {
+        "id": "3751",
+        "displayName": "Elche",
+        "shortDisplayName": "Elche",
+        "abbreviation": "ELC"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882756",
+   "date": "2027-01-04T20:00Z",
+   "name": "Alavés at Real Betis",
+   "shortName": "ALA @ BET",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882756",
+     "date": "2027-01-04T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio La Cartuja"
+     },
+     "competitors": [
+      {
+       "id": "244",
+       "homeAway": "home",
+       "team": {
+        "id": "244",
+        "displayName": "Real Betis",
+        "shortDisplayName": "Betis",
+        "abbreviation": "BET"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882746",
+   "date": "2027-01-10T20:00Z",
+   "name": "Real Sociedad at Alavés",
+   "shortName": "RSO @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882746",
+     "date": "2027-01-10T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "89",
+       "homeAway": "away",
+       "team": {
+        "id": "89",
+        "displayName": "Real Sociedad",
+        "shortDisplayName": "Real Sociedad",
+        "abbreviation": "RSO"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882727",
+   "date": "2027-01-17T20:00Z",
+   "name": "Alavés at Villarreal",
+   "shortName": "ALA @ VIL",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882727",
+     "date": "2027-01-17T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio de la Cerámica"
+     },
+     "competitors": [
+      {
+       "id": "102",
+       "homeAway": "home",
+       "team": {
+        "id": "102",
+        "displayName": "Villarreal",
+        "shortDisplayName": "Villarreal",
+        "abbreviation": "VIL"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882726",
+   "date": "2027-01-24T20:00Z",
+   "name": "Barcelona at Alavés",
+   "shortName": "BAR @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882726",
+     "date": "2027-01-24T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "83",
+       "homeAway": "away",
+       "team": {
+        "id": "83",
+        "displayName": "Barcelona",
+        "shortDisplayName": "Barcelona",
+        "abbreviation": "BAR"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882711",
+   "date": "2027-01-31T20:00Z",
+   "name": "Alavés at Málaga",
+   "shortName": "ALA @ MCF",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882711",
+     "date": "2027-01-31T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "La Rosaleda"
+     },
+     "competitors": [
+      {
+       "id": "99",
+       "homeAway": "home",
+       "team": {
+        "id": "99",
+        "displayName": "Málaga",
+        "shortDisplayName": "Málaga",
+        "abbreviation": "MCF"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882706",
+   "date": "2027-02-07T20:00Z",
+   "name": "Celta Vigo at Alavés",
+   "shortName": "CEL @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882706",
+     "date": "2027-02-07T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "85",
+       "homeAway": "away",
+       "team": {
+        "id": "85",
+        "displayName": "Celta Vigo",
+        "shortDisplayName": "Celta Vigo",
+        "abbreviation": "CEL"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882688",
+   "date": "2027-02-14T20:00Z",
+   "name": "Alavés at Valencia",
+   "shortName": "ALA @ VAL",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882688",
+     "date": "2027-02-14T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mestalla Stadium"
+     },
+     "competitors": [
+      {
+       "id": "94",
+       "homeAway": "home",
+       "team": {
+        "id": "94",
+        "displayName": "Valencia",
+        "shortDisplayName": "Valencia",
+        "abbreviation": "VAL"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882686",
+   "date": "2027-02-21T20:00Z",
+   "name": "Racing Santander at Alavés",
+   "shortName": "RAC @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882686",
+     "date": "2027-02-21T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "87",
+       "homeAway": "away",
+       "team": {
+        "id": "87",
+        "displayName": "Racing Santander",
+        "shortDisplayName": "Racing",
+        "abbreviation": "RAC"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882673",
+   "date": "2027-02-28T20:00Z",
+   "name": "Alavés at Getafe",
+   "shortName": "ALA @ GET",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882673",
+     "date": "2027-02-28T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio Coliseum"
+     },
+     "competitors": [
+      {
+       "id": "2922",
+       "homeAway": "home",
+       "team": {
+        "id": "2922",
+        "displayName": "Getafe",
+        "shortDisplayName": "Getafe",
+        "abbreviation": "GET"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882666",
+   "date": "2027-03-07T20:00Z",
+   "name": "Athletic Club at Alavés",
+   "shortName": "ATH @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882666",
+     "date": "2027-03-07T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "93",
+       "homeAway": "away",
+       "team": {
+        "id": "93",
+        "displayName": "Athletic Club",
+        "shortDisplayName": "Athletic",
+        "abbreviation": "ATH"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882656",
+   "date": "2027-03-14T18:00Z",
+   "name": "Sevilla at Alavés",
+   "shortName": "SEV @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882656",
+     "date": "2027-03-14T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "243",
+       "homeAway": "away",
+       "team": {
+        "id": "243",
+        "displayName": "Sevilla",
+        "shortDisplayName": "Sevilla",
+        "abbreviation": "SEV"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882640",
+   "date": "2027-03-21T18:00Z",
+   "name": "Alavés at Real Sociedad",
+   "shortName": "ALA @ RSO",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882640",
+     "date": "2027-03-21T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Reale Arena"
+     },
+     "competitors": [
+      {
+       "id": "89",
+       "homeAway": "home",
+       "team": {
+        "id": "89",
+        "displayName": "Real Sociedad",
+        "shortDisplayName": "Real Sociedad",
+        "abbreviation": "RSO"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882633",
+   "date": "2027-04-04T18:00Z",
+   "name": "Alavés at Elche",
+   "shortName": "ALA @ ELC",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882633",
+     "date": "2027-04-04T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio Martínez Valero"
+     },
+     "competitors": [
+      {
+       "id": "3751",
+       "homeAway": "home",
+       "team": {
+        "id": "3751",
+        "displayName": "Elche",
+        "shortDisplayName": "Elche",
+        "abbreviation": "ELC"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882626",
+   "date": "2027-04-11T18:00Z",
+   "name": "Real Betis at Alavés",
+   "shortName": "BET @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882626",
+     "date": "2027-04-11T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "244",
+       "homeAway": "away",
+       "team": {
+        "id": "244",
+        "displayName": "Real Betis",
+        "shortDisplayName": "Betis",
+        "abbreviation": "BET"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882616",
+   "date": "2027-04-18T18:00Z",
+   "name": "Rayo Vallecano at Alavés",
+   "shortName": "RAY @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882616",
+     "date": "2027-04-18T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "101",
+       "homeAway": "away",
+       "team": {
+        "id": "101",
+        "displayName": "Rayo Vallecano",
+        "shortDisplayName": "Rayo",
+        "abbreviation": "RAY"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882602",
+   "date": "2027-04-21T18:00Z",
+   "name": "Alavés at Osasuna",
+   "shortName": "ALA @ OSA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882602",
+     "date": "2027-04-21T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "El Sadar"
+     },
+     "competitors": [
+      {
+       "id": "97",
+       "homeAway": "home",
+       "team": {
+        "id": "97",
+        "displayName": "Osasuna",
+        "shortDisplayName": "Osasuna",
+        "abbreviation": "OSA"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882596",
+   "date": "2027-05-02T18:00Z",
+   "name": "Alavés at Atlético Madrid",
+   "shortName": "ALA @ ATM",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882596",
+     "date": "2027-05-02T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Riyadh Air Metropolitano"
+     },
+     "competitors": [
+      {
+       "id": "1068",
+       "homeAway": "home",
+       "team": {
+        "id": "1068",
+        "displayName": "Atlético Madrid",
+        "shortDisplayName": "Atlético",
+        "abbreviation": "ATM"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882586",
+   "date": "2027-05-09T18:00Z",
+   "name": "Levante at Alavés",
+   "shortName": "LEV @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882586",
+     "date": "2027-05-09T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "1538",
+       "homeAway": "away",
+       "team": {
+        "id": "1538",
+        "displayName": "Levante",
+        "shortDisplayName": "Levante",
+        "abbreviation": "LEV"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882575",
+   "date": "2027-05-16T18:00Z",
+   "name": "Alavés at Deportivo",
+   "shortName": "ALA @ DEP",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882575",
+     "date": "2027-05-16T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Riazor"
+     },
+     "competitors": [
+      {
+       "id": "90",
+       "homeAway": "home",
+       "team": {
+        "id": "90",
+        "displayName": "Deportivo",
+        "shortDisplayName": "Deportivo",
+        "abbreviation": "DEP"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882566",
+   "date": "2027-05-23T18:00Z",
+   "name": "Real Madrid at Alavés",
+   "shortName": "RMA @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882566",
+     "date": "2027-05-23T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882553",
+   "date": "2027-05-30T18:00Z",
+   "name": "Alavés at Espanyol",
+   "shortName": "ALA @ ESP",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882553",
+     "date": "2027-05-30T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "RCDE Stadium"
+     },
+     "competitors": [
+      {
+       "id": "88",
+       "homeAway": "home",
+       "team": {
+        "id": "88",
+        "displayName": "Espanyol",
+        "shortDisplayName": "Espanyol",
+        "abbreviation": "ESP"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

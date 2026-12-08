@@ -1,0 +1,87 @@
+{
+ "timestamp": "2026-12-08T17:56:35Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 14557,
+  "name": "Second Round",
+  "displayName": "2026-27 Spanish Copa del Rey",
+  "half": 1
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 14556,
+  "name": "Round of 32",
+  "displayName": "2026-27 Spanish Copa del Rey"
+ },
+ "team": {
+  "id": "86",
+  "abbreviation": "RMA",
+  "displayName": "Real Madrid"
+ },
+ "events": [
+  {
+   "id": "401938083",
+   "date": "2026-12-17T20:00Z",
+   "name": "Real Madrid at Real Ávila",
+   "shortName": "RMA @ AVI",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish Copa del Rey"
+   },
+   "seasonType": {
+    "id": "4",
+    "type": 14556,
+    "name": "Round of 32",
+    "abbreviation": "Round of 32"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "3951",
+    "name": "Spanish Copa del Rey",
+    "abbreviation": "Copa del Rey",
+    "slug": "esp.copa_del_rey"
+   },
+   "competitions": [
+    {
+     "id": "401938083",
+     "date": "2026-12-17T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Municipal Adolfo Suárez"
+     },
+     "competitors": [
+      {
+       "id": "22439",
+       "homeAway": "home",
+       "team": {
+        "id": "22439",
+        "displayName": "Real Ávila",
+        "shortDisplayName": "Real Ávila",
+        "abbreviation": "AVI"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "timestamp": "2026-12-08T17:57:23Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 14403,
+  "name": "Semifinals",
+  "displayName": "2026-27 Spanish Supercopa",
+  "half": 1
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 14403,
+  "name": "Semifinals",
+  "displayName": "2026-27 Spanish Supercopa"
+ },
+ "team": {
+  "id": "86",
+  "abbreviation": "RMA",
+  "displayName": "Real Madrid"
+ },
+ "events": [
+  {
+   "id": "401892164",
+   "date": "2027-02-03T19:00Z",
+   "name": "Real Madrid at Real Sociedad",
+   "shortName": "RMA @ RSO",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish Supercopa"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14403,
+    "name": "Semifinals",
+    "abbreviation": "Semifinals"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "8102",
+    "name": "Spanish Supercopa",
+    "abbreviation": "Spanish Supercopa",
+    "slug": "esp.super_cup"
+   },
+   "competitions": [
+    {
+     "id": "401892164",
+     "date": "2027-02-03T19:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Vodafone Park"
+     },
+     "competitors": [
+      {
+       "id": "89",
+       "homeAway": "home",
+       "team": {
+        "id": "89",
+        "displayName": "Real Sociedad",
+        "shortDisplayName": "Real Sociedad",
+        "abbreviation": "RSO"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

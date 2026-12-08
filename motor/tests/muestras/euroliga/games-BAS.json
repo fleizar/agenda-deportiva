@@ -1,0 +1,2028 @@
+{
+ "status": "success",
+ "metadata": {
+  "createdAt": "2026-12-08T17:57:50.244196977Z",
+  "pageItems": 38,
+  "totalItems": 38,
+  "totalPages": 1,
+  "pageNumber": 0,
+  "pageSize": 50,
+  "sort": "date"
+ },
+ "data": [
+  {
+   "id": "4bb6f85e-a8ff-57e7-97d3-caf45b910927",
+   "identifier": "E2026_373",
+   "code": 373,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 38,
+    "name": "Round 38",
+    "alias": "Round 38"
+   },
+   "date": "2027-04-15T18:05:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "tla": "MTA",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "AVU1",
+    "name": "SPYROS KYPRIANOU ATHLETIC CENTER"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "f3276dbb-d974-5c66-ac65-881ec8c6d921",
+   "identifier": "E2026_363",
+   "code": 363,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 37,
+    "name": "Round 37",
+    "alias": "Round 37"
+   },
+   "date": "2027-04-08T18:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "MIL",
+    "name": "Armani Olimpia Milan",
+    "abbreviatedName": "Milan",
+    "tla": "MIL",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "ASX8",
+    "name": "UNIPOL FORUM"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "3cdf06db-2004-50a9-a778-57d315f03dd9",
+   "identifier": "E2026_353",
+   "code": 353,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 36,
+    "name": "Round 36",
+    "alias": "Round 36"
+   },
+   "date": "2027-04-06T18:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "tla": "ASV",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "baf1954d-139f-5559-affa-dde8b46c1536",
+   "identifier": "E2026_348",
+   "code": 348,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 35,
+    "name": "Round 35",
+    "alias": "Round 35"
+   },
+   "date": "2027-04-02T18:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "MUN",
+    "name": "FC Bayern Munich",
+    "abbreviatedName": "Bayern Munich",
+    "tla": "BAY",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "d1e44823-a6db-5061-a4f7-70039af5fc98",
+   "identifier": "E2026_333",
+   "code": 333,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 34,
+    "name": "Round 34",
+    "alias": "Round 34"
+   },
+   "date": "2027-03-25T17:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "IST",
+    "name": "Anadolu Efes Istanbul",
+    "abbreviatedName": "Anadolu Efes",
+    "tla": "EFS",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "AVG2",
+    "name": "TURKCELL BASKETBALL DEVELOPMENT CENTER"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "96b679af-a145-5860-a33d-4339fc7aebdb",
+   "identifier": "E2026_321",
+   "code": 321,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 33,
+    "name": "Round 33",
+    "alias": "Round 33"
+   },
+   "date": "2027-03-23T16:00:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "tla": "DUB",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "ACA4",
+    "name": "COCA-COLA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "216473fb-80a2-5183-a7e0-5978af42b026",
+   "identifier": "E2026_314",
+   "code": 314,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 32,
+    "name": "Round 32",
+    "alias": "Round 32"
+   },
+   "date": "2027-03-18T19:45:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "MAD",
+    "name": "Real Madrid",
+    "abbreviatedName": "Real Madrid",
+    "tla": "RMB",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "ATI7",
+    "name": "MOVISTAR ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "65f95400-55ce-5032-82ee-263abe6d12cf",
+   "identifier": "E2026_308",
+   "code": 308,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 31,
+    "name": "Round 31",
+    "alias": "Round 31"
+   },
+   "date": "2027-03-12T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAR",
+    "name": "FC Barcelona",
+    "abbreviatedName": "FC Barcelona",
+    "tla": "BAR",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "AMH",
+    "name": "PALAU BLAUGRANA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "8e631b06-0429-537b-b658-9487d8e22640",
+   "identifier": "E2026_294",
+   "code": 294,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 30,
+    "name": "Round 30",
+    "alias": "Round 30"
+   },
+   "date": "2027-03-09T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "PAN",
+    "name": "Panathinaikos AKTOR Athens",
+    "abbreviatedName": "Panathinaikos",
+    "tla": "PAO",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "1ceb0eb4-8f4f-553d-8d27-575eaf8d2b5f",
+   "identifier": "E2026_281",
+   "code": 281,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 29,
+    "name": "Round 29",
+    "alias": "Round 29"
+   },
+   "date": "2027-03-04T19:45:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "PAR",
+    "name": "Partizan Mozzart Bet Belgrade",
+    "abbreviatedName": "Partizan",
+    "tla": "PAR",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "9968829d-7b66-51d4-b367-0ac858cb72ce",
+   "identifier": "E2026_271",
+   "code": 271,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 28,
+    "name": "Round 28",
+    "alias": "Round 28"
+   },
+   "date": "2027-02-10T18:45:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "HTA",
+    "name": "Hapoel IBI Tel Aviv",
+    "abbreviatedName": "Hapoel TLV",
+    "tla": "HTA",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "AVK1",
+    "name": "ARENA 8888 SOFIA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "cff602ea-c7ee-57bb-9723-556984e0e0b4",
+   "identifier": "E2026_266",
+   "code": 266,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 27,
+    "name": "Round 27",
+    "alias": "Round 27"
+   },
+   "date": "2027-02-05T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "RED",
+    "name": "Crvena Zvezda Meridianbet Belgrade",
+    "abbreviatedName": "Crvena Zvezda",
+    "tla": "CZV",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "d3d1d85e-2c8e-5e9c-9914-e4e1a7d8dad9",
+   "identifier": "E2026_253",
+   "code": 253,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 26,
+    "name": "Round 26",
+    "alias": "Round 26"
+   },
+   "date": "2027-02-02T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "ULK",
+    "name": "Fenerbahce Tarfin Istanbul",
+    "abbreviatedName": "Fenerbahce",
+    "tla": "FBT",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "6acf51c3-8f30-5cc0-a175-aaff59c93c2c",
+   "identifier": "E2026_242",
+   "code": 242,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 25,
+    "name": "Round 25",
+    "alias": "Round 25"
+   },
+   "date": "2027-01-28T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "ZAL",
+    "name": "Zalgiris Kaunas",
+    "abbreviatedName": "Zalgiris",
+    "tla": "ZAL",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "b35255be-9e05-5aa7-b413-96f9cfe3db00",
+   "identifier": "E2026_234",
+   "code": 234,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 24,
+    "name": "Round 24",
+    "alias": "Round 24"
+   },
+   "date": "2027-01-21T19:45:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "PRS",
+    "name": "Paris Basketball",
+    "abbreviatedName": "Paris",
+    "tla": "PBB",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "AVB11",
+    "name": "ADIDAS ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "00e5ff03-4cfc-5f60-8a82-bb338263d023",
+   "identifier": "E2026_226",
+   "code": 226,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 23,
+    "name": "Round 23",
+    "alias": "Round 23"
+   },
+   "date": "2027-01-15T17:00:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BES",
+    "name": "Besiktas Fuzul Istanbul",
+    "abbreviatedName": "Besiktas",
+    "tla": "BJK",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "AVG2",
+    "name": "TURKCELL BASKETBALL DEVELOPMENT CENTER"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "26d64e35-1f50-598b-85f9-0e6a234e3dd8",
+   "identifier": "E2026_220",
+   "code": 220,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 22,
+    "name": "Round 22",
+    "alias": "Round 22"
+   },
+   "date": "2027-01-13T19:15:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "OLY",
+    "name": "Olympiacos Piraeus",
+    "abbreviatedName": "Olympiacos",
+    "tla": "OLY",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "ASF6",
+    "name": "PEACE AND FRIENDSHIP STADIUM"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "33e75d41-d848-5267-81fd-e18276011916",
+   "identifier": "E2026_209",
+   "code": 209,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 21,
+    "name": "Round 21",
+    "alias": "Round 21"
+   },
+   "date": "2027-01-08T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "tla": "VIR",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "4f72a491-934d-51d7-9743-2f3299d1c811",
+   "identifier": "E2026_192",
+   "code": 192,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 20,
+    "name": "Round 20",
+    "alias": "Round 20"
+   },
+   "date": "2026-12-29T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "PAM",
+    "name": "Valencia Basket",
+    "abbreviatedName": "Valencia",
+    "tla": "VBC",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "d64ad024-f3e0-5374-b3bb-c9aaada716df",
+   "identifier": "E2026_186",
+   "code": 186,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 19,
+    "name": "Round 19",
+    "alias": "Round 19"
+   },
+   "date": "2026-12-23T19:00:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "RED",
+    "name": "Crvena Zvezda Meridianbet Belgrade",
+    "abbreviatedName": "Crvena Zvezda",
+    "tla": "CZV",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "ATM8",
+    "name": "BELGRADE ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "e494034b-363c-5b10-99bf-9a73f7d77508",
+   "identifier": "E2026_177",
+   "code": 177,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 18,
+    "name": "Round 18",
+    "alias": "Round 18"
+   },
+   "date": "2026-12-18T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "PRS",
+    "name": "Paris Basketball",
+    "abbreviatedName": "Paris",
+    "tla": "PBB",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "d59e0286-f5aa-5553-8821-cb47f7e24542",
+   "identifier": "E2026_168",
+   "code": 168,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 17,
+    "name": "Round 17",
+    "alias": "Round 17"
+   },
+   "date": "2026-12-16T19:30:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "away": {
+    "code": "BAR",
+    "name": "FC Barcelona",
+    "abbreviatedName": "FC Barcelona",
+    "tla": "BAR",
+    "score": 0
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "e615d1fe-5773-50ee-aeab-a56beb179af0",
+   "identifier": "E2026_152",
+   "code": 152,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 16,
+    "name": "Round 16",
+    "alias": "Round 16"
+   },
+   "date": "2026-12-10T18:00:00.000Z",
+   "status": "confirmed",
+   "home": {
+    "code": "ZAL",
+    "name": "Zalgiris Kaunas",
+    "abbreviatedName": "Zalgiris",
+    "tla": "ZAL",
+    "score": 0
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 0
+   },
+   "venue": {
+    "code": "ATJ",
+    "name": "ZALGIRIO ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "be86f660-48a2-5ef1-a5cb-c4217b3ad932",
+   "identifier": "E2026_148",
+   "code": 148,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 15,
+    "name": "Round 15",
+    "alias": "Round 15"
+   },
+   "date": "2026-12-03T20:00:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 89
+   },
+   "away": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "tla": "MTA",
+    "score": 64
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "7c115922-ac8c-574d-9c57-5926acc3631c",
+   "identifier": "E2026_138",
+   "code": 138,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 14,
+    "name": "Round 14",
+    "alias": "Round 14"
+   },
+   "date": "2026-11-25T19:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 86
+   },
+   "away": {
+    "code": "IST",
+    "name": "Anadolu Efes Istanbul",
+    "abbreviatedName": "Anadolu Efes",
+    "tla": "EFS",
+    "score": 81
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "0f571a42-1994-5050-83ff-0c9f6cbbfb94",
+   "identifier": "E2026_124",
+   "code": 124,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 13,
+    "name": "Round 13",
+    "alias": "Round 13"
+   },
+   "date": "2026-11-19T19:00:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "MUN",
+    "name": "FC Bayern Munich",
+    "abbreviatedName": "Bayern Munich",
+    "tla": "BAY",
+    "score": 100
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 81
+   },
+   "venue": {
+    "code": "AVE1",
+    "name": "SAP GARDEN"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "8f98c456-5fcb-56b0-8af8-4f8f43e0ab2a",
+   "identifier": "E2026_114",
+   "code": 114,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 12,
+    "name": "Round 12",
+    "alias": "Round 12"
+   },
+   "date": "2026-11-17T19:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 82
+   },
+   "away": {
+    "code": "HTA",
+    "name": "Hapoel IBI Tel Aviv",
+    "abbreviatedName": "Hapoel TLV",
+    "tla": "HTA",
+    "score": 85
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "839ce426-2ee7-504d-80a9-c5ec7a858c68",
+   "identifier": "E2026_102",
+   "code": 102,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 11,
+    "name": "Round 11",
+    "alias": "Round 11"
+   },
+   "date": "2026-11-11T19:45:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "PAR",
+    "name": "Partizan Mozzart Bet Belgrade",
+    "abbreviatedName": "Partizan",
+    "tla": "PAR",
+    "score": 80
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 66
+   },
+   "venue": {
+    "code": "ATM8",
+    "name": "BELGRADE ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "499a082e-c93f-5a4b-ac74-cb037cc0d85a",
+   "identifier": "E2026_92",
+   "code": 92,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 10,
+    "name": "Round 10",
+    "alias": "Round 10"
+   },
+   "date": "2026-11-05T18:00:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "ULK",
+    "name": "Fenerbahce Tarfin Istanbul",
+    "abbreviatedName": "Fenerbahce",
+    "tla": "FBT",
+    "score": 84
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 65
+   },
+   "venue": {
+    "code": "AMY",
+    "name": "ULKER SPORTS AND EVENT HALL"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "4d2bb2a5-6132-556c-95f4-04d70ad3cebd",
+   "identifier": "E2026_85",
+   "code": 85,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 9,
+    "name": "Round 9",
+    "alias": "Round 9"
+   },
+   "date": "2026-10-30T19:00:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "ASV",
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviatedName": "LDLC ASVEL",
+    "tla": "ASV",
+    "score": 94
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 79
+   },
+   "venue": {
+    "code": "AUZ1",
+    "name": "LDLC ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "5b239079-c82e-599e-92c8-0bb5df97f18a",
+   "identifier": "E2026_73",
+   "code": 73,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 8,
+    "name": "Round 8",
+    "alias": "Round 8"
+   },
+   "date": "2026-10-27T20:00:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 86
+   },
+   "away": {
+    "code": "MAD",
+    "name": "Real Madrid",
+    "abbreviatedName": "Real Madrid",
+    "tla": "RMB",
+    "score": 104
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "47204850-ea0a-5720-b38d-eca3aba08ac9",
+   "identifier": "E2026_67",
+   "code": 67,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 7,
+    "name": "Round 7",
+    "alias": "Round 7"
+   },
+   "date": "2026-10-22T18:15:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "PAN",
+    "name": "Panathinaikos AKTOR Athens",
+    "abbreviatedName": "Panathinaikos",
+    "tla": "PAO",
+    "score": 85
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 79
+   },
+   "venue": {
+    "code": "AUM6",
+    "name": "TELEKOM CENTER ATHENS"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "027672e3-2ddf-54ed-b050-f049370ee774",
+   "identifier": "E2026_59",
+   "code": 59,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 6,
+    "name": "Round 6",
+    "alias": "Round 6"
+   },
+   "date": "2026-10-16T18:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "VIR",
+    "name": "Virtus Bologna",
+    "abbreviatedName": "Virtus Bologna",
+    "tla": "VIR",
+    "score": 86
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 78
+   },
+   "venue": {
+    "code": "AIG",
+    "name": "PALADOZZA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "21e6bb3b-6104-5c5c-9e6d-87b92479d0fd",
+   "identifier": "E2026_42",
+   "code": 42,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 5,
+    "name": "Round 5",
+    "alias": "Round 5"
+   },
+   "date": "2026-10-13T18:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 79
+   },
+   "away": {
+    "code": "DUB",
+    "name": "Dubai Basketball",
+    "abbreviatedName": "Dubai",
+    "tla": "DUB",
+    "score": 93
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "65dcc8c5-6380-5f56-9f12-38da99516237",
+   "identifier": "E2026_38",
+   "code": 38,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 4,
+    "name": "Round 4",
+    "alias": "Round 4"
+   },
+   "date": "2026-10-09T18:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 84
+   },
+   "away": {
+    "code": "BES",
+    "name": "Besiktas Fuzul Istanbul",
+    "abbreviatedName": "Besiktas",
+    "tla": "BJK",
+    "score": 92
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "0b86dae4-ccf5-5f34-8820-bf495c9580ed",
+   "identifier": "E2026_27",
+   "code": 27,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 3,
+    "name": "Round 3",
+    "alias": "Round 3"
+   },
+   "date": "2026-10-02T18:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 86
+   },
+   "away": {
+    "code": "MIL",
+    "name": "Armani Olimpia Milan",
+    "abbreviatedName": "Milan",
+    "tla": "MIL",
+    "score": 76
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "eacc883f-57f9-57c6-b189-f143172c2b05",
+   "identifier": "E2026_15",
+   "code": 15,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 2,
+    "name": "Round 2",
+    "alias": "Round 2"
+   },
+   "date": "2026-09-29T18:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "PAM",
+    "name": "Valencia Basket",
+    "abbreviatedName": "Valencia",
+    "tla": "VBC",
+    "score": 111
+   },
+   "away": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 88
+   },
+   "venue": {
+    "code": "AVJ1",
+    "name": "ROIG ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  },
+  {
+   "id": "89574e06-6180-5848-ac54-aba6016f7b65",
+   "identifier": "E2026_5",
+   "code": 5,
+   "season": {
+    "code": "E2026",
+    "name": "EuroLeague 2026-27",
+    "alias": "2026-27",
+    "year": 2026
+   },
+   "competition": {
+    "code": "E",
+    "name": "Euroleague"
+   },
+   "phaseType": {
+    "code": "RS",
+    "name": "Regular Season",
+    "alias": "REGULAR SEASON",
+    "isGroupPhase": true
+   },
+   "round": {
+    "round": 1,
+    "name": "Round 1",
+    "alias": "Round 1"
+   },
+   "date": "2026-09-24T18:30:00.000Z",
+   "status": "result",
+   "home": {
+    "code": "BAS",
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviatedName": "Baskonia",
+    "tla": "KBA",
+    "score": 89
+   },
+   "away": {
+    "code": "OLY",
+    "name": "Olympiacos Piraeus",
+    "abbreviatedName": "Olympiacos",
+    "tla": "OLY",
+    "score": 106
+   },
+   "venue": {
+    "code": "AUC",
+    "name": "BUESA ARENA"
+   },
+   "confirmedDate": true,
+   "confirmedTime": true,
+   "broadcasters": [
+    {
+     "name": "EUROLEAGUE.TV"
+    }
+   ]
+  }
+ ]
+}

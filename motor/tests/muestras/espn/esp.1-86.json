@@ -1,0 +1,1410 @@
+{
+ "timestamp": "2026-12-08T17:56:53Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 14357,
+  "name": "2026-27 LALIGA",
+  "displayName": "2026-27 Spanish LALIGA",
+  "half": 1
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 14357,
+  "name": "2026-27 LALIGA",
+  "displayName": "2026-27 Spanish LALIGA"
+ },
+ "team": {
+  "id": "86",
+  "abbreviation": "RMA",
+  "displayName": "Real Madrid"
+ },
+ "events": [
+  {
+   "id": "401882769",
+   "date": "2026-12-13T20:00Z",
+   "name": "Osasuna at Real Madrid",
+   "shortName": "OSA @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882769",
+     "date": "2026-12-13T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "97",
+       "homeAway": "away",
+       "team": {
+        "id": "97",
+        "displayName": "Osasuna",
+        "shortDisplayName": "Osasuna",
+        "abbreviation": "OSA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882763",
+   "date": "2026-12-20T20:00Z",
+   "name": "Real Madrid at Deportivo",
+   "shortName": "RMA @ DEP",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882763",
+     "date": "2026-12-20T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Riazor"
+     },
+     "competitors": [
+      {
+       "id": "90",
+       "homeAway": "home",
+       "team": {
+        "id": "90",
+        "displayName": "Deportivo",
+        "shortDisplayName": "Deportivo",
+        "abbreviation": "DEP"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882749",
+   "date": "2027-01-03T15:15Z",
+   "name": "Getafe at Real Madrid",
+   "shortName": "GET @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882749",
+     "date": "2027-01-03T15:15Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "2922",
+       "homeAway": "away",
+       "team": {
+        "id": "2922",
+        "displayName": "Getafe",
+        "shortDisplayName": "Getafe",
+        "abbreviation": "GET"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882739",
+   "date": "2027-01-10T20:00Z",
+   "name": "Levante at Real Madrid",
+   "shortName": "LEV @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882739",
+     "date": "2027-01-10T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "1538",
+       "homeAway": "away",
+       "team": {
+        "id": "1538",
+        "displayName": "Levante",
+        "shortDisplayName": "Levante",
+        "abbreviation": "LEV"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882730",
+   "date": "2027-01-17T20:00Z",
+   "name": "Real Madrid at Málaga",
+   "shortName": "RMA @ MCF",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882730",
+     "date": "2027-01-17T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "La Rosaleda"
+     },
+     "competitors": [
+      {
+       "id": "99",
+       "homeAway": "home",
+       "team": {
+        "id": "99",
+        "displayName": "Málaga",
+        "shortDisplayName": "Málaga",
+        "abbreviation": "MCF"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882719",
+   "date": "2027-01-24T20:00Z",
+   "name": "Real Betis at Real Madrid",
+   "shortName": "BET @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882719",
+     "date": "2027-01-24T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "244",
+       "homeAway": "away",
+       "team": {
+        "id": "244",
+        "displayName": "Real Betis",
+        "shortDisplayName": "Betis",
+        "abbreviation": "BET"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882709",
+   "date": "2027-01-31T20:00Z",
+   "name": "Real Madrid at Rayo Vallecano",
+   "shortName": "RMA @ RAY",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882709",
+     "date": "2027-01-31T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio de Vallecas"
+     },
+     "competitors": [
+      {
+       "id": "101",
+       "homeAway": "home",
+       "team": {
+        "id": "101",
+        "displayName": "Rayo Vallecano",
+        "shortDisplayName": "Rayo",
+        "abbreviation": "RAY"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882691",
+   "date": "2027-02-14T20:00Z",
+   "name": "Athletic Club at Real Madrid",
+   "shortName": "ATH @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882691",
+     "date": "2027-02-14T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "93",
+       "homeAway": "away",
+       "team": {
+        "id": "93",
+        "displayName": "Athletic Club",
+        "shortDisplayName": "Athletic",
+        "abbreviation": "ATH"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882678",
+   "date": "2027-02-21T20:00Z",
+   "name": "Real Madrid at Sevilla",
+   "shortName": "RMA @ SEV",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882678",
+     "date": "2027-02-21T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Ramón Sánchez Pizjuán Stadium"
+     },
+     "competitors": [
+      {
+       "id": "243",
+       "homeAway": "home",
+       "team": {
+        "id": "243",
+        "displayName": "Sevilla",
+        "shortDisplayName": "Sevilla",
+        "abbreviation": "SEV"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882668",
+   "date": "2027-02-28T20:00Z",
+   "name": "Valencia at Real Madrid",
+   "shortName": "VAL @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882668",
+     "date": "2027-02-28T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "94",
+       "homeAway": "away",
+       "team": {
+        "id": "94",
+        "displayName": "Valencia",
+        "shortDisplayName": "Valencia",
+        "abbreviation": "VAL"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882657",
+   "date": "2027-03-07T20:00Z",
+   "name": "Real Madrid at Villarreal",
+   "shortName": "RMA @ VIL",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882657",
+     "date": "2027-03-07T20:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio de la Cerámica"
+     },
+     "competitors": [
+      {
+       "id": "102",
+       "homeAway": "home",
+       "team": {
+        "id": "102",
+        "displayName": "Villarreal",
+        "shortDisplayName": "Villarreal",
+        "abbreviation": "VIL"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882647",
+   "date": "2027-03-14T18:00Z",
+   "name": "Espanyol at Real Madrid",
+   "shortName": "ESP @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882647",
+     "date": "2027-03-14T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "88",
+       "homeAway": "away",
+       "team": {
+        "id": "88",
+        "displayName": "Espanyol",
+        "shortDisplayName": "Espanyol",
+        "abbreviation": "ESP"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882645",
+   "date": "2027-03-21T18:00Z",
+   "name": "Real Madrid at Celta Vigo",
+   "shortName": "RMA @ CEL",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882645",
+     "date": "2027-03-21T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Balaidos"
+     },
+     "competitors": [
+      {
+       "id": "85",
+       "homeAway": "home",
+       "team": {
+        "id": "85",
+        "displayName": "Celta Vigo",
+        "shortDisplayName": "Celta Vigo",
+        "abbreviation": "CEL"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882628",
+   "date": "2027-04-04T18:00Z",
+   "name": "Atlético Madrid at Real Madrid",
+   "shortName": "ATM @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882628",
+     "date": "2027-04-04T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "1068",
+       "homeAway": "away",
+       "team": {
+        "id": "1068",
+        "displayName": "Atlético Madrid",
+        "shortDisplayName": "Atlético",
+        "abbreviation": "ATM"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882622",
+   "date": "2027-04-11T18:00Z",
+   "name": "Real Madrid at Osasuna",
+   "shortName": "RMA @ OSA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882622",
+     "date": "2027-04-11T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "El Sadar"
+     },
+     "competitors": [
+      {
+       "id": "97",
+       "homeAway": "home",
+       "team": {
+        "id": "97",
+        "displayName": "Osasuna",
+        "shortDisplayName": "Osasuna",
+        "abbreviation": "OSA"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882610",
+   "date": "2027-04-18T18:00Z",
+   "name": "Real Madrid at Getafe",
+   "shortName": "RMA @ GET",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882610",
+     "date": "2027-04-18T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadio Coliseum"
+     },
+     "competitors": [
+      {
+       "id": "2922",
+       "homeAway": "home",
+       "team": {
+        "id": "2922",
+        "displayName": "Getafe",
+        "shortDisplayName": "Getafe",
+        "abbreviation": "GET"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882600",
+   "date": "2027-04-21T18:00Z",
+   "name": "Elche at Real Madrid",
+   "shortName": "ELC @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882600",
+     "date": "2027-04-21T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "3751",
+       "homeAway": "away",
+       "team": {
+        "id": "3751",
+        "displayName": "Elche",
+        "shortDisplayName": "Elche",
+        "abbreviation": "ELC"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882590",
+   "date": "2027-05-02T18:00Z",
+   "name": "Real Madrid at Levante",
+   "shortName": "RMA @ LEV",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882590",
+     "date": "2027-05-02T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadi Ciutat de València"
+     },
+     "competitors": [
+      {
+       "id": "1538",
+       "homeAway": "home",
+       "team": {
+        "id": "1538",
+        "displayName": "Levante",
+        "shortDisplayName": "Levante",
+        "abbreviation": "LEV"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882579",
+   "date": "2027-05-09T18:00Z",
+   "name": "Barcelona at Real Madrid",
+   "shortName": "BAR @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882579",
+     "date": "2027-05-09T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "83",
+       "homeAway": "away",
+       "team": {
+        "id": "83",
+        "displayName": "Barcelona",
+        "shortDisplayName": "Barcelona",
+        "abbreviation": "BAR"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882569",
+   "date": "2027-05-16T18:00Z",
+   "name": "Racing Santander at Real Madrid",
+   "shortName": "RAC @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882569",
+     "date": "2027-05-16T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "87",
+       "homeAway": "away",
+       "team": {
+        "id": "87",
+        "displayName": "Racing Santander",
+        "shortDisplayName": "Racing",
+        "abbreviation": "RAC"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882566",
+   "date": "2027-05-23T18:00Z",
+   "name": "Real Madrid at Alavés",
+   "shortName": "RMA @ ALA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882566",
+     "date": "2027-05-23T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Mendizorrotza"
+     },
+     "competitors": [
+      {
+       "id": "96",
+       "homeAway": "home",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401882548",
+   "date": "2027-05-30T18:00Z",
+   "name": "Deportivo at Real Madrid",
+   "shortName": "DEP @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish LALIGA"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14357,
+    "name": "2026-27 LALIGA",
+    "abbreviation": "2026-27 LALIGA"
+   },
+   "timeValid": false,
+   "league": {
+    "id": "740",
+    "name": "Spanish LALIGA",
+    "abbreviation": "LALIGA",
+    "slug": "esp.1"
+   },
+   "competitions": [
+    {
+     "id": "401882548",
+     "date": "2027-05-30T18:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "90",
+       "homeAway": "away",
+       "team": {
+        "id": "90",
+        "displayName": "Deportivo",
+        "shortDisplayName": "Deportivo",
+        "abbreviation": "DEP"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "timestamp": "2026-12-08T17:48:32Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 14557,
+  "name": "Second Round",
+  "displayName": "2026-27 Spanish Copa del Rey",
+  "half": 1
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 14556,
+  "name": "Round of 32",
+  "displayName": "2026-27 Spanish Copa del Rey"
+ },
+ "team": {
+  "id": "96",
+  "abbreviation": "ALA",
+  "displayName": "Alavés"
+ },
+ "events": [
+  {
+   "id": "401938085",
+   "date": "2026-12-16T18:00Z",
+   "name": "Alavés at Girona",
+   "shortName": "ALA @ GIR",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 Spanish Copa del Rey"
+   },
+   "seasonType": {
+    "id": "4",
+    "type": 14556,
+    "name": "Round of 32",
+    "abbreviation": "Round of 32"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "3951",
+    "name": "Spanish Copa del Rey",
+    "abbreviation": "Copa del Rey",
+    "slug": "esp.copa_del_rey"
+   },
+   "competitions": [
+    {
+     "id": "401938085",
+     "date": "2026-12-16T18:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Estadi Montilivi"
+     },
+     "competitors": [
+      {
+       "id": "9812",
+       "homeAway": "home",
+       "team": {
+        "id": "9812",
+        "displayName": "Girona",
+        "shortDisplayName": "Girona",
+        "abbreviation": "GIR"
+       }
+      },
+      {
+       "id": "96",
+       "homeAway": "away",
+       "team": {
+        "id": "96",
+        "displayName": "Alavés",
+        "shortDisplayName": "Alavés",
+        "abbreviation": "ALA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "timestamp": "2026-12-08T17:57:11Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 14534,
+  "name": "League Phase",
+  "displayName": "2026-27 UEFA Champions League",
+  "half": 1
+ },
+ "requestedSeason": {
+  "year": 2026,
+  "type": 14534,
+  "name": "League Phase",
+  "displayName": "2026-27 UEFA Champions League"
+ },
+ "team": {
+  "id": "86",
+  "abbreviation": "RMA",
+  "displayName": "Real Madrid"
+ },
+ "events": [
+  {
+   "id": "401915367",
+   "date": "2026-12-09T20:00Z",
+   "name": "Real Madrid at Arsenal",
+   "shortName": "RMA @ ARS",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 UEFA Champions League"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14534,
+    "name": "League Phase",
+    "abbreviation": "League Phase"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "775",
+    "name": "UEFA Champions League",
+    "abbreviation": "UEFA Champions League",
+    "slug": "uefa.champions"
+   },
+   "competitions": [
+    {
+     "id": "401915367",
+     "date": "2026-12-09T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Emirates Stadium"
+     },
+     "competitors": [
+      {
+       "id": "359",
+       "homeAway": "home",
+       "team": {
+        "id": "359",
+        "displayName": "Arsenal",
+        "shortDisplayName": "Arsenal",
+        "abbreviation": "ARS"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401915280",
+   "date": "2027-01-19T20:00Z",
+   "name": "LASK Linz at Real Madrid",
+   "shortName": "LAS @ RMA",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 UEFA Champions League"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14534,
+    "name": "League Phase",
+    "abbreviation": "League Phase"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "775",
+    "name": "UEFA Champions League",
+    "abbreviation": "UEFA Champions League",
+    "slug": "uefa.champions"
+   },
+   "competitions": [
+    {
+     "id": "401915280",
+     "date": "2027-01-19T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Santiago Bernabéu"
+     },
+     "competitors": [
+      {
+       "id": "86",
+       "homeAway": "home",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      },
+      {
+       "id": "4411",
+       "homeAway": "away",
+       "team": {
+        "id": "4411",
+        "displayName": "LASK Linz",
+        "shortDisplayName": "LASK Linz",
+        "abbreviation": "LAS"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "401915270",
+   "date": "2027-01-27T20:00Z",
+   "name": "Real Madrid at Shakhtar Donetsk",
+   "shortName": "RMA @ SHK",
+   "season": {
+    "year": 2026,
+    "displayName": "2026-27 UEFA Champions League"
+   },
+   "seasonType": {
+    "id": "1",
+    "type": 14534,
+    "name": "League Phase",
+    "abbreviation": "League Phase"
+   },
+   "timeValid": true,
+   "league": {
+    "id": "775",
+    "name": "UEFA Champions League",
+    "abbreviation": "UEFA Champions League",
+    "slug": "uefa.champions"
+   },
+   "competitions": [
+    {
+     "id": "401915270",
+     "date": "2027-01-27T20:00Z",
+     "timeValid": true,
+     "neutralSite": false,
+     "venue": {
+      "fullName": "Stamford Bridge"
+     },
+     "competitors": [
+      {
+       "id": "493",
+       "homeAway": "home",
+       "team": {
+        "id": "493",
+        "displayName": "Shakhtar Donetsk",
+        "shortDisplayName": "Shakhtar",
+        "abbreviation": "SHK"
+       }
+      },
+      {
+       "id": "86",
+       "homeAway": "away",
+       "team": {
+        "id": "86",
+        "displayName": "Real Madrid",
+        "shortDisplayName": "Real Madrid",
+        "abbreviation": "RMA"
+       }
+      }
+     ],
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
