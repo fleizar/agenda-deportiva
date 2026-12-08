@@ -95,6 +95,8 @@ class EstadoFuente(_Base):
     epg_generated: Optional[datetime] = None
     # Discrepancias entre la hora del calendario y las emisiones en directo de la guía (solo epg_doblem)
     discrepancias: list[dict] = []
+    # Etiquetas de canal de futbolenlatv que no están en canales.yaml (solo futbolenlatv): hay que añadirlas
+    unmapped_labels: list[str] = []
 
     @field_serializer("last_ok_utc", "epg_generated")
     def _ser(self, v: Optional[datetime]) -> Optional[str]:

@@ -18,7 +18,7 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 ## Estado
 
-**Fases 1 y 2 completadas:** motor de calendario (ESPN, Euroliga y fechas de futbolenlatv, fusión y reglas de derechos) y de canales (EPG de dobleM, catálogo `canales.yaml`, emparejamiento y excepciones manuales). Todavía sin flujo de producción (fase 3) ni app (fase 4).
+**Fases 1 a 3 completadas:** motor de calendario (ESPN, Euroliga y fechas de futbolenlatv, fusión y reglas de derechos) y de canales (EPG de dobleM, catálogo `canales.yaml`, emparejamiento y excepciones manuales). El flujo `motor.yml` publica `agenda.json` cada 3 horas en la rama `datos` ([agenda.json](https://raw.githubusercontent.com/fleizar/agenda-deportiva/datos/agenda.json)). Todavía sin app (fase 4).
 
 Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decisiones tomadas tras ella.
 
@@ -37,5 +37,7 @@ Sin `--sin-red` el motor descarga las fuentes (User-Agent propio, 2 s entre peti
 Configuración (sin tocar Python): `motor/config/entidades.yaml` (alias y exclusiones), `canales.yaml` (lista blanca de canales y ids de las guías), `derechos.yaml` (reglas de derechos) y `excepciones.yaml` (partidos de ETB, correcciones de hora y partidos manuales).
 
 Prueba con la guía entera de dobleM (95 MB, no se guarda en el repositorio): `AGENDA_EPG_COMPLETA=guiatv.xml.gz python -m pytest motor/tests/test_emparejar.py`.
+
+Producción (`.github/workflows/motor.yml`): cron `17 5,8,11,14,17,20,23 * * *` y `17 2 * * *` (UTC) más ejecución manual. Descarga la rama `datos` anterior como caché (ETag / Last-Modified de cada fuente; si una fuente falla se reutiliza su último dato bueno y queda con `ok: false` en `sources`), pasa `pytest`, ejecuta el motor, valida el JSON (`python -m motor.validar`), escribe el resumen en el panel de Actions (`python -m motor.resumen`) y sube la rama huérfana `datos`. Para simular la caída de una fuente: ejecución manual con `falla_fuente=futbolenlatv` (o la variable `FALLA_FUENTE`). `reactivar.yml` vuelve a activar `motor.yml` una vez al mes.
 
 Para regenerar las muestras de las fuentes: pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».

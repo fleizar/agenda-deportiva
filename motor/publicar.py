@@ -34,10 +34,11 @@ def construir_agenda(cfg: Config, eventos: list[Evento], estados: dict[str, Esta
     return Agenda(generated_utc=ahora, sources=estados, tennis_status=estado_tenis(visibles, ahora), events=visibles)
 
 
-def escribir(agenda: Agenda, salida: Path) -> None:
+def escribir(agenda: Agenda, salida: Path, cache: list[dict] | None = None) -> None:
     salida.mkdir(parents=True, exist_ok=True)
     (salida / "agenda.json").write_text(
         json.dumps(agenda.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     estado = {"generated_utc": agenda.model_dump(mode="json")["generated_utc"],
-              "sources": agenda.model_dump(mode="json")["sources"]}
+              "sources": agenda.model_dump(mode="json")["sources"],
+              "cache": cache or []}
     (salida / "estado.json").write_text(json.dumps(estado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

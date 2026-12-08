@@ -1,0 +1,31 @@
+name: Reactivar el motor (mensual)
+
+# Red de seguridad: GitHub desactiva los cron de los repositorios sin actividad durante 60 días. Cada mes se
+# vuelve a pedir que motor.yml esté activado. (Si el propio flujo programado llegara a desactivarse, hay que
+# pulsar «Enable workflow» en la pestaña Actions, o lanzar este flujo a mano.)
+on:
+  schedule:
+    - cron: "41 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: reactivar
+  cancel-in-progress: false
+
+jobs:
+  reactivar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Activar motor.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow enable motor.yml
+          gh workflow list --all
+          echo "motor.yml activado el $(date -u +%Y-%m-%d)" >> "$GITHUB_STEP_SUMMARY"

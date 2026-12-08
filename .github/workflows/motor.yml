@@ -1,0 +1,109 @@
+name: Motor de la agenda
+
+# Cada 3 horas (de 6:17 a 0:17 en invierno, hora de Madrid) y una vez de madrugada. El cron de GitHub va en UTC
+# y se retrasa en horas de carga, por eso los minutos no son redondos.
+on:
+  schedule:
+    - cron: "17 5,8,11,14,17,20,23 * * *"
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      falla_fuente:
+        description: "Simular la caída de fuentes (separadas por comas): futbolenlatv, espn, euroliga, epg_doblem"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+# Dos ejecuciones nunca se solapan: la segunda espera a que acabe la primera.
+concurrency:
+  group: motor
+  cancel-in-progress: false
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Entrada manual o variable del repositorio FALLA_FUENTE (vacía en producción)
+      FALLA_FUENTE: ${{ inputs.falla_fuente || vars.FALLA_FUENTE || '' }}
+      PYTHONUTF8: "1"
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar la rama `datos` anterior (caché por fuente)
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/prev"
+          if git ls-remote --exit-code --heads "https://github.com/${REPO}.git" datos >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch datos "https://github.com/${REPO}.git" "$RUNNER_TEMP/prev"
+            echo "Caché anterior: $(find "$RUNNER_TEMP/prev/cache" -type f 2>/dev/null | wc -l) ficheros"
+          else
+            echo "Todavía no existe la rama datos: se empieza sin caché."
+          fi
+
+      - name: Instalar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: motor/requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: python -m pip install -r motor/requirements-dev.txt
+
+      - name: Pruebas rápidas (sin red)
+        run: python -m pytest -q
+
+      - name: Ejecutar el motor
+        run: |
+          python -m motor --salida "$RUNNER_TEMP/out" --cache-previa "$RUNNER_TEMP/prev/cache"
+
+      - name: Validar agenda.json contra el modelo
+        run: python -m motor.validar "$RUNNER_TEMP/out/agenda.json"
+
+      - name: Resumen en el panel de Actions
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/out/agenda.json" ]; then
+            python -m motor.resumen "$RUNNER_TEMP/out" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### El motor no generó agenda.json: no se toca la rama \`datos\`." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -n "${FALLA_FUENTE}" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "> Caída simulada de: \`${FALLA_FUENTE}\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publicar en la rama huérfana `datos` (push forzado)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          PUB="$RUNNER_TEMP/pub"
+          rm -rf "$PUB" && mkdir -p "$PUB"
+          cp "$RUNNER_TEMP/out/agenda.json" "$RUNNER_TEMP/out/estado.json" "$PUB/"
+          cp -r "$RUNNER_TEMP/out/cache" "$PUB/cache"
+          cat > "$PUB/LEEME.md" <<'TXT'
+          Rama generada por `.github/workflows/motor.yml`; no editar a mano. Se reescribe en cada ejecución.
+
+          - `agenda.json`: el contrato que lee la app.
+          - `estado.json`: estado de cada fuente y de la caché de la última ejecución.
+          - `cache/`: último dato bueno de cada fuente, con su `.meta.json` (ETag y Last-Modified) para las
+            peticiones condicionales y para reutilizarlo si una fuente falla.
+          TXT
+          sed -i 's/^          //' "$PUB/LEEME.md"
+          cd "$PUB"
+          git init -q -b datos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Agenda $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            push --force "https://github.com/${REPO}.git" HEAD:refs/heads/datos
