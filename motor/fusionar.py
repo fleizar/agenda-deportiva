@@ -129,14 +129,14 @@ def construir_evento(cfg: Config, grupo: Grupo, ahora: datetime, avisos: list[st
     emisiones, desconocidas = cfg.catalogo.convertir_etiquetas(fel.canales_raw) if fel else ([], [])
     if avisos is not None:
         avisos.extend(desconocidas)
-    estimadas = [] if emisiones else emisiones_estimadas(cfg, base)
+    estimadas = [] if any(not e.venue_only for e in emisiones) else emisiones_estimadas(cfg, base)
     return Evento(
         id=f"evt_{fecha:%Y%m%d}_{base.entidad}_{base.competicion_clave}_{slug(rival)}",
         entity_id=base.entidad, entity_ids=[base.entidad], sport=base.deporte,
         competition=base.competicion, stage=fase, home_team=local, away_team=visitante,
         is_home=base.es_local, venue=_primero(grupo, PRIORIDAD_ESTADIO, "estadio"),
         start_time_utc=inicio, time_status=estado, time_note=nota,
-        broadcasts=emisiones or estimadas,
+        broadcasts=emisiones + estimadas,
         sources=sorted({p.fuente for p in grupo.partidos} | ({"derechos"} if estimadas else set())),
         last_updated_utc=ahora,
         hora_oficial=any(p.fuente == "excepciones" or (p.fuente in ("espn", "euroliga") and p.hora_oficial)

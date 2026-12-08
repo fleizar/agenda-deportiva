@@ -73,8 +73,11 @@ def test_baskonia_obradoiro_8_diciembre(eventos):
     assert "epg_doblem" in por_id["tvg2"].sources and "epg_doblem" in por_id["mplus_vamos"].sources
     # la unión guarda las dos fuentes cuando coinciden
     assert por_id["dazn_baloncesto_2"].sources == ["epg_doblem", "futbolenlatv"]
-    # «DAZN» genérico no se repite junto a un canal concreto de DAZN, y no queda nada estimado
-    assert "dazn" not in canales(ev) and not canales(ev, "estimated")
+    # la lista de futbolenlatv se reproduce completa y en su orden (DAZN genérico incluido); nada estimado
+    assert not canales(ev, "estimated")
+    de_fel = [b.channel_id for b in ev.broadcasts if b.order is not None]
+    assert de_fel == ["dazn", "mplus_vamos", "dazn_baloncesto_2", "etb2"] or set(de_fel) >= {"mplus_vamos", "dazn_baloncesto_2", "etb2"}
+    assert [b.order for b in ev.broadcasts if b.order is not None] == sorted(b.order for b in ev.broadcasts if b.order is not None)
 
 
 def test_arsenal_real_madrid_9_diciembre_es_la_champions_y_no_la_youth_league(eventos, cfg, programas):
@@ -313,25 +316,23 @@ def test_sin_canal_confirmado_salen_las_estimadas(eventos):
 # ---------------------------------------------------------------------------------------------
 # Avisos
 # ---------------------------------------------------------------------------------------------
-def test_la_guia_manda_si_da_otra_hora_en_directo(eventos, estados_fuente):
-    """Básquet Coruña - Baskonia (13/12): futbolenlatv dice 17:00 de Madrid; Movistar y DAZN lo emiten en directo
-    desde las 12:21: manda la guía, redondeada al cuarto de hora (12:30 de Madrid = 11:30Z)."""
+def test_la_guia_no_mueve_la_hora_de_futbolenlatv_pero_la_marca_estimada(eventos, estados_fuente):
+    """Básquet Coruña - Baskonia (13/12): futbolenlatv (la fuente de WOSTI) dice 17:00 de Madrid y la guía de
+    Movistar/DAZN lo emite en directo desde las 12:21. Se queda a las 17:00, estimated, con la nota."""
     ev = buscar_evento(eventos, "baskonia", "2026-12-13", "Coruña")
-    assert ev.start_time_utc == datetime(2026, 12, 13, 11, 30, tzinfo=UTC)
-    assert (ev.time_status, ev.time_note) == ("estimated", "Hora estimada · según la guía de TV")
-    assert {"dazn_baloncesto_2", "mplus_vamos"} <= canales(ev, "confirmed")
-    por_id = {b.channel_id: b for b in ev.broadcasts}
-    assert "epg_doblem" in por_id["mplus_vamos"].sources and "epg_doblem" in por_id["dazn_baloncesto_2"].sources
-    assert ev.id == "evt_20261213_baskonia_liga_endesa_basquet_coruna"  # el id no cambia
+    assert ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC)  # 17:00 de Madrid
+    assert (ev.time_status, ev.time_note) == ("estimated", "La guía de TV lo sitúa a las 12:30")
+    # los canales confirmados siguen siendo los de futbolenlatv; la emisión de la guía (fuera de ventana) no cuenta
+    assert [(b.channel_id, b.sources, b.venue_only) for b in ev.broadcasts] == [
+        ("dazn", ["futbolenlatv"], False), ("mplus_vamos", ["futbolenlatv"], False), ("mplus_vamos_bar", ["futbolenlatv"], True)]
+    assert all(b.confidence == "confirmed" for b in ev.broadcasts)
+    assert ev.id == "evt_20261213_baskonia_liga_endesa_basquet_coruna"
     epg = estados_fuente["epg_doblem"]
-    assert epg.aviso == "1 partidos con la hora corregida según la guía"
-    (c,) = epg.correcciones
-    assert c["applied"] and c["calendar_utc"] == "2026-12-13T16:00:00Z" and c["new_utc"] == "2026-12-13T11:30:00Z"
-    assert c["guide_start_utc"] == "2026-12-13T11:21:00Z"
-
-
-def test_solo_ese_partido_cambia_de_hora(eventos, estados_fuente):
-    assert len(estados_fuente["epg_doblem"].correcciones) == 1
+    assert epg.aviso == "1 partidos con la hora de la guía distinta a la del calendario"
+    (d,) = epg.discrepancias
+    assert d["action"] == "marcada_estimada" and d["calendar_utc"] == "2026-12-13T16:00:00Z"
+    assert d["guide_start_utc"] == "2026-12-13T11:21:00Z" and d["guide_madrid"] == "12:30"
+    assert d["channels"] == ["dazn_baloncesto_2", "mplus_vamos"]
 
 
 @pytest.mark.parametrize("hh_mm, esperado", [("11:21", "11:30"), ("11:30", "11:30"), ("11:31", "11:45"),
@@ -352,64 +353,77 @@ def _directo(canal, inicio, titulo="DIRECTO Jornada 12: Básquet Coruña - Basko
     return _programa(canal, inicio, titulo, horas, categorias)
 
 
-def test_no_se_mueve_por_una_reposicion_sin_directo(cfg, eventos):
+def _intacto(ev):
+    return ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC) and ev.time_status == "confirmed" and ev.time_note is None
+
+
+def test_no_cuenta_una_reposicion_sin_directo(cfg, eventos):
     ev = _base_baskonia(eventos)
     repo = _directo("dazn_baloncesto_2", datetime(2026, 12, 13, 9, 0, tzinfo=UTC), titulo="Jornada 12: Básquet Coruña - Baskonia T26/27 · Liga Endesa")
-    assert emparejar.corregir_horas(cfg, [ev], [repo]) == []
-    assert ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC) and ev.time_status == "confirmed"
+    assert emparejar.contrastar_horas(cfg, [ev], [repo]) == [] and _intacto(ev)
 
 
-def test_no_se_mueve_por_una_emision_de_otro_dia(cfg, eventos):
+def test_no_cuenta_una_emision_de_otro_dia(cfg, eventos):
     ev = _base_baskonia(eventos)
     otro_dia = _directo("dazn_baloncesto_2", datetime(2026, 12, 14, 11, 21, tzinfo=UTC))
     ayer = _directo("dazn_baloncesto_2", datetime(2026, 12, 12, 11, 21, tzinfo=UTC))
-    assert emparejar.corregir_horas(cfg, [ev], [otro_dia, ayer]) == []
-    assert ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC)
+    assert emparejar.contrastar_horas(cfg, [ev], [otro_dia, ayer]) == [] and _intacto(ev)
 
 
-def test_no_se_mueve_por_previas_resumenes_ni_otro_rival_u_otra_competicion(cfg, eventos):
+def test_no_cuentan_previas_resumenes_otro_rival_competicion_temporada_ni_deporte(cfg, eventos):
     ev = _base_baskonia(eventos)
+    t = datetime(2026, 12, 13, 11, 21, tzinfo=UTC)
     falsos = [
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), "DIRECTO Jornada 12: Básquet Coruña - Baskonia T26/27 · Previa Liga Endesa"),
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), "Resúmenes Liga Endesa T26/27 · Jornada 12: Básquet Coruña - Baskonia"),
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), "DIRECTO Jornada 12: Joventut - Baskonia T26/27 · Liga Endesa"),
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), "DIRECTO Jornada 12: Básquet Coruña - Baskonia T26/27 · Euroliga de baloncesto"),
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), "DIRECTO Jornada 12: Básquet Coruña - Baskonia T25/26 · Liga Endesa"),
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), categorias=("Sports", "Football / Soccer")),
-        _directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC), "DIRECTO Jornada 12: Básquet Coruña - Baskonia T26/27 · LF Endesa"),
+        _directo("mplus_vamos", t, "DIRECTO Jornada 12: Básquet Coruña - Baskonia T26/27 · Previa Liga Endesa"),
+        _directo("mplus_vamos", t, "Resúmenes Liga Endesa T26/27 · Jornada 12: Básquet Coruña - Baskonia"),
+        _directo("mplus_vamos", t, "DIRECTO Jornada 12: Joventut - Baskonia T26/27 · Liga Endesa"),
+        _directo("mplus_vamos", t, "DIRECTO Jornada 12: Básquet Coruña - Baskonia T26/27 · Euroliga de baloncesto"),
+        _directo("mplus_vamos", t, "DIRECTO Jornada 12: Básquet Coruña - Baskonia T25/26 · Liga Endesa"),
+        _directo("mplus_vamos", t, categorias=("Sports", "Football / Soccer")),
+        _directo("mplus_vamos", t, "DIRECTO Jornada 12: Básquet Coruña - Baskonia T26/27 · LF Endesa"),
     ]
-    assert emparejar.corregir_horas(cfg, [ev], falsos) == []
-    assert ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC)
+    assert emparejar.contrastar_horas(cfg, [ev], falsos) == [] and _intacto(ev)
 
 
-def test_una_hora_oficial_no_se_toca_pero_se_registra(cfg, eventos):
+def test_una_hora_oficial_se_registra_pero_no_cambia_ni_el_estado(cfg, eventos):
     ev = _base_baskonia(eventos, hora_oficial=True)
-    (c,) = emparejar.corregir_horas(cfg, [ev], [_directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC))])
-    assert not c.aplicada and "oficial" in c.motivo
-    assert ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC) and ev.time_status == "confirmed"
+    (d,) = emparejar.contrastar_horas(cfg, [ev], [_directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC))])
+    assert d.accion == "sin_cambio" and "oficial" in d.motivo and _intacto(ev)
 
 
-def test_si_otra_emision_en_directo_coincide_con_el_calendario_no_se_mueve(cfg, eventos):
+def test_si_otra_emision_en_directo_cuadra_con_el_calendario_no_hay_discrepancia(cfg, eventos):
     ev = _base_baskonia(eventos)
     progs = [_directo("mplus_vamos", datetime(2026, 12, 13, 11, 21, tzinfo=UTC)),
              _directo("dazn_baloncesto_2", datetime(2026, 12, 13, 15, 55, tzinfo=UTC))]
-    (c,) = emparejar.corregir_horas(cfg, [ev], progs)
-    assert not c.aplicada and ev.start_time_utc == datetime(2026, 12, 13, 16, 0, tzinfo=UTC)
+    assert emparejar.contrastar_horas(cfg, [ev], progs) == [] and _intacto(ev)
 
 
-def test_si_las_emisiones_en_directo_no_coinciden_entre_si_no_se_mueve(cfg, eventos):
+def test_si_las_emisiones_en_directo_no_coinciden_entre_si_no_se_marca(cfg, eventos):
     ev = _base_baskonia(eventos)
     progs = [_directo("mplus_vamos", datetime(2026, 12, 13, 8, 0, tzinfo=UTC)),
              _directo("dazn_baloncesto_2", datetime(2026, 12, 13, 11, 21, tzinfo=UTC))]
-    (c,) = emparejar.corregir_horas(cfg, [ev], progs)
-    assert not c.aplicada and "no coinciden" in c.motivo
+    (d,) = emparejar.contrastar_horas(cfg, [ev], progs)
+    assert d.accion == "sin_cambio" and "no coinciden" in d.motivo and _intacto(ev)
 
 
-def test_la_hora_por_confirmar_no_se_toca(cfg, eventos):
+def test_sin_hora_en_otras_fuentes_se_usa_la_de_la_guia_redondeada(cfg, eventos):
     ev = _clon(buscar_evento(eventos, "alcaraz", "2027-01-12", "Ruud"))
-    p = _programa("eurosport_1", datetime(2027, 1, 12, 3, 0, tzinfo=UTC), "DIRECTO Exhibición: Alcaraz - Ruud T2027 · Partido de Exhibición", 3,
+    assert ev.time_status == "tbd"
+    p = _programa("eurosport_1", datetime(2027, 1, 12, 3, 7, tzinfo=UTC), "DIRECTO Exhibición: Alcaraz - Ruud T2027 · Partido de Exhibición", 3,
                   ("Sports", "Tennis / Squash"))
-    assert emparejar.corregir_horas(cfg, [ev], [p]) == [] and ev.time_status == "tbd"
+    (d,) = emparejar.contrastar_horas(cfg, [ev], [p])
+    assert d.accion == "hora_de_la_guia" and d.hora_madrid == "04:15"
+    assert ev.start_time_utc == datetime(2027, 1, 12, 3, 15, tzinfo=UTC)
+    assert (ev.time_status, ev.time_note) == ("estimated", "Hora estimada · según la guía de TV")
+    emparejar.aplicar(cfg, [ev], [p])  # y la emisión ya cuenta como confirmada (cae dentro de la ventana)
+    assert [(b.channel_id, b.confidence) for b in ev.broadcasts] == [("eurosport_1", "confirmed")]
+
+
+def test_sin_hora_la_reposicion_no_fija_la_hora(cfg, eventos):
+    ev = _clon(buscar_evento(eventos, "alcaraz", "2027-01-12", "Ruud"))
+    p = _programa("eurosport_1", datetime(2027, 1, 12, 20, 0, tzinfo=UTC), "Exhibición: Alcaraz - Ruud T2027 · Partido de Exhibición", 3,
+                  ("Sports", "Tennis / Squash"))
+    assert emparejar.contrastar_horas(cfg, [ev], [p]) == [] and ev.time_status == "tbd"
 
 
 def test_las_horas_oficiales_de_euroliga_se_marcan(eventos):

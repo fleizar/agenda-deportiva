@@ -44,7 +44,11 @@ def _titulos(filas) -> list[str]:
 
 def _canal_real(cfg: Config, canales: list[str]) -> bool:
     """¿Hay al menos un canal asignado? Cuentan los conocidos y los desconocidos; no «por confirmar» ni los bares."""
-    return any(cfg.catalogo.clasificar(c).tipo in ("canal", "desconocida") for c in canales)
+    for c in canales:
+        k = cfg.catalogo.clasificar(c)
+        if k.tipo == "desconocida" or (k.tipo == "canal" and not k.canal.solo_hosteleria):
+            return True
+    return False
 
 
 def _inicio(dia: date, hora: str, meta: str | None) -> tuple[datetime, bool]:

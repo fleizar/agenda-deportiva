@@ -63,29 +63,28 @@ def calcular(cfg, proveedor: Proveedor, ahora: datetime):
         estados["futbolenlatv"].aviso = f"{len(etiquetas)} etiquetas de canal desconocidas: {', '.join(etiquetas)}"[:300]
     excepciones.aplicar_correcciones(cfg, eventos)
     programas = leer_guias(cfg, proveedor, ahora, estados)
-    correcciones = emparejar.corregir_horas(cfg, eventos, programas)   # antes de emparejar: la ventana usa la hora nueva
-    for c in correcciones:
+    discrepancias = emparejar.contrastar_horas(cfg, eventos, programas)   # antes de emparejar: la hora de la guía puede fijar un «PD»
+    for c in discrepancias:
         ev = next(e for e in eventos if e.id == c.evento_id)
-        log.warning("Hora según la guía: %s - %s (%s): calendario %s UTC, guía %s UTC (%s) -> %s",
+        log.warning("Hora de la guía distinta: %s - %s (%s): calendario %s UTC, guía %s UTC (%s): %s",
                     ev.home_team, ev.away_team, ev.id, c.hora_calendario.strftime("%d/%m %H:%M"),
                     c.hora_guia.strftime("%d/%m %H:%M"), ", ".join(c.canales),
-                    c.hora_nueva.strftime("%d/%m %H:%M UTC") if c.aplicada else f"sin cambio ({c.motivo})")
+                    {"marcada_estimada": f"se mantiene el calendario; la guía lo sitúa a las {c.hora_madrid} de Madrid",
+                     "hora_de_la_guia": f"sin hora en otras fuentes: se usa las {c.hora_madrid} de Madrid",
+                     "sin_cambio": f"sin cambio ({c.motivo})"}[c.accion])
     asignadas = excepciones.asignar(cfg, eventos)
     n = emparejar.aplicar(cfg, eventos, programas, asignadas)
     n += excepciones.aplicar_emisiones(cfg, eventos, asignadas)
     for ev in eventos:
         emparejar.finalizar(cfg, ev)
     log.info("Emisiones confirmadas por guía o excepciones: %d", n)
-    if correcciones and estados.get(epg_doblem.FUENTE) and estados[epg_doblem.FUENTE].ok:
-        aplicadas = sum(c.aplicada for c in correcciones)
-        estados[epg_doblem.FUENTE].aviso = (f"{aplicadas} partidos con la hora corregida según la guía"
-                                            + (f"; {len(correcciones) - aplicadas} discrepancias sin cambio"
-                                               if len(correcciones) > aplicadas else ""))
-        estados[epg_doblem.FUENTE].correcciones = [
+    if discrepancias and estados.get(epg_doblem.FUENTE) and estados[epg_doblem.FUENTE].ok:
+        estados[epg_doblem.FUENTE].aviso = f"{len(discrepancias)} partidos con la hora de la guía distinta a la del calendario"
+        estados[epg_doblem.FUENTE].discrepancias = [
             {"event_id": c.evento_id, "calendar_utc": c.hora_calendario.strftime("%Y-%m-%dT%H:%M:%SZ"),
-             "guide_start_utc": c.hora_guia.strftime("%Y-%m-%dT%H:%M:%SZ"), "applied": c.aplicada,
-             "new_utc": c.hora_nueva.strftime("%Y-%m-%dT%H:%M:%SZ") if c.aplicada else None, "channels": list(c.canales)}
-            for c in correcciones]
+             "guide_start_utc": c.hora_guia.strftime("%Y-%m-%dT%H:%M:%SZ"), "guide_madrid": c.hora_madrid,
+             "action": c.accion, "reason": c.motivo or None, "channels": list(c.canales)}
+            for c in discrepancias]
     return eventos, estados, programas
 
 

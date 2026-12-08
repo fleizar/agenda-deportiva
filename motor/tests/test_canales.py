@@ -66,8 +66,10 @@ def test_nombre_de_etiqueta_quita_dial_ambito_y_afiliacion():
 def test_clasificar_etiquetas_de_futbolenlatv(cfg):
     cat = cfg.catalogo
     assert cat.clasificar("Canal por confirmar").tipo == "pendiente"
-    assert cat.clasificar("LaLiga TV Bar").tipo == "ignorada"
-    assert cat.clasificar("M+ #Vamos Bar (307)").tipo == "ignorada"
+    for bar in ("LaLiga TV Bar", "M+ #Vamos Bar (307)", "LaLiga TV M3", "M3 LaLiga TV"):
+        k = cat.clasificar(bar)
+        assert k.tipo == "canal" and k.canal.solo_hosteleria, bar
+    assert cat.clasificar("M+ #Vamos (11 y 50)").canal.id == "mplus_vamos"
     assert cat.clasificar("Canal que no existe (M999)").tipo == "desconocida"
     c = cat.clasificar("M+ LALIGA (M54 O110)")
     assert c.tipo == "canal" and c.canal.id == "mplus_laliga" and c.dial == Dial(movistar=54, orange=110)
@@ -76,29 +78,47 @@ def test_clasificar_etiquetas_de_futbolenlatv(cfg):
     assert cat.clasificar("Movistar+").canal.id == "movistar_plus"
 
 
-def test_convertir_etiquetas_a_emisiones_confirmadas(cfg):
+def test_convertir_etiquetas_reproduce_la_lista_de_futbolenlatv_en_su_orden(cfg):
     emisiones, desconocidas = cfg.catalogo.convertir_etiquetas([
-        "DAZN (Ver en directo)", "M+ Vamos (11 y 50)", "DAZN Baloncesto 2 (M75 O127)", "ETB2 (País Vasco)",
-        "LaLiga TV Bar", "Canal por confirmar", "Etiqueta rara"])
+        "DAZN (Ver en directo)", "M+ Vamos (11 y 50)", "Canal por confirmar", "DAZN Baloncesto 2 (M75 O127)",
+        "ETB2 (País Vasco)", "LaLiga TV Bar", "Etiqueta rara"])
     assert desconocidas == ["Etiqueta rara"]
+    assert [(e.channel_id, e.order) for e in emisiones] == [
+        ("dazn", 1), ("mplus_vamos", 2), ("dazn_baloncesto_2", 3), ("etb2", 4), ("laliga_tv_bar", 5)]
     por_id = {e.channel_id: e for e in emisiones}
-    # «DAZN» genérico desaparece si hay un canal concreto de DAZN
-    assert set(por_id) == {"mplus_vamos", "dazn_baloncesto_2", "etb2"}
     assert all(e.confidence == "confirmed" and e.sources == ["futbolenlatv"] for e in emisiones)
     assert por_id["etb2"].scope == "regional" and por_id["etb2"].is_free_to_air
     assert por_id["dazn_baloncesto_2"].dial == Dial(movistar=75, orange=127)
     assert not por_id["mplus_vamos"].is_free_to_air
+    assert por_id["laliga_tv_bar"].venue_only and not por_id["dazn"].venue_only
 
 
-def test_dazn_generico_se_conserva_si_es_el_unico(cfg):
-    emisiones, _ = cfg.catalogo.convertir_etiquetas(["DAZN (Ver en directo)", "LaLiga TV Bar"])
-    assert [e.channel_id for e in emisiones] == ["dazn"]
+def test_canal_por_confirmar_no_genera_emision(cfg):
+    emisiones, desconocidas = cfg.catalogo.convertir_etiquetas(["Canal por confirmar"])
+    assert emisiones == [] and desconocidas == []
 
 
-def test_dazn_gratis_es_en_abierto(cfg):
-    emisiones, _ = cfg.catalogo.convertir_etiquetas(["DAZN App Gratis (Ver gratis)", "DAZN LaLiga (M55 O113)"])
+def test_dazn_y_dazn_gratis_son_canales_distintos(cfg):
+    emisiones, _ = cfg.catalogo.convertir_etiquetas(
+        ["DAZN App Gratis (Ver gratis)", "DAZN LaLiga (M55 O113)", "DAZN (Ver en directo)"])
     por_id = {e.channel_id: e for e in emisiones}
-    assert por_id["dazn_gratis"].is_free_to_air and not por_id["dazn_laliga"].is_free_to_air
+    assert set(por_id) == {"dazn_gratis", "dazn_laliga", "dazn"}
+    assert por_id["dazn_gratis"].is_free_to_air and not por_id["dazn_laliga"].is_free_to_air and not por_id["dazn"].is_free_to_air
+
+
+def test_etiquetas_de_wosti_estan_mapeadas(cfg):
+    for etiqueta, canal in [("LALIGA TV BAR", "laliga_tv_bar"), ("M+ LaLiga HDR", "mplus_laliga_hdr"),
+                            ("M+ Liga de Campeones 4", "mplus_liga_campeones_4"), ("M+ #Vamos", "mplus_vamos"),
+                            ("DAZN", "dazn"), ("DAZN App Gratis", "dazn_gratis"), ("DAZN LaLiga", "dazn_laliga"),
+                            ("Movistar Plus+", "movistar_plus"), ("M+ Baloncesto 2", "mplus_baloncesto_2"),
+                            ("LaLiga TV", "laliga_tv"), ("M3 LaLiga TV", "laliga_tv")]:
+        assert cfg.catalogo.clasificar(etiqueta).canal.id == canal, etiqueta
+
+
+def test_los_canales_de_hosteleria_no_cuentan_como_canal_real(cfg):
+    from motor.fuentes.futbolenlatv import _canal_real
+    assert not _canal_real(cfg, ["LaLiga TV Bar", "Canal por confirmar"])
+    assert _canal_real(cfg, ["LaLiga TV Bar", "DAZN (Ver en directo)"])
 
 
 def test_tdtchannels_solo_incluye_canales_en_abierto(cfg):

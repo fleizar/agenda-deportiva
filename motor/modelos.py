@@ -50,6 +50,8 @@ class Emision(_Base):
     confidence: Confianza
     sources: list[str]
     note: Optional[str] = None   # p. ej. «sesión del torneo» en las emisiones probables
+    venue_only: bool = False     # canal solo para bares y hostelería (LaLiga TV Bar…)
+    order: Optional[int] = None  # posición en la lista de futbolenlatv (1, 2…); None si no la trae
 
 
 class Evento(_Base):
@@ -91,8 +93,8 @@ class EstadoFuente(_Base):
     error: Optional[str] = None
     aviso: Optional[str] = None
     epg_generated: Optional[datetime] = None
-    # Horas corregidas (o discrepancias sin cambio) según la guía de TV; solo la fuente epg_doblem
-    correcciones: list[dict] = []
+    # Discrepancias entre la hora del calendario y las emisiones en directo de la guía (solo epg_doblem)
+    discrepancias: list[dict] = []
 
     @field_serializer("last_ok_utc", "epg_generated")
     def _ser(self, v: Optional[datetime]) -> Optional[str]:

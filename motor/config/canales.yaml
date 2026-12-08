@@ -9,6 +9,7 @@
 #   nombre, plataforma        texto visible
 #   abierto                   en abierto (por defecto false)
 #   ambito                    national (por defecto) o regional (autonómicas: solo visibles en su comunidad)
+#   solo_hosteleria           canal para bares y hostelería (no se ve en casa): `venue_only` en la emisión
 #   generico                  etiqueta de plataforma sin canal concreto (p. ej. «DAZN (Ver en directo)»);
 #                             se descarta si hay un canal concreto de la misma plataforma
 #   dial                      {movistar: N, orange: N}; si falta, se usa el dial que traiga futbolenlatv
@@ -36,11 +37,12 @@ epg:
     "DAZN LALIGA EA SPORTS": laliga
     "DAZN LALIGA EA SPORTS 2": laliga
 
-# Etiquetas de futbolenlatv que significan «todavía sin canal»
+# Etiquetas de futbolenlatv que significan «todavía sin canal»: no generan emisión (el partido queda sin canal confirmado)
 etiquetas_pendientes: ["Canal por confirmar"]
 
-# Etiquetas de futbolenlatv que no son una emisión para el espectador (bares): se ignoran
-etiquetas_ignoradas: ["LaLiga TV Bar", "LaLiga TV M3", "M+ #Vamos Bar"]
+# futbolenlatv es la fuente de la app WOSTI: la lista de canales de cada partido se reproduce completa y en
+# su orden (`order` en la emisión). Una etiqueta que no esté aquí no genera emisión y se lista como
+# «no mapeada» en el resumen de cada ejecución para añadirla.
 
 canales:
   # Movistar Plus+
@@ -226,7 +228,7 @@ canales:
     nombre: "M+ Vamos"
     plataforma: "Movistar Plus+"
     doblem: ["M+ Vamos HD"]
-    futbolenlatv: ["M+ Vamos"]
+    futbolenlatv: ["M+ Vamos", "M+ #Vamos"]
   mplus_vamos_2:
     nombre: "M+ Vamos 2"
     plataforma: "Movistar Plus+"
@@ -237,6 +239,23 @@ canales:
     plataforma: "Movistar Plus+"
     doblem: ["M+ Vamos 3"]
     futbolenlatv: ["M+ Vamos 3"]
+
+  # Canales de hostelería (futbolenlatv los lista junto a los demás; no cuentan como canal en casa)
+  laliga_tv_bar:
+    nombre: "LaLiga TV Bar"
+    plataforma: "Hostelería"
+    solo_hosteleria: true
+    futbolenlatv: ["LaLiga TV Bar"]
+  laliga_tv:
+    nombre: "LaLiga TV"
+    plataforma: "Hostelería"
+    solo_hosteleria: true
+    futbolenlatv: ["LaLiga TV M3", "M3 LaLiga TV", "LaLiga TV"]
+  mplus_vamos_bar:
+    nombre: "M+ #Vamos Bar"
+    plataforma: "Hostelería"
+    solo_hosteleria: true
+    futbolenlatv: ["M+ #Vamos Bar"]
 
   # DAZN
   dazn:

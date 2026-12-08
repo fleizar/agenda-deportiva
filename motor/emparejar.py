@@ -26,7 +26,7 @@ from .canales import ORDEN_CONFIANZA, añadir
 from .config import Config, Entidad
 from .fuentes.epg_doblem import Programa
 from .modelos import Evento
-from .normalizar import plano, similitud, utc_a_madrid_fecha
+from .normalizar import MADRID, plano, similitud, utc_a_madrid_fecha
 
 log = logging.getLogger("motor.emparejar")
 
@@ -169,11 +169,12 @@ def coincide(cfg: Config, ev: Evento, programa: Programa, analisis: Analisis, en
 # Unión de emisiones
 # ----------------------------------------------------------------------------------------------
 def finalizar(cfg: Config, ev: Evento) -> None:
-    """Las estimadas por derechos solo valen sin ninguna confirmada; sin genéricos redundantes; orden estable."""
-    if any(b.confidence == "confirmed" for b in ev.broadcasts):
+    """Las estimadas por derechos solo valen sin ninguna confirmada (los canales de hostelería no cuentan).
+    Orden: primero la lista de futbolenlatv tal cual (`order`), después el resto."""
+    if any(b.confidence == "confirmed" and not b.venue_only for b in ev.broadcasts):
         ev.broadcasts = [b for b in ev.broadcasts if b.confidence != "estimated"]
-    ev.broadcasts = cfg.catalogo.sin_genericos(ev.broadcasts)
-    ev.broadcasts.sort(key=lambda b: (ORDEN_CONFIANZA[b.confidence], b.is_free_to_air is False, b.channel_name))
+    ev.broadcasts.sort(key=lambda b: (b.order is None, b.order or 0, ORDEN_CONFIANZA[b.confidence],
+                                      b.is_free_to_air is False, b.channel_name))
     fuentes = set(ev.sources) | {x for b in ev.broadcasts for x in b.sources}
     if not any(b.confidence == "estimated" for b in ev.broadcasts):
         fuentes.discard("derechos")
@@ -215,14 +216,15 @@ def buscar(cfg: Config, eventos: list[Evento], programas: list[Programa]) -> lis
 
 
 @dataclass(frozen=True)
-class CorreccionHora:
+class DiscrepanciaHora:
     evento_id: str
     canales: tuple[str, ...]          # canales de la guía que emiten el partido en directo
     hora_calendario: datetime
     hora_guia: datetime               # inicio de la emisión
-    hora_nueva: datetime              # inicio redondeado al cuarto de hora siguiente
-    aplicada: bool
-    motivo: str = ""                  # por qué no se aplicó
+    hora_madrid: str                  # inicio redondeado al cuarto de hora siguiente, «HH:MM» de Madrid
+    hora_nueva: datetime              # el mismo instante en UTC
+    accion: str                       # «marcada_estimada», «hora_de_la_guia» o «sin_cambio»
+    motivo: str = ""                  # por qué no se hizo nada (solo con «sin_cambio»)
 
 
 def cuarto_de_hora_siguiente(valor: datetime) -> datetime:
@@ -237,44 +239,51 @@ def cuarto_de_hora_siguiente(valor: datetime) -> datetime:
 _TOLERANCIA_EMISIONES = timedelta(minutes=30)
 
 
-def corregir_horas(cfg: Config, eventos: list[Evento], programas: list[Programa]) -> list[CorreccionHora]:
-    """Si la guía emite en directo el partido otro rato del mismo día, manda la guía (PLAN.md, regla de la hora).
+def contrastar_horas(cfg: Config, eventos: list[Evento], programas: list[Programa]) -> list[DiscrepanciaHora]:
+    """Contrasta la hora del calendario con las emisiones en directo de la guía (PLAN.md, regla de la hora).
 
-    Condiciones: emisión de la lista blanca con la entidad y el rival en el título, «DIRECTO», categoría del
-    deporte correcto, mismo día de Madrid que el calendario y fuera de la ventana de -25/+15 min. Las
-    reposiciones (sin «DIRECTO»), las previas, los resúmenes y las emisiones de otro día no mueven nada. La hora
-    nueva es el inicio de la emisión redondeado al cuarto de hora siguiente y sale `estimated`. Una hora oficial
-    (Euroliga, ESPN con `timeValid`, excepciones.yaml) no se toca: solo se registra la discrepancia.
+    La guía NUNCA mueve la hora de un partido que futbolenlatv o una fuente oficial ya fijan (futbolenlatv es
+    más precisa que la guía de los operadores, cuyas emisiones empiezan antes del partido):
+      - emisión en directo del mismo día fuera de la ventana de -25/+15 min -> se conserva la hora del
+        calendario, el partido pasa a `estimated` con la nota «La guía de TV lo sitúa a las HH:MM» y esa
+        emisión NO se cuenta como confirmada (queda fuera de la ventana);
+      - hora oficial (Euroliga, ESPN `timeValid`, excepciones.yaml): no se toca nada, solo se registra;
+      - partido sin hora en ninguna otra fuente («PD»): la hora de la guía, redondeada al cuarto de hora
+        siguiente, se usa como `estimated`.
+    No cuentan las reposiciones (sin «DIRECTO»), previas, resúmenes ni emisiones de otro día, ni si otra
+    emisión en directo ya cuadra con el calendario, ni si las emisiones en directo no coinciden entre sí.
     """
     preparados = [(p, a) for p, a in _preparar(cfg, programas) if a is not None and a.directo]
-    resultado: list[CorreccionHora] = []
+    resultado: list[DiscrepanciaHora] = []
     for ev in eventos:
-        if ev.time_status == "tbd":
-            continue
         dia = utc_a_madrid_fecha(ev.start_time_utc)
-        candidatas = [p for p, a in preparados
-                      if utc_a_madrid_fecha(p.inicio_utc) == dia and not en_ventana(cfg, ev, p)
-                      and any(coincide(cfg, ev, p, a, cfg.entidad(i)) for i in ev.entity_ids)]
+        mismo_dia = [p for p, a in preparados if utc_a_madrid_fecha(p.inicio_utc) == dia
+                     and any(coincide(cfg, ev, p, a, cfg.entidad(i)) for i in ev.entity_ids)]
+        pd = ev.time_status == "tbd"
+        if pd:
+            candidatas = mismo_dia
+        else:
+            if any(en_ventana(cfg, ev, p) for p in mismo_dia):
+                continue  # otra emisión en directo cuadra con el calendario
+            candidatas = mismo_dia
         if not candidatas:
             continue
-        en_hora = any(en_ventana(cfg, ev, p) and any(coincide(cfg, ev, p, a, cfg.entidad(i)) for i in ev.entity_ids)
-                      for p, a in preparados)
         inicio = min(p.inicio_utc for p in candidatas)
         nueva = cuarto_de_hora_siguiente(inicio)
+        hora_madrid = nueva.astimezone(MADRID).strftime("%H:%M")
         canales = tuple(sorted({p.canal_id for p in candidatas}))
         motivo = ""
-        if en_hora:
-            motivo = "otra emisión en directo coincide con la hora del calendario"
-        elif max(p.inicio_utc for p in candidatas) - inicio > _TOLERANCIA_EMISIONES:
+        if max(p.inicio_utc for p in candidatas) - inicio > _TOLERANCIA_EMISIONES:
             motivo = "las emisiones en directo no coinciden entre sí"
         elif ev.hora_oficial:
             motivo = "la hora la confirma una fuente oficial"
-        c = CorreccionHora(ev.id, canales, ev.start_time_utc, inicio, nueva, aplicada=not motivo, motivo=motivo)
-        if c.aplicada:
-            ev.start_time_utc = nueva
-            ev.time_status, ev.time_note = "estimated", cfg.textos["hora_segun_guia"]
-            ev.sources = sorted(set(ev.sources) | {candidatas[0].fuente})
-        resultado.append(c)
+        antes = ev.start_time_utc
+        accion = "sin_cambio" if motivo else ("hora_de_la_guia" if pd else "marcada_estimada")
+        if accion == "hora_de_la_guia":
+            ev.start_time_utc, ev.time_status, ev.time_note = nueva, "estimated", cfg.textos["hora_segun_guia"]
+        elif accion == "marcada_estimada":
+            ev.time_status, ev.time_note = "estimated", cfg.textos["guia_situa"].format(hora=hora_madrid)
+        resultado.append(DiscrepanciaHora(ev.id, canales, antes, inicio, hora_madrid, nueva, accion, motivo))
     return resultado
 
 

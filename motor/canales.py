@@ -50,6 +50,7 @@ class Canal:
     abierto: bool = False
     ambito: str = "national"
     generico: bool = False
+    solo_hosteleria: bool = False
     dial: Optional[Dial] = None
     doblem: tuple[str, ...] = ()
     tdtchannels: tuple[str, ...] = ()
@@ -69,7 +70,6 @@ class Catalogo:
     canales: dict[str, Canal]
     epg: dict[str, Any]
     pendientes: frozenset[str] = frozenset()
-    ignoradas: frozenset[str] = frozenset()
     _por_doblem: dict[str, Canal] = field(default_factory=dict)
     _por_tdt: dict[str, Canal] = field(default_factory=dict)
     _por_etiqueta: dict[str, Canal] = field(default_factory=dict)
@@ -98,30 +98,27 @@ class Catalogo:
         nombre = nombre_de_etiqueta(etiqueta)
         if not nombre or nombre in self.pendientes:
             return Clasificacion("pendiente")
-        if nombre in self.ignoradas:
-            return Clasificacion("ignorada")
         canal = self._por_etiqueta.get(nombre)
         if canal is None:
             return Clasificacion("desconocida")
         return Clasificacion("canal", canal, canal.dial or dial_de_etiqueta(etiqueta))
 
     def convertir_etiquetas(self, etiquetas: list[str]) -> tuple[list[Emision], list[str]]:
-        """Etiquetas de futbolenlatv -> emisiones confirmadas. Devuelve también las etiquetas desconocidas."""
-        vistos: dict[str, Clasificacion] = {}
+        """Etiquetas de futbolenlatv -> emisiones confirmadas, en el orden de la guía (`order` = 1, 2…).
+
+        «Canal por confirmar» no genera emisión. Devuelve también las etiquetas desconocidas (sin mapear).
+        """
+        vistos: dict[str, Emision] = {}
         desconocidas: list[str] = []
         for e in etiquetas:
             c = self.clasificar(e)
             if c.tipo == "desconocida":
                 desconocidas.append(e)
             elif c.tipo == "canal" and c.canal.id not in vistos:
-                vistos[c.canal.id] = c
-        emisiones = [self.emision(c.canal, "confirmed", ["futbolenlatv"], dial=c.dial) for c in vistos.values()]
-        return self.sin_genericos(emisiones), desconocidas
-
-    def sin_genericos(self, emisiones: list[Emision]) -> list[Emision]:
-        """Quita las etiquetas de plataforma («DAZN») si ya hay un canal concreto de esa plataforma."""
-        concretas = {e.platform for e in emisiones if not self.canales[e.channel_id].generico}
-        return [e for e in emisiones if not (self.canales[e.channel_id].generico and e.platform in concretas)]
+                em = self.emision(c.canal, "confirmed", ["futbolenlatv"], dial=c.dial)
+                em.order = len(vistos) + 1
+                vistos[c.canal.id] = em
+        return list(vistos.values()), desconocidas
 
     # ---- construcción de emisiones ---------------------------------------------------------
     def emision(self, canal: Canal, confianza: str, fuentes: list[str],
@@ -129,7 +126,7 @@ class Catalogo:
         return Emision(
             channel_id=canal.id, channel_name=canal.nombre, platform=canal.plataforma,
             is_free_to_air=canal.abierto, scope=canal.ambito, dial=canal.dial or dial,
-            confidence=confianza, sources=list(fuentes), note=nota,
+            confidence=confianza, sources=list(fuentes), note=nota, venue_only=canal.solo_hosteleria,
         )
 
 
@@ -139,14 +136,14 @@ def cargar_catalogo(datos: dict[str, Any]) -> Catalogo:
         dial = Dial(**c["dial"]) if c.get("dial") else None
         canales[id_] = Canal(
             id=id_, nombre=c["nombre"], plataforma=c["plataforma"], abierto=bool(c.get("abierto", False)),
-            ambito=c.get("ambito", "national"), generico=bool(c.get("generico", False)), dial=dial,
+            ambito=c.get("ambito", "national"), generico=bool(c.get("generico", False)),
+            solo_hosteleria=bool(c.get("solo_hosteleria", False)), dial=dial,
             doblem=tuple(c.get("doblem", ())), tdtchannels=tuple(c.get("tdtchannels", ())),
             futbolenlatv=tuple(c.get("futbolenlatv", ())),
         )
     return Catalogo(
         canales=canales, epg=datos.get("epg", {}),
         pendientes=frozenset(plano(x) for x in datos.get("etiquetas_pendientes", [])),
-        ignoradas=frozenset(plano(x) for x in datos.get("etiquetas_ignoradas", [])),
     )
 
 
@@ -164,3 +161,5 @@ def añadir(ev: Evento, nueva: Emision) -> None:
         previa.confidence = nueva.confidence
     previa.dial = previa.dial or nueva.dial
     previa.note = previa.note or nueva.note
+    if nueva.order is not None and (previa.order is None or nueva.order < previa.order):
+        previa.order = nueva.order
