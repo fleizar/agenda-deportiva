@@ -18,6 +18,8 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 ## Estado
 
-**Fase 0 en curso:** repositorio y sondeo de fuentes. Todavía no hay motor ni app.
+**Fase 0 completada:** repositorio, flujo de sondeo (`sondeo.yml`) y muestras reales de cada fuente en la rama `muestras`; resultados en [docs/FUENTES.md](docs/FUENTES.md) (ids de ESPN, código de Euroliga, estructura HTML de futbolenlatv y EPG). Todavía no hay motor ni app: la siguiente es la fase 1 (motor: calendario).
 
-Documentación: [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md).
+Documentación: [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md) · [fuentes de datos](docs/FUENTES.md).
+
+Para regenerar las muestras: pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».
