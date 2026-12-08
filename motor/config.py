@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 import yaml
 
+from .canales import Catalogo, cargar_catalogo
 from .normalizar import plano
 
 DIR_CONFIG = Path(__file__).parent / "config"
@@ -57,6 +58,9 @@ class Config:
     espn: dict[str, Any]
     euroliga: dict[str, Any]
     derechos: dict[str, Any] = field(default_factory=dict)
+    emparejamiento: dict[str, Any] = field(default_factory=dict)
+    catalogo: Optional[Catalogo] = None
+    excepciones: dict[str, Any] = field(default_factory=dict)
 
     def entidad(self, id_: str) -> Entidad:
         for e in self.entidades:
@@ -74,6 +78,13 @@ class Config:
         p = plano(nombre)
         for c in self.competiciones.values():
             if c.deporte == deporte and p in c.alias:
+                return c
+        return None
+
+    def competicion_por_nombre(self, deporte: str, nombre: str | None) -> Optional[Competicion]:
+        p = plano(nombre)
+        for c in self.competiciones.values():
+            if c.deporte == deporte and plano(c.nombre) == p:
                 return c
         return None
 
@@ -136,4 +147,7 @@ def cargar(dir_config: Path | None = None) -> Config:
         fases_euroliga=ent.get("fases_euroliga", {}),
         futbolenlatv=ent["futbolenlatv"], espn=ent["espn"], euroliga=ent["euroliga"],
         derechos=_leer("derechos.yaml", d),
+        emparejamiento=ent.get("emparejamiento", {}),
+        catalogo=cargar_catalogo(_leer("canales.yaml", d)),
+        excepciones=_leer("excepciones.yaml", d),
     )

@@ -13,15 +13,6 @@ from .normalizar import plano
 FUENTE_DERECHOS = "derechos"
 
 
-def _emision(canales: dict, canal_id: str) -> Emision:
-    c = canales[canal_id]
-    return Emision(
-        channel_id=canal_id, channel_name=c["nombre"], platform=c["plataforma"],
-        is_free_to_air=bool(c["abierto"]), scope=c.get("ambito", "national"),
-        dial=None, confidence="estimated", sources=[FUENTE_DERECHOS],
-    )
-
-
 def canales_estimados(cfg: Config, deporte: str, competicion_clave: str, competicion: str) -> list[str]:
     d = cfg.derechos
     if deporte == "tennis":
@@ -35,4 +26,4 @@ def canales_estimados(cfg: Config, deporte: str, competicion_clave: str, competi
 
 def emisiones_estimadas(cfg: Config, p: Partido) -> list[Emision]:
     ids = canales_estimados(cfg, p.deporte, p.competicion_clave, p.competicion)
-    return [_emision(cfg.derechos["canales"], i) for i in ids]
+    return [cfg.catalogo.emision(cfg.catalogo.canales[i], "estimated", [FUENTE_DERECHOS]) for i in ids]

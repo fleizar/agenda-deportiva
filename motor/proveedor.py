@@ -6,10 +6,11 @@ lo resuelve. Así el mismo código de lectura sirve para producción y para las 
 from __future__ import annotations
 
 import logging
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import BinaryIO, Protocol
 from urllib.parse import urlsplit
 
 import httpx
@@ -36,6 +37,10 @@ class Recurso:
 class Proveedor(Protocol):
     def texto(self, recurso: Recurso) -> str: ...
 
+    def abrir(self, recurso: Recurso) -> BinaryIO:
+        """Fichero binario completo (p. ej. la EPG comprimida), que quien llama debe cerrar."""
+        ...
+
 
 class ProveedorMuestras:
     """Lee los recursos de una carpeta (recortes reales de la rama `muestras`)."""
@@ -47,6 +52,14 @@ class ProveedorMuestras:
         ruta = self.carpeta / recurso.muestra
         try:
             return ruta.read_text(encoding="utf-8")
+        except OSError as e:
+            raise ErrorFuente(f"falta la muestra {recurso.muestra}: {e.strerror or e}") from e
+
+
+    def abrir(self, recurso: Recurso) -> BinaryIO:
+        ruta = self.carpeta / recurso.muestra
+        try:
+            return open(ruta, "rb")
         except OSError as e:
             raise ErrorFuente(f"falta la muestra {recurso.muestra}: {e.strerror or e}") from e
 
@@ -75,3 +88,27 @@ class ProveedorRed:
         if r.status_code != 200:
             raise ErrorFuente(f"HTTP {r.status_code}")
         return r.text
+
+    def abrir(self, recurso: Recurso) -> BinaryIO:
+        """Descarga en flujo a un fichero temporal (la EPG comprimida pesa unos 8 MB)."""
+        dominio = urlsplit(recurso.url).netloc
+        espera = self._ultima.get(dominio, 0.0) + self.pausa - time.monotonic()
+        if espera > 0:
+            time.sleep(espera)
+        destino = tempfile.TemporaryFile()  # se borra al cerrarlo
+        try:
+            with self._cliente.stream("GET", recurso.url) as r:
+                if r.status_code != 200:
+                    raise ErrorFuente(f"HTTP {r.status_code}")
+                for trozo in r.iter_raw(65536):
+                    destino.write(trozo)
+        except httpx.HTTPError as e:
+            destino.close()
+            raise ErrorFuente(f"{type(e).__name__}: {e}") from e
+        except ErrorFuente:
+            destino.close()
+            raise
+        finally:
+            self._ultima[dominio] = time.monotonic()
+        destino.seek(0)
+        return destino

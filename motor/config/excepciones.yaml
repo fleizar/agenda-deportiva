@@ -1,0 +1,40 @@
+# Excepciones escritas a mano. Tienen prioridad sobre cualquier fuente automática.
+# Se editan desde GitHub (también desde el móvil). Las fechas y horas son de Europe/Madrid.
+#
+# Un partido se localiza por entidad + fecha + rival (rival con la misma similitud que usa la fusión).
+# Si no hay ningún partido que case, la excepción no hace nada y el motor lo anota en el log.
+
+version: 1
+
+# 1) emisiones: canales que se añaden (confirmados) a un partido que ya está en el calendario.
+#    `canales`          ids de canales.yaml que se declaran.
+#    `retransmision_en` canales de la EPG donde la guía no nombra a los equipos y solo pone
+#                       «Retransmisión deportiva» (ETB castellano). Si la EPG trae esa retransmisión
+#                       dentro de la ventana del partido en alguno de ellos, ese canal confirma la
+#                       emisión y sustituye a `canales`; si la EPG no llega (más de 8 días), vale `canales`.
+#
+# Partidos del Baskonia en ETB 2026/27: lista cerrada de 5, todos a las 12:00
+# (Gasteiz Hoy, «baskonia-gratis-tv-etb»; también en kirolakeitb.eus).
+emisiones:
+  - {id: etb_baskonia_j9,  entidad: baskonia, fecha: "2026-11-22", hora: "12:00", rival: "Surne Bilbao",
+     canales: [etb2], retransmision_en: [etb1, etb2], nota: "Jornada 9: Surne Bilbao - Baskonia"}
+  - {id: etb_baskonia_j11, entidad: baskonia, fecha: "2026-12-08", hora: "12:00", rival: "Obradoiro",
+     canales: [etb2], retransmision_en: [etb1, etb2], nota: "Jornada 11: Baskonia - Monbus Obradoiro"}
+  - {id: etb_baskonia_j14, entidad: baskonia, fecha: "2026-12-27", hora: "12:00", rival: "Breogán",
+     canales: [etb2], retransmision_en: [etb1, etb2], nota: "Jornada 14: Baskonia - Río Breogán"}
+  - {id: etb_baskonia_j26, entidad: baskonia, fecha: "2027-03-28", hora: "12:00", rival: "Zaragoza",
+     canales: [etb2], retransmision_en: [etb1, etb2], nota: "Jornada 26: Baskonia - Casademont Zaragoza"}
+  - {id: etb_baskonia_j29, entidad: baskonia, fecha: "2027-04-18", hora: "12:00", rival: "Girona",
+     canales: [etb2], retransmision_en: [etb1, etb2], nota: "Jornada 29: FIATC Girona - Baskonia"}
+
+# 2) correcciones: cambia la hora de un partido que ya está en el calendario (sale `confirmed`).
+#    Ejemplo (descomentar y adaptar):
+#  - {entidad: alaves, fecha: "2026-12-12", rival: "Levante", hora: "14:00", motivo: "cambio de horario"}
+correcciones: []
+
+# 3) partidos_manuales: partidos que ninguna fuente trae (exhibiciones, partidos solidarios).
+#    `hora` vacía (null) = hora por determinar. `canales` son ids de canales.yaml (se declaran confirmados).
+#    Ejemplo (descomentar y adaptar):
+#  - {entidad: alcaraz, fecha: "2027-01-10", hora: "11:00", competicion: "Partido de Exhibición",
+#     local: "Carlos Alcaraz", visitante: "Rival", sede: "Melbourne (Australia)", canales: [hbo_max]}
+partidos_manuales: []

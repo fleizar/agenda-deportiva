@@ -1,18 +1,9 @@
 # Reglas de derechos de emisión en España, temporada 2026/27 (PLAN.md, «Derechos de emisión»).
 # Solo se usan cuando una emisión no está confirmada por la guía: salen como «estimated».
-# Revisar al empezar cada temporada. Los ids de canal son provisionales hasta que la fase 2
-# cree el catálogo canales.yaml.
+# Revisar al empezar cada temporada. Los ids de canal son los de canales.yaml
+# (movistar_plus, dazn, eurosport, tve… son etiquetas genéricas de plataforma).
 
 version: 1
-
-canales:
-  movistar_plus:      {nombre: "Movistar Plus+", plataforma: "Movistar Plus+", abierto: false, ambito: national}
-  mplus_liga_campeones: {nombre: "M+ Liga de Campeones", plataforma: "Movistar Plus+", abierto: false, ambito: national}
-  mplus_baloncesto:   {nombre: "M+ Baloncesto", plataforma: "Movistar Plus+", abierto: false, ambito: national}
-  dazn:               {nombre: "DAZN", plataforma: "DAZN", abierto: false, ambito: national}
-  eurosport:          {nombre: "Eurosport", plataforma: "Eurosport", abierto: false, ambito: national}
-  hbo_max:            {nombre: "HBO Max", plataforma: "HBO Max", abierto: false, ambito: national}
-  tve:                {nombre: "TVE", plataforma: "RTVE", abierto: true, ambito: national}
 
 # competición (clave) → canales estimados
 reglas:

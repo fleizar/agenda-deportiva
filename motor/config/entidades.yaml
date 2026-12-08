@@ -16,6 +16,10 @@ umbrales:
   # Un canal real asignado en futbolenlatv solo confirma la hora dentro de este horizonte (días).
   # Más allá, los canales vienen de reglas de derechos y la hora sigue siendo provisional.
   horizonte_hora_confirmada_dias: 35
+  # Ventana de la emisión respecto al inicio del partido (minutos): empieza entre `antes` antes y `despues`
+  # después. Elimina reposiciones y resúmenes aunque se cuelen (PLAN.md, paso 4 del emparejamiento).
+  epg_ventana_antes_min: 25
+  epg_ventana_despues_min: 15
   # Ventana de publicación
   publicar_dias_adelante: 120
   publicar_horas_atras: 24
@@ -39,7 +43,8 @@ entidades:
     nombre_equipo: "Real Madrid"     # home_team / away_team
     deporte: football
     alias: [real madrid, real madrid cf, r madrid, rma]
-    excluir: [castilla, femenino, madrid cff, liga f, juvenil, youth, u19, baloncesto, euroliga, liga endesa, real madrid tv]
+    excluir: [castilla, femenino, femenina, women, madrid cff, liga f, juvenil, youth, u19, baloncesto, euroliga,
+              liga endesa, liga u, real madrid tv]
     espn:
       equipo: "86"
       ligas: [esp.1, esp.copa_del_rey, uefa.champions, esp.super_cup]
@@ -53,7 +58,7 @@ entidades:
     nombre_equipo: "Alavés"
     deporte: football
     alias: [alaves, deportivo alaves, d alaves, dep alaves, ala]
-    excluir: [liga f, femenino, gloriosas, alaves b]
+    excluir: [liga f, femenino, femenina, women, gloriosas, alaves b, juvenil, youth, u19]
     espn:
       equipo: "96"
       ligas: [esp.1, esp.copa_del_rey]
@@ -65,7 +70,7 @@ entidades:
     nombre_equipo: "Baskonia"
     deporte: basketball
     alias: [baskonia, kosner baskonia, saski baskonia, td systems baskonia, bkn, bas]
-    excluir: [femenino]
+    excluir: [femenino, femenina, women, lf endesa, junior]
     euroliga:
       codigo: BAS
     futbolenlatv:
@@ -76,19 +81,36 @@ entidades:
     nombre_equipo: "Carlos Alcaraz"
     deporte: tennis
     alias: [alcaraz, c alcaraz, carlos alcaraz, alcaraz garfia]
-    excluir: [entrevista]
+    excluir: [entrevista, hormiguero, highlights]
     futbolenlatv:
       paginas: [/deporte/tenis]
 
 # Páginas de futbolenlatv (una petición por página)
 futbolenlatv:
   base: "https://www.futbolenlatv.es"
-  # Texto del canal que significa «sin canal asignado»
-  canal_pendiente: ["canal por confirmar"]
-  # Canales que no cuentan como emisión real (bares)
-  canales_ignorados: ["laliga tv bar", "laliga tv m3"]
   # Texto de «hora por determinar»
   hora_pd: "PD"
+
+# Emparejamiento con la EPG (emparejar.py)
+emparejamiento:
+  # Títulos que no son la emisión del partido (se comparan normalizados, por palabras completas)
+  descartar_titulo: [resumenes, resumen, previa, highlights, planeta, this week, season review, clasicos,
+                     replay, repeticion, mejores momentos]
+  # Categorías de la EPG que se consideran deportivas; sin categoría también vale (DAZN LALIGA EA SPORTS)
+  categorias_deportivas: [sports, sport, football, soccer, basketball, tennis, team sports]
+  # Deporte que indica la categoría de la EPG (si contradice a la entidad, no es su partido)
+  # (el baloncesto va primero: «Team sports (excluding football)» contiene la palabra football)
+  categoria_deporte:
+    basketball: [basketball, team sports excluding football]
+    football: [football, soccer]
+    tennis: [tennis, squash]
+  # Texto que marca una retransmisión sin equipos en el título (ETB castellano)
+  retransmision_sin_equipos: "retransmision deportiva"
+  # Sesiones de Eurosport en Grand Slams: emisión «probable» si Alcaraz juega ese día
+  sesion_torneo:
+    canales: [eurosport_1, eurosport_2]
+    torneos: ["open de australia", "australian open", "roland garros"]
+    nota: "sesión del torneo"
 
 espn:
   base: "https://site.api.espn.com/apis/site/v2/sports/soccer"

@@ -49,6 +49,7 @@ class Emision(_Base):
     dial: Optional[Dial] = None
     confidence: Confianza
     sources: list[str]
+    note: Optional[str] = None   # p. ej. «sesión del torneo» en las emisiones probables
 
 
 class Evento(_Base):

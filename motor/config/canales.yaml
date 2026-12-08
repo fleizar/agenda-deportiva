@@ -1,0 +1,448 @@
+# Catálogo de canales de España (lista blanca) y configuración de las guías (EPG).
+#
+# Todo lo que no esté aquí se descarta ANTES de leer títulos (PLAN.md, «Canales: EPG y emparejamiento»).
+# Los ids de la EPG dobleM son LITERALES (distinguen mayúsculas, el sufijo HD es incoherente):
+# ver docs/FUENTES.md, «Ids exactos de la lista blanca». Un canal canónico puede agrupar varios ids
+# (variantes HD/HDR, versión en euskera).
+#
+# Campos de cada canal:
+#   nombre, plataforma        texto visible
+#   abierto                   en abierto (por defecto false)
+#   ambito                    national (por defecto) o regional (autonómicas: solo visibles en su comunidad)
+#   generico                  etiqueta de plataforma sin canal concreto (p. ej. «DAZN (Ver en directo)»);
+#                             se descarta si hay un canal concreto de la misma plataforma
+#   dial                      {movistar: N, orange: N}; si falta, se usa el dial que traiga futbolenlatv
+#   doblem                    ids literales en la EPG dobleM
+#   tdtchannels               ids literales en la EPG tdtchannels (solo canales en abierto)
+#   futbolenlatv              etiquetas de futbolenlatv sin el dial ni el paréntesis (se comparan normalizadas)
+
+version: 1
+
+epg:
+  principal:
+    id: epg_doblem
+    url: "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml.gz"
+    dias: 8                      # solo se guardan los programas de los próximos 8 días
+  # EPG alternativas (docs/FUENTES.md, apartado 4). Desactivadas por defecto: epgshare01 y open-epg no se usan.
+  # tdtchannels es solo un respaldo para los canales EN ABIERTO (ETB, Teledeporte, TVG2): se descarga únicamente
+  # si dobleM falla. `modo`: desactivada | solo_si_doblem_falla | siempre. Sin probar en red todavía.
+  respaldo:
+    - id: epg_tdtchannels
+      url: "https://www.tdtchannels.com/epg/TV.xml.gz"
+      modo: solo_si_doblem_falla
+      solo_abiertos: true
+  # Canales de dobleM cuyos títulos no nombran la competición (solo «A vs B»)
+  competicion_implicita:
+    "DAZN LALIGA EA SPORTS": laliga
+    "DAZN LALIGA EA SPORTS 2": laliga
+
+# Etiquetas de futbolenlatv que significan «todavía sin canal»
+etiquetas_pendientes: ["Canal por confirmar"]
+
+# Etiquetas de futbolenlatv que no son una emisión para el espectador (bares): se ignoran
+etiquetas_ignoradas: ["LaLiga TV Bar", "LaLiga TV M3", "M+ #Vamos Bar"]
+
+canales:
+  # Movistar Plus+
+  movistar_plus:
+    nombre: "Movistar Plus+"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 8}
+    doblem: ["Movistar Plus HD"]
+    futbolenlatv: ["Movistar Plus+", "Movistar+"]
+  mplus_laliga:
+    nombre: "M+ LaLiga"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 54, orange: 110}
+    doblem: ["M+ LaLiga HD"]
+    futbolenlatv: ["M+ LALIGA"]
+  mplus_laliga_hdr:
+    nombre: "M+ LaLiga HDR"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 440, orange: 111}
+    doblem: ["M+ LaLiga HDR"]
+    futbolenlatv: ["M+ LALIGA HDR"]
+  mplus_laliga_2:
+    nombre: "M+ LaLiga 2"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ LaLiga 2 HD", "M+ LaLiga 2 HDR"]
+    futbolenlatv: ["M+ LALIGA 2"]
+  mplus_laliga_3:
+    nombre: "M+ LaLiga 3"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ LaLiga 3 HD"]
+    futbolenlatv: ["M+ LALIGA 3"]
+  mplus_laliga_4:
+    nombre: "M+ LaLiga 4"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ LaLiga 4"]
+    futbolenlatv: ["M+ LALIGA 4"]
+  mplus_laliga_5:
+    nombre: "M+ LaLiga 5"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ LaLiga 5"]
+    futbolenlatv: ["M+ LALIGA 5"]
+  mplus_laliga_6:
+    nombre: "M+ LaLiga 6"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ LaLiga 6"]
+    futbolenlatv: ["M+ LALIGA 6"]
+  mplus_liga_campeones:
+    nombre: "M+ Liga de Campeones"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 60, orange: 115}
+    doblem: ["M+ Liga de Campeones HD"]
+    futbolenlatv: ["M+ Liga de Campeones"]
+  mplus_liga_campeones_2:
+    nombre: "M+ Liga de Campeones 2"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 2 HD"]
+    futbolenlatv: ["M+ Liga de Campeones 2"]
+  mplus_liga_campeones_3:
+    nombre: "M+ Liga de Campeones 3"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 3 HD"]
+    futbolenlatv: ["M+ Liga de Campeones 3"]
+  mplus_liga_campeones_4:
+    nombre: "M+ Liga de Campeones 4"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 180, orange: 119}
+    doblem: ["M+ Liga de Campeones 4"]
+    futbolenlatv: ["M+ Liga de Campeones 4"]
+  mplus_liga_campeones_5:
+    nombre: "M+ Liga de Campeones 5"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 5"]
+    futbolenlatv: ["M+ Liga de Campeones 5"]
+  mplus_liga_campeones_6:
+    nombre: "M+ Liga de Campeones 6"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 6"]
+    futbolenlatv: ["M+ Liga de Campeones 6"]
+  mplus_liga_campeones_7:
+    nombre: "M+ Liga de Campeones 7"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 7"]
+    futbolenlatv: ["M+ Liga de Campeones 7"]
+  mplus_liga_campeones_8:
+    nombre: "M+ Liga de Campeones 8"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 8"]
+    futbolenlatv: ["M+ Liga de Campeones 8"]
+  mplus_liga_campeones_9:
+    nombre: "M+ Liga de Campeones 9"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 9"]
+    futbolenlatv: ["M+ Liga de Campeones 9"]
+  mplus_liga_campeones_10:
+    nombre: "M+ Liga de Campeones 10"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 10"]
+    futbolenlatv: ["M+ Liga de Campeones 10"]
+  mplus_liga_campeones_11:
+    nombre: "M+ Liga de Campeones 11"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 11"]
+    futbolenlatv: ["M+ Liga de Campeones 11"]
+  mplus_liga_campeones_12:
+    nombre: "M+ Liga de Campeones 12"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 12"]
+    futbolenlatv: ["M+ Liga de Campeones 12"]
+  mplus_liga_campeones_13:
+    nombre: "M+ Liga de Campeones 13"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Liga de Campeones 13"]
+    futbolenlatv: ["M+ Liga de Campeones 13"]
+  mplus_baloncesto:
+    nombre: "M+ Baloncesto"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 66}
+    doblem: ["M+ Baloncesto"]
+    futbolenlatv: ["M+ Baloncesto"]
+  mplus_baloncesto_2:
+    nombre: "M+ Baloncesto 2"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 67}
+    doblem: ["M+ Baloncesto 2"]
+    futbolenlatv: ["M+ Baloncesto 2"]
+  mplus_baloncesto_3:
+    nombre: "M+ Baloncesto 3"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Baloncesto 3"]
+    futbolenlatv: ["M+ Baloncesto 3"]
+  mplus_baloncesto_4:
+    nombre: "M+ Baloncesto 4"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Baloncesto 4"]
+    futbolenlatv: ["M+ Baloncesto 4"]
+  mplus_baloncesto_5:
+    nombre: "M+ Baloncesto 5"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Baloncesto 5"]
+    futbolenlatv: ["M+ Baloncesto 5"]
+  mplus_deportes:
+    nombre: "M+ Deportes"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes HD"]
+    futbolenlatv: ["M+ Deportes"]
+  mplus_deportes_2:
+    nombre: "M+ Deportes 2"
+    plataforma: "Movistar Plus+"
+    dial: {movistar: 64}
+    doblem: ["M+ Deportes 2 HD"]
+    futbolenlatv: ["M+ Deportes 2"]
+  mplus_deportes_3:
+    nombre: "M+ Deportes 3"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes 3"]
+    futbolenlatv: ["M+ Deportes 3"]
+  mplus_deportes_4:
+    nombre: "M+ Deportes 4"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes 4"]
+    futbolenlatv: ["M+ Deportes 4"]
+  mplus_deportes_5:
+    nombre: "M+ Deportes 5"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes 5"]
+    futbolenlatv: ["M+ Deportes 5"]
+  mplus_deportes_6:
+    nombre: "M+ Deportes 6"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes 6"]
+    futbolenlatv: ["M+ Deportes 6"]
+  mplus_deportes_7:
+    nombre: "M+ Deportes 7"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes 7"]
+    futbolenlatv: ["M+ Deportes 7"]
+  mplus_deportes_8:
+    nombre: "M+ Deportes 8"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Deportes 8"]
+    futbolenlatv: ["M+ Deportes 8"]
+  mplus_vamos:
+    nombre: "M+ Vamos"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Vamos HD"]
+    futbolenlatv: ["M+ Vamos"]
+  mplus_vamos_2:
+    nombre: "M+ Vamos 2"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Vamos 2"]
+    futbolenlatv: ["M+ Vamos 2"]
+  mplus_vamos_3:
+    nombre: "M+ Vamos 3"
+    plataforma: "Movistar Plus+"
+    doblem: ["M+ Vamos 3"]
+    futbolenlatv: ["M+ Vamos 3"]
+
+  # DAZN
+  dazn:
+    nombre: "DAZN"
+    plataforma: "DAZN"
+    generico: true
+    futbolenlatv: ["DAZN"]
+  dazn_gratis:
+    nombre: "DAZN gratis"
+    plataforma: "DAZN"
+    abierto: true
+    futbolenlatv: ["DAZN App Gratis"]
+  dazn_laliga:
+    nombre: "DAZN LaLiga"
+    plataforma: "DAZN"
+    dial: {movistar: 55, orange: 113}
+    doblem: ["DAZN LaLiga HD", "DAZN LALIGA EA SPORTS"]
+    futbolenlatv: ["DAZN LaLiga"]
+  dazn_laliga_2:
+    nombre: "DAZN LaLiga 2"
+    plataforma: "DAZN"
+    doblem: ["DAZN LaLiga 2 HD", "DAZN LALIGA EA SPORTS 2"]
+    futbolenlatv: ["DAZN LaLiga 2"]
+  dazn_laliga_3:
+    nombre: "DAZN LaLiga 3"
+    plataforma: "DAZN"
+    doblem: ["DAZN LaLiga 3"]
+    futbolenlatv: ["DAZN LaLiga 3"]
+  dazn_laliga_4:
+    nombre: "DAZN LaLiga 4"
+    plataforma: "DAZN"
+    doblem: ["DAZN LaLiga 4"]
+    futbolenlatv: ["DAZN LaLiga 4"]
+  dazn_laliga_5:
+    nombre: "DAZN LaLiga 5"
+    plataforma: "DAZN"
+    doblem: ["DAZN LaLiga 5"]
+    futbolenlatv: ["DAZN LaLiga 5"]
+  dazn_laliga_6:
+    nombre: "DAZN LaLiga 6"
+    plataforma: "DAZN"
+    doblem: ["DAZN LaLiga 6"]
+    futbolenlatv: ["DAZN LaLiga 6"]
+  dazn_baloncesto:
+    nombre: "DAZN Baloncesto"
+    plataforma: "DAZN"
+    doblem: ["DAZN Baloncesto"]
+    futbolenlatv: ["DAZN Baloncesto"]
+  dazn_baloncesto_2:
+    nombre: "DAZN Baloncesto 2"
+    plataforma: "DAZN"
+    dial: {movistar: 75, orange: 127}
+    doblem: ["DAZN Baloncesto 2"]
+    futbolenlatv: ["DAZN Baloncesto 2"]
+  dazn_baloncesto_3:
+    nombre: "DAZN Baloncesto 3"
+    plataforma: "DAZN"
+    doblem: ["DAZN Baloncesto 3"]
+    futbolenlatv: ["DAZN Baloncesto 3"]
+
+  # Eurosport y otras plataformas de tenis y baloncesto
+  eurosport:
+    nombre: "Eurosport"
+    plataforma: "Eurosport"
+    generico: true
+    futbolenlatv: ["Eurosport"]
+  eurosport_1:
+    nombre: "Eurosport 1"
+    plataforma: "Eurosport"
+    doblem: ["Eurosport 1 HD"]
+    futbolenlatv: ["Eurosport 1"]
+  eurosport_2:
+    nombre: "Eurosport 2"
+    plataforma: "Eurosport"
+    doblem: ["Eurosport 2"]
+    futbolenlatv: ["Eurosport 2"]
+  hbo_max:
+    nombre: "HBO Max"
+    plataforma: "HBO Max"
+    futbolenlatv: ["HBO MAX"]
+  netflix:
+    nombre: "Netflix"
+    plataforma: "Netflix"
+    futbolenlatv: ["Netflix"]
+  amazon_prime_video:
+    nombre: "Amazon Prime Video"
+    plataforma: "Amazon Prime Video"
+    futbolenlatv: ["Amazon Prime Video"]
+  atp_tennis_tv:
+    nombre: "ATP Tennis TV"
+    plataforma: "ATP Tennis TV"
+    futbolenlatv: ["ATP Tennis TV"]
+  youtube_world_team_tennis:
+    nombre: "World Team Tennis (YouTube)"
+    plataforma: "YouTube"
+    abierto: true
+    futbolenlatv: ["World Team Tennis YouTube"]
+  youtube_liga_u:
+    nombre: "Liga U (YouTube)"
+    plataforma: "YouTube"
+    abierto: true
+    futbolenlatv: ["Liga U YouTube"]
+  youtube_marca:
+    nombre: "Marca (YouTube)"
+    plataforma: "YouTube"
+    abierto: true
+    futbolenlatv: ["Marca YouTube"]
+  youtube_fiba:
+    nombre: "FIBA (YouTube)"
+    plataforma: "YouTube"
+    abierto: true
+    futbolenlatv: ["FIBA YouTube"]
+
+  # RTVE
+  tve:
+    nombre: "TVE"
+    plataforma: "RTVE"
+    abierto: true
+    generico: true
+  la_1:
+    nombre: "La 1"
+    plataforma: "RTVE"
+    abierto: true
+    doblem: ["La 1 HD"]
+    futbolenlatv: ["La 1"]
+  teledeporte:
+    nombre: "Teledeporte"
+    plataforma: "RTVE"
+    abierto: true
+    doblem: ["Teledeporte"]
+    tdtchannels: ["TDP.TV"]
+    futbolenlatv: ["Teledeporte"]
+  rtve_play:
+    nombre: "RTVE Play"
+    plataforma: "RTVE"
+    abierto: true
+    futbolenlatv: ["RTVE Play"]
+
+  # Autonómicas (ámbito regional, en abierto)
+  etb1:
+    nombre: "ETB1"
+    plataforma: "EITB"
+    abierto: true
+    ambito: regional
+    doblem: ["etb1", "etb1 euskera"]
+    tdtchannels: ["ETB1.TV"]
+    futbolenlatv: ["ETB1"]
+  etb1_on:
+    nombre: "ETB1 ON"
+    plataforma: "EITB"
+    abierto: true
+    ambito: regional
+    doblem: ["etb1ON", "etb1ON euskera", "etb1ON TDT euskera"]
+    tdtchannels: ["ETB1ON.TV"]
+    futbolenlatv: ["ETB1ON"]
+  etb2:
+    nombre: "ETB2"
+    plataforma: "EITB"
+    abierto: true
+    ambito: regional
+    doblem: ["etb2", "etb2 euskera"]
+    tdtchannels: ["ETB2.TV"]
+    futbolenlatv: ["ETB2"]
+  etb2_on:
+    nombre: "ETB2 ON"
+    plataforma: "EITB"
+    abierto: true
+    ambito: regional
+    doblem: ["etb2ON", "etb2ON euskera"]
+    tdtchannels: ["ETB2ON.TV"]
+    futbolenlatv: ["ETB2ON"]
+  tvg2:
+    nombre: "TVG2"
+    plataforma: "CRTVG"
+    abierto: true
+    ambito: regional
+    doblem: ["TVG2"]
+    tdtchannels: ["TVG2.TV"]
+    futbolenlatv: ["TVG2"]
+  tvg:
+    nombre: "TVG"
+    plataforma: "CRTVG"
+    abierto: true
+    ambito: regional
+    futbolenlatv: ["TVG"]
+  tv3:
+    nombre: "TV3"
+    plataforma: "CCMA"
+    abierto: true
+    ambito: regional
+    futbolenlatv: ["TV3"]
+  esport3:
+    nombre: "Esport3"
+    plataforma: "CCMA"
+    abierto: true
+    ambito: regional
+    futbolenlatv: ["Esport3"]
+  aragon_tv:
+    nombre: "Aragón TV"
+    plataforma: "CARTV"
+    abierto: true
+    ambito: regional
+    futbolenlatv: ["Aragón TV"]
+  popular_tv_murcia:
+    nombre: "Popular TV Murcia"
+    plataforma: "Popular TV"
+    abierto: true
+    ambito: regional
+    futbolenlatv: ["Popular TV Murcia"]
