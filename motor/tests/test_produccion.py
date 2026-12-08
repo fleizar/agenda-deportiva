@@ -1,6 +1,5 @@
 """Fase 3: caché por fuente con peticiones condicionales, caída simulada, validación y resumen."""
 import json
-import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -17,92 +16,57 @@ MUESTRAS = Path(__file__).parent / "muestras"
 REC = Recurso("futbolenlatv", "https://ejemplo.test/pagina", "futbolenlatv/pagina.html")
 
 
-def _red(handler, tmp_path, previa=None, falla=frozenset(), ahora=AHORA, **kw):
+def _red(handler, **kw):
     cliente = httpx.Client(transport=httpx.MockTransport(handler), headers={"User-Agent": USER_AGENT})
-    return ProveedorRed(pausa=0.0, cliente=cliente, cache_previa=previa, cache_nueva=tmp_path / "nueva",
-                        falla=falla, ahora=ahora, **kw)
+    return ProveedorRed(pausa=0.0, cliente=cliente, **kw)
 
 
-def test_guarda_el_cuerpo_y_las_cabeceras_en_la_cache(tmp_path):
-    h = lambda req: httpx.Response(200, text="¡hola!", headers={"ETag": '"abc"', "Last-Modified": "Mon, 07 Dec 2026 10:00:00 GMT"})
-    p = _red(h, tmp_path)
-    assert p.texto(REC) == "¡hola!"
-    assert (tmp_path / "nueva" / REC.muestra).read_text(encoding="utf-8") == "¡hola!"
-    meta = json.loads((tmp_path / "nueva" / (REC.muestra + ".meta.json")).read_text())
-    assert meta["etag"] == '"abc"' and meta["last_modified"].startswith("Mon, 07 Dec") and meta["fetched_utc"] == "2026-12-08T17:00:00Z"
-    assert p.registro[0]["estado"] == "descargado"
+EPG = Recurso("epg_doblem", "https://ejemplo.test/guiatv.xml.gz", "epg/guiatv.xml.gz")
 
 
-def test_peticion_condicional_y_304_reutiliza_el_cuerpo(tmp_path):
-    h1 = lambda req: httpx.Response(200, text="cuerpo", headers={"ETag": '"v1"', "Last-Modified": "Mon, 07 Dec 2026 10:00:00 GMT"})
-    _red(h1, tmp_path / "a").texto(REC)
+def test_peticion_condicional_envia_los_validadores_y_devuelve_los_nuevos():
     vistas = []
 
-    def h2(req):
+    def h(req):
         vistas.append((req.headers.get("if-none-match"), req.headers.get("if-modified-since")))
-        return httpx.Response(304)
+        return httpx.Response(200, stream=httpx.ByteStream(b"cuerpo"), headers={"ETag": 'W/"v2"', "Last-Modified": "Tue, 08 Dec 2026 10:00:00 GMT"})
 
-    p = _red(h2, tmp_path / "b", previa=tmp_path / "a" / "nueva", ahora=AHORA + timedelta(hours=3))
-    assert p.texto(REC) == "cuerpo"
+    flujo, meta = _red(h).abrir_condicional(EPG, '"v1"', "Mon, 07 Dec 2026 10:00:00 GMT")
+    assert flujo.read() == b"cuerpo"
     assert vistas == [('"v1"', "Mon, 07 Dec 2026 10:00:00 GMT")]
-    assert p.registro[0]["estado"] == "sin_cambios" and not p.degradadas
-    meta = json.loads((tmp_path / "b" / "nueva" / (REC.muestra + ".meta.json")).read_text())
-    assert meta["etag"] == '"v1"' and meta["fetched_utc"] == "2026-12-08T20:00:00Z"
-    assert (tmp_path / "b" / "nueva" / REC.muestra).read_text() == "cuerpo"
+    assert meta == {"etag": 'W/"v2"', "last_modified": "Tue, 08 Dec 2026 10:00:00 GMT"}
 
 
-def test_la_epg_comprimida_se_guarda_tal_cual(tmp_path):
-    import gzip
-    cuerpo = gzip.compress(b"<tv/>")
-    rec = Recurso("epg_doblem", "https://ejemplo.test/guiatv.xml.gz", "epg/guiatv.xml.gz")
-    p = _red(lambda req: httpx.Response(200, stream=httpx.ByteStream(cuerpo), headers={"ETag": '"g"'}), tmp_path)
-    assert p.abrir(rec).read() == cuerpo
-    assert (tmp_path / "nueva" / rec.muestra).read_bytes() == cuerpo
+def test_un_304_devuelve_none_y_conserva_los_validadores():
+    flujo, meta = _red(lambda req: httpx.Response(304)).abrir_condicional(EPG, '"v1"', "Mon, 07 Dec 2026 10:00:00 GMT")
+    assert flujo is None and meta == {"etag": '"v1"', "last_modified": "Mon, 07 Dec 2026 10:00:00 GMT"}
 
 
-def _con_cache(tmp_path):
-    _red(lambda req: httpx.Response(200, text="bueno"), tmp_path / "a").texto(REC)
-    return tmp_path / "a" / "nueva"
+def test_sin_validadores_un_304_es_un_error():
+    with pytest.raises(ErrorFuente, match="HTTP 304"):
+        _red(lambda req: httpx.Response(304)).abrir_condicional(EPG, None, None)
 
 
-def test_si_la_fuente_falla_se_reutiliza_el_ultimo_dato_bueno(tmp_path):
-    previa = _con_cache(tmp_path)
-    p = _red(lambda req: httpx.Response(503), tmp_path / "b", previa=previa, ahora=AHORA + timedelta(hours=5))
-    assert p.texto(REC) == "bueno"
-    (d,) = p.degradadas["futbolenlatv"]
-    assert d["error"] == "HTTP 503" and d["fetched_utc"] == "2026-12-08T17:00:00Z"
-    assert p.registro[0]["estado"] == "caché por fallo"
-    # la caché vieja se arrastra a la nueva para la siguiente ejecución
-    assert (tmp_path / "b" / "nueva" / REC.muestra).read_text() == "bueno"
+def test_el_proveedor_de_red_no_guarda_nada_en_disco(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert _red(lambda req: httpx.Response(200, text="¡hola!")).texto(REC) == "¡hola!"
+    assert list(tmp_path.iterdir()) == []
 
 
-def test_error_de_red_tambien_usa_la_cache(tmp_path):
-    previa = _con_cache(tmp_path)
-
+def test_error_de_red_es_error_de_fuente():
     def h(req):
         raise httpx.ConnectTimeout("tiempo agotado")
 
-    assert _red(h, tmp_path / "b", previa=previa).texto(REC) == "bueno"
+    with pytest.raises(ErrorFuente, match="ConnectTimeout"):
+        _red(h).texto(REC)
 
 
-def test_caida_simulada_con_cache_y_sin_cache(tmp_path):
-    previa = _con_cache(tmp_path)
+def test_caida_simulada_no_toca_la_red():
     nunca = lambda req: pytest.fail("no debe pedir nada")
-    p = _red(nunca, tmp_path / "b", previa=previa, falla=frozenset({"futbolenlatv"}))
-    assert p.texto(REC) == "bueno" and "simulada" in p.degradadas["futbolenlatv"][0]["error"]
     with pytest.raises(ErrorFuente, match="simulada"):
-        _red(nunca, tmp_path / "c", falla=frozenset({"futbolenlatv"})).texto(REC)
-
-
-def test_sin_cache_el_fallo_es_error_de_fuente(tmp_path):
-    with pytest.raises(ErrorFuente, match="HTTP 500"):
-        _red(lambda req: httpx.Response(500), tmp_path).texto(REC)
-
-
-def test_una_cache_demasiado_antigua_no_se_usa(tmp_path):
-    previa = _con_cache(tmp_path)
-    with pytest.raises(ErrorFuente):
-        _red(lambda req: httpx.Response(503), tmp_path / "b", previa=previa, ahora=AHORA + timedelta(hours=100)).texto(REC)
+        ConFallos(_red(nunca), frozenset({"futbolenlatv"})).texto(REC)
+    with pytest.raises(ErrorFuente, match="simulada"):
+        ConFallos(_red(nunca), frozenset({"epg_doblem"})).abrir_condicional(EPG, None, None)
 
 
 def test_con_fallos_envuelve_las_muestras():
@@ -113,9 +77,9 @@ def test_con_fallos_envuelve_las_muestras():
 
 
 # ---- CLI y estado de las fuentes -------------------------------------------------------------
-def _cli(tmp_path, *extra, nombre="out"):
+def _cli(tmp_path, *extra, nombre="out", ahora="2026-12-08T17:00:00Z"):
     salida = tmp_path / nombre
-    codigo = main(["--sin-red", "--muestras", str(MUESTRAS), "--salida", str(salida), "--ahora", "2026-12-08T17:00:00Z", *extra])
+    codigo = main(["--sin-red", "--muestras", str(MUESTRAS), "--salida", str(salida), "--ahora", ahora, *extra])
     return codigo, salida
 
 
@@ -159,19 +123,134 @@ def test_con_toda_la_red_caida_pero_con_cache_no_se_publica(tmp_path, monkeypatc
     assert not (tmp_path / "o" / "agenda.json").exists()
 
 
-def test_marcar_degradadas_pone_ok_false_con_la_fecha_del_ultimo_dato_bueno():
-    from motor.__main__ import marcar_degradadas
+# ---- caché de resultados ya procesados ---------------------------------------------------------
+def _json(ruta):
+    return json.loads(Path(ruta).read_text(encoding="utf-8"))
+
+
+def test_la_cache_solo_guarda_resultados_procesados_y_pesa_poco(tmp_path):
+    codigo, salida = _cli(tmp_path)
+    assert codigo == 0
+    ficheros = sorted(f.name for f in (salida / "cache").iterdir())
+    assert ficheros == ["epg_doblem.json", "espn.json", "euroliga.json", "futbolenlatv.json"]
+    for f in (salida / "cache").iterdir():   # nada de HTML, cuerpos ni .meta.json
+        datos = _json(f)
+        assert datos["fetched_utc"] == "2026-12-08T17:00:00Z"
+        assert "<html" not in f.read_text(encoding="utf-8").lower()
+    assert _json(salida / "cache" / "futbolenlatv.json")["partidos"]
+    epg = _json(salida / "cache" / "epg_doblem.json")
+    assert epg["programas"] and len(epg["programas"][0]) == 5 and "etag" in epg and "last_modified" in epg
+    assert sum(f.stat().st_size for f in (salida / "cache").iterdir()) < 500_000
+
+
+def test_los_partidos_y_programas_guardados_se_reconstruyen_igual(cfg, partidos):
+    from motor.cache import partido_a_json, partido_de_json, programa_a_json, programa_de_json
+    from motor.fuentes import epg_doblem
+    for lista in partidos.values():
+        for p in lista[:20]:
+            assert partido_de_json(json.loads(json.dumps(partido_a_json(p)))) == p
+    ids = cfg.catalogo.ids_doblem()
+    progs, _, _ = epg_doblem.leer_xmltv(ProveedorMuestras(MUESTRAS).abrir(EPG), ids, AHORA - timedelta(days=1), AHORA + timedelta(days=9))
+    assert progs
+    for q in progs[:50]:
+        r = programa_de_json(json.loads(json.dumps(programa_a_json(q))), ids, q.fuente)
+        assert (r.canal_id, r.canal_epg, r.inicio_utc, r.fin_utc, r.titulo, r.categorias) == \
+               (q.canal_id, q.canal_epg, q.inicio_utc, q.fin_utc, q.titulo, q.categorias)
+
+
+def test_si_una_fuente_cae_se_sirven_sus_resultados_guardados(tmp_path):
+    _, base = _cli(tmp_path, nombre="base")
+    normal = _json(base / "agenda.json")
+    n_fel = normal["sources"]["futbolenlatv"]["events"]
+    codigo, salida = _cli(tmp_path, "--falla", "futbolenlatv", "--cache-previa", str(base / "cache"), nombre="falla")
+    assert codigo == 0
+    agenda = _json(salida / "agenda.json")
+    fel = agenda["sources"]["futbolenlatv"]
+    assert fel["ok"] is False and "simulada" in fel["error"] and "datos de la caché del 2026-12-08T17:00:00Z" in fel["error"]
+    assert fel["events"] == n_fel and fel["last_ok_utc"] == "2026-12-08T17:00:00Z"
+    assert [e["id"] for e in agenda["events"]] == [e["id"] for e in normal["events"]]   # mismo resultado final
+    assert any(r["estado"] == "caché por fallo" and r["fuente"] == "futbolenlatv" for r in _json(salida / "estado.json")["cache"])
+    # la caché vieja se arrastra: la siguiente ejecución también puede recurrir a ella
+    assert _json(salida / "cache" / "futbolenlatv.json") == _json(base / "cache" / "futbolenlatv.json")
+
+
+def test_una_cache_de_mas_de_72_horas_no_se_usa(tmp_path):
+    _, base = _cli(tmp_path, nombre="base")
+    codigo, salida = _cli(tmp_path, "--falla", "futbolenlatv", "--cache-previa", str(base / "cache"), nombre="vieja",
+                          ahora="2026-12-12T17:00:00Z")
+    assert codigo == 0
+    fel = _json(salida / "agenda.json")["sources"]["futbolenlatv"]
+    assert fel["ok"] is False and fel["events"] == 0 and "caché" not in fel["error"]
+
+
+def test_sin_cache_previa_el_fallo_queda_como_error(tmp_path):
+    codigo, salida = _cli(tmp_path, "--falla", "euroliga")
+    eu = _json(salida / "agenda.json")["sources"]["euroliga"]
+    assert eu["ok"] is False and eu["events"] == 0
+    assert any(r["estado"] == "error" and r["fuente"] == "euroliga" for r in _json(salida / "estado.json")["cache"])
+
+
+class _EpgSinCambios(ProveedorMuestras):
+    """Como la red de dobleM cuando devuelve 304: no manda cuerpo y repite los validadores."""
+    consultas = []
+
+    def abrir_condicional(self, recurso, etag, last_modified):
+        if recurso.fuente != "epg_doblem":
+            return super().abrir_condicional(recurso, etag, last_modified)
+        self.consultas.append((etag, last_modified))
+        return None, {"etag": etag, "last_modified": last_modified}
+
+
+class _EpgConEtag(ProveedorMuestras):
+    def abrir_condicional(self, recurso, etag, last_modified):
+        flujo, _ = super().abrir_condicional(recurso, etag, last_modified)
+        return flujo, {"etag": 'W/"abc"', "last_modified": "Tue, 08 Dec 2026 15:47:00 GMT"}
+
+
+def _ejecutar(tmp_path, proveedor, nombre, previa=None, ahora=AHORA):
+    from motor.cache import CacheFuentes
+    salida = tmp_path / nombre
+    cache = CacheFuentes(previa, salida / "cache", ahora)
+    return ejecutar(proveedor, salida, ahora, cache), salida
+
+
+def test_la_epg_con_304_reutiliza_los_programas_ya_filtrados(tmp_path):
+    codigo, a = _ejecutar(tmp_path, _EpgConEtag(MUESTRAS), "a")
+    assert codigo == 0 and _json(a / "cache" / "epg_doblem.json")["etag"] == 'W/"abc"'
+    _EpgSinCambios.consultas = []
+    codigo, b = _ejecutar(tmp_path, _EpgSinCambios(MUESTRAS), "b", previa=a / "cache", ahora=AHORA + timedelta(hours=3))
+    assert codigo == 0
+    assert _EpgSinCambios.consultas == [('W/"abc"', "Tue, 08 Dec 2026 15:47:00 GMT")]
+    epg = _json(b / "estado.json")["sources"]["epg_doblem"]
+    assert epg["ok"] is True and epg["events"] > 0
+    assert any(r["fuente"] == "epg_doblem" and r["estado"] == "sin_cambios" for r in _json(b / "estado.json")["cache"])
+    cache_b = _json(b / "cache" / "epg_doblem.json")
+    assert cache_b["etag"] == 'W/"abc"' and cache_b["fetched_utc"] == "2026-12-08T20:00:00Z"
+    # las confirmaciones de canal por la guía siguen ahí
+    ev_a = {e["id"]: e["broadcasts"] for e in _json(a / "agenda.json")["events"]}
+    ev_b = {e["id"]: e["broadcasts"] for e in _json(b / "agenda.json")["events"] if e["id"] in ev_a}
+    assert ev_b and all(ev_a[k] == v for k, v in ev_b.items())
+
+
+def test_si_la_epg_falla_se_usan_los_programas_guardados(tmp_path):
+    _, a = _ejecutar(tmp_path, ProveedorMuestras(MUESTRAS), "a")
+    codigo, b = _ejecutar(tmp_path, ConFallos(ProveedorMuestras(MUESTRAS), frozenset({"epg_doblem"})), "b", previa=a / "cache",
+                          ahora=AHORA + timedelta(hours=2))
+    assert codigo == 0
+    epg = _json(b / "estado.json")["sources"]["epg_doblem"]
+    assert epg["ok"] is False and "datos de la caché del 2026-12-08T17:00:00Z" in epg["error"] and epg["events"] > 0
+    assert _json(b / "cache" / "epg_doblem.json") == _json(a / "cache" / "epg_doblem.json")
+    assert any(e["broadcasts"] for e in _json(b / "agenda.json")["events"])
+
+
+def test_con_toda_la_red_caida_pero_con_cache_no_se_publica(tmp_path, monkeypatch):
+    """Todas las fuentes de calendario sirviendo caché por un fallo: se sale con 3 y no se toca la salida."""
+    from motor import __main__ as m
     from motor.modelos import EstadoFuente
-
-    class P:
-        degradadas = {"espn": [{"recurso": "a", "error": "HTTP 503", "fetched_utc": "2026-12-08T14:17:00Z"},
-                               {"recurso": "b", "error": "HTTP 503", "fetched_utc": "2026-12-08T11:17:00Z"}]}
-
-    estados = {"espn": EstadoFuente(ok=True, events=5), "euroliga": EstadoFuente(ok=True)}
-    marcar_degradadas(estados, P())
-    assert not estados["espn"].ok and "HTTP 503" in estados["espn"].error and "2026-12-08T11:17:00Z" in estados["espn"].error
-    assert estados["espn"].last_ok_utc == datetime(2026, 12, 8, 11, 17, tzinfo=UTC) and estados["espn"].events == 5
-    assert estados["euroliga"].ok
+    estados = {n: EstadoFuente(ok=False, error="x") for n in ("futbolenlatv", "espn", "euroliga")}
+    monkeypatch.setattr(m, "calcular", lambda *a, **k: ([], estados, []))
+    assert ejecutar(ProveedorMuestras(MUESTRAS), tmp_path / "o", AHORA) == 3
+    assert not (tmp_path / "o" / "agenda.json").exists()
 
 
 # ---- validación y resumen ---------------------------------------------------------------------

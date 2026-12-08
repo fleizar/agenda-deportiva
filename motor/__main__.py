@@ -14,6 +14,7 @@ from pathlib import Path
 from . import config as config_mod
 from . import emparejar, excepciones
 from .fuentes import epg_doblem, espn, euroliga, futbolenlatv
+from .cache import CacheFuentes, degradar, iso, leer_iso, partido_a_json, partido_de_json
 from .fusionar import fusionar
 from .proveedor import ConFallos, Proveedor, ProveedorMuestras, ProveedorRed
 from .publicar import construir_agenda, escribir
@@ -29,27 +30,42 @@ def _ahora(texto: str | None) -> datetime:
     return datetime.fromisoformat(texto.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
-def marcar_degradadas(estados, proveedor) -> None:
-    """Una fuente que ha servido datos de la caché por un fallo queda con `ok: false` y su error, con la fecha
-    del último dato bueno en `last_ok_utc`. Los datos se publican igual."""
-    for fuente, recursos in getattr(proveedor, "degradadas", {}).items():
-        estado = estados.get(fuente)
-        if estado is None:
-            continue
-        antiguo = min(r["fetched_utc"] for r in recursos)
-        errores = sorted({r["error"] for r in recursos})
-        estado.ok = False
-        estado.error = f"{'; '.join(errores)} (datos de la caché del {antiguo})"[:300]
-        estado.last_ok_utc = datetime.fromisoformat(antiguo.replace("Z", "+00:00"))
+def leer_calendario(cfg, proveedor, ahora, cache: CacheFuentes, nombre, modulo):
+    """Una fuente de calendario con su caché de resultados ya procesados. Si falla y hay datos de hace
+    ≤72 h, se usan y la fuente queda `ok: false` con la fecha del último dato bueno."""
+    partidos, estado = modulo.leer(cfg, proveedor, ahora)   # nunca lanza
+    if estado.ok:
+        cache.guardar(nombre, {"fetched_utc": iso(ahora), "partidos": [partido_a_json(p) for p in partidos]})
+        cache.anotar(nombre, "descargado", iso(ahora))
+        return partidos, estado
+    previo = cache.cargar(nombre)
+    if previo is None:
+        cache.anotar(nombre, "error", iso(ahora), estado.error)
+        return partidos, estado
+    partidos = [partido_de_json(d) for d in previo["partidos"]]
+    cache.guardar(nombre, previo)   # se arrastra tal cual (con su fecha) para la siguiente ejecución
+    cache.anotar(nombre, "caché por fallo", previo["fetched_utc"], estado.error)
+    return partidos, degradar(estado, previo, estado.error, len(partidos))
 
 
-def leer_guias(cfg, proveedor, ahora, estados) -> list:
+def leer_guias(cfg, proveedor, ahora, estados, cache: CacheFuentes) -> list:
     """EPG principal y, si hace falta, los respaldos configurados. Ninguna guía tumba el motor."""
-    programas, estado = epg_doblem.leer(cfg, proveedor, ahora)
+    programas, estado = epg_doblem.leer(cfg, proveedor, ahora, cache)
+    doblem_ok = estado.ok
+    if not estado.ok:
+        previa = epg_doblem.desde_cache(cfg, cache, ahora, epg_doblem.FUENTE, cfg.catalogo.ids_doblem())
+        if previa is not None:
+            programas, previo = previa
+            cache.guardar(epg_doblem.FUENTE, previo)
+            cache.anotar(epg_doblem.FUENTE, "caché por fallo", previo["fetched_utc"], estado.error)
+            estado = degradar(estado, previo, estado.error, len(programas))
+            estado.epg_generated = leer_iso(previo["generated_utc"]) if previo.get("generated_utc") else None
+        else:
+            cache.anotar(epg_doblem.FUENTE, "error", iso(ahora), estado.error)
     estados[epg_doblem.FUENTE] = estado
     log.info("%s: %s, %d programas%s", epg_doblem.FUENTE, "ok" if estado.ok else "ERROR", len(programas),
              f" ({estado.error})" if estado.error else "")
-    for respaldo in epg_doblem.respaldos_a_usar(cfg, doblem_ok=estado.ok):
+    for respaldo in epg_doblem.respaldos_a_usar(cfg, doblem_ok=doblem_ok):
         extra, est = epg_doblem.leer_respaldo(cfg, proveedor, ahora, respaldo)
         estados[respaldo["id"]] = est
         log.info("%s: %s, %d programas", respaldo["id"], "ok" if est.ok else "ERROR", len(extra))
@@ -57,12 +73,13 @@ def leer_guias(cfg, proveedor, ahora, estados) -> list:
     return programas
 
 
-def calcular(cfg, proveedor: Proveedor, ahora: datetime):
+def calcular(cfg, proveedor: Proveedor, ahora: datetime, cache: CacheFuentes | None = None):
     """Todo el motor salvo escribir: devuelve (eventos, estados de fuente, programas de la EPG) o None
     si ninguna fuente de calendario aportó partidos."""
+    cache = cache or CacheFuentes(None, None, ahora)
     partidos, estados = [], {}
     for nombre, modulo in FUENTES:
-        encontrados, estado = modulo.leer(cfg, proveedor, ahora)   # nunca lanza
+        encontrados, estado = leer_calendario(cfg, proveedor, ahora, cache, nombre, modulo)
         partidos += encontrados
         estados[nombre] = estado
         log.info("%s: %s, %d partidos%s", nombre, "ok" if estado.ok else "ERROR", len(encontrados),
@@ -78,8 +95,7 @@ def calcular(cfg, proveedor: Proveedor, ahora: datetime):
         estados["futbolenlatv"].aviso = f"{len(etiquetas)} etiquetas de canal sin mapear: {', '.join(etiquetas)}"[:300]
         estados["futbolenlatv"].unmapped_labels = etiquetas
     excepciones.aplicar_correcciones(cfg, eventos)
-    programas = leer_guias(cfg, proveedor, ahora, estados)
-    marcar_degradadas(estados, proveedor)
+    programas = leer_guias(cfg, proveedor, ahora, estados, cache)
     discrepancias = emparejar.contrastar_horas(cfg, eventos, programas)   # antes de emparejar: la hora de la guía puede fijar un «PD»
     for c in discrepancias:
         ev = next(e for e in eventos if e.id == c.evento_id)
@@ -105,9 +121,10 @@ def calcular(cfg, proveedor: Proveedor, ahora: datetime):
     return eventos, estados, programas
 
 
-def ejecutar(proveedor: Proveedor, salida: Path, ahora: datetime) -> int:
+def ejecutar(proveedor: Proveedor, salida: Path, ahora: datetime, cache: CacheFuentes | None = None) -> int:
     cfg = config_mod.cargar()
-    resultado = calcular(cfg, proveedor, ahora)
+    cache = cache or CacheFuentes(None, None, ahora)
+    resultado = calcular(cfg, proveedor, ahora, cache)
     if resultado is None:
         log.error("Ninguna fuente aportó partidos: no se escribe agenda.json")
         return 2
@@ -116,7 +133,7 @@ def ejecutar(proveedor: Proveedor, salida: Path, ahora: datetime) -> int:
         log.error("Todas las fuentes de calendario fallan: no se escribe agenda.json")
         return 3
     agenda = construir_agenda(cfg, eventos, estados, ahora)
-    escribir(agenda, salida, getattr(proveedor, "registro", None))
+    escribir(agenda, salida, cache.registro)
     log.info("Escritos %d eventos en %s", len(agenda.events), salida)
     return 0
 
@@ -144,12 +161,12 @@ def main(argv: list[str] | None = None) -> int:
         if not args.muestras:
             ap.error("--sin-red exige --muestras CARPETA")
         proveedor: Proveedor = ProveedorMuestras(args.muestras)
-        if falla:
-            proveedor = ConFallos(proveedor, falla)
     else:
-        proveedor = ProveedorRed(cache_previa=args.cache_previa, cache_nueva=args.cache_nueva or args.salida / "cache",
-                                 falla=falla, ahora=ahora)
-    return ejecutar(proveedor, args.salida, ahora)
+        proveedor = ProveedorRed()
+    if falla:
+        proveedor = ConFallos(proveedor, falla)
+    cache = CacheFuentes(args.cache_previa, args.cache_nueva or args.salida / "cache", ahora)
+    return ejecutar(proveedor, args.salida, ahora, cache)
 
 
 if __name__ == "__main__":

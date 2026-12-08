@@ -20,6 +20,7 @@ from typing import BinaryIO, Optional
 
 from defusedxml import DefusedXmlException, ElementTree as ET
 
+from ..cache import CacheFuentes, iso, leer_iso, programa_a_json, programa_de_json
 from ..canales import Canal
 from ..config import Config
 from ..modelos import EstadoFuente
@@ -114,10 +115,26 @@ def leer_xmltv(flujo: BinaryIO, ids: dict[str, Canal], desde: datetime, hasta: d
 
 
 def _leer_fuente(cfg: Config, proveedor: Proveedor, ahora: datetime, id_fuente: str, url: str,
-                 muestra: str, ids: dict[str, Canal], dias: int):
+                 muestra: str, ids: dict[str, Canal], dias: int, cache: Optional[CacheFuentes] = None):
+    """Con `cache`, la petición es condicional (ETag / Last-Modified) y solo se guardan los programas ya
+    filtrados a la lista blanca. En un 304 se reutilizan los guardados."""
     desde = ahora - timedelta(hours=cfg.umbrales["publicar_horas_atras"])
     hasta = ahora + timedelta(days=dias)
-    flujo = proveedor.abrir(Recurso(id_fuente, url, muestra))
+    previo = cache.cargar(id_fuente) if cache else None
+    etag = previo.get("etag") if previo else None
+    modificado = previo.get("last_modified") if previo else None
+    flujo, meta = proveedor.abrir_condicional(Recurso(id_fuente, url, muestra), etag, modificado)
+    if flujo is None:   # 304: la guía no ha cambiado desde la última vez
+        if previo is None:
+            raise ErrorFuente("304 sin caché previa")
+        programas = [q for f in previo["programas"] if (q := programa_de_json(f, ids, id_fuente)) and q.fin_utc > desde]
+        generado = leer_iso(previo["generated_utc"]) if previo.get("generated_utc") else None
+        cache.guardar(id_fuente, {**previo, "fetched_utc": iso(ahora),
+                                  "programas": [programa_a_json(q) for q in programas]})
+        cache.anotar(id_fuente, "sin_cambios", iso(ahora))
+        log.info("%s: 304, se reutilizan %d programas ya filtrados", id_fuente, len(programas))
+        return programas, EstadoFuente(ok=True, last_ok_utc=ahora, events=len(programas), epg_generated=generado,
+                                       aviso=_aviso_antigua(ahora, generado))
     try:
         try:
             programas, generado, stats = leer_xmltv(flujo, ids, desde, hasta, id_fuente)
@@ -129,22 +146,40 @@ def _leer_fuente(cfg: Config, proveedor: Proveedor, ahora: datetime, id_fuente: 
         raise ErrorFuente("la guía no contiene canales ni programas (¿cambió el formato?)")
     if not programas:
         raise ErrorFuente("la guía no trae ningún programa de la lista blanca en los próximos días")
-    avisos = []
-    if generado and ahora - generado > timedelta(hours=_AVISO_EPG_ANTIGUA_HORAS):
-        avisos.append(f"guía generada hace {(ahora - generado).total_seconds() / 3600:.0f} h")
     ausentes = len(ids) - len({i for i in ids if i in {p.canal_epg for p in programas}})
     if ausentes:
         log.info("%s: %d ids de la lista blanca sin programas en la ventana", id_fuente, ausentes)
+    if cache:
+        cache.guardar(id_fuente, {"fetched_utc": iso(ahora), "etag": meta["etag"], "last_modified": meta["last_modified"],
+                                  "generated_utc": iso(generado) if generado else None,
+                                  "programas": [programa_a_json(q) for q in programas]})
+        cache.anotar(id_fuente, "descargado", iso(ahora))
     return programas, EstadoFuente(ok=True, last_ok_utc=ahora, events=len(programas), epg_generated=generado,
-                                   aviso="; ".join(avisos) or None)
+                                   aviso=_aviso_antigua(ahora, generado))
+
+
+def _aviso_antigua(ahora: datetime, generado: Optional[datetime]) -> Optional[str]:
+    if generado and ahora - generado > timedelta(hours=_AVISO_EPG_ANTIGUA_HORAS):
+        return f"guía generada hace {(ahora - generado).total_seconds() / 3600:.0f} h"
+    return None
+
+
+def desde_cache(cfg: Config, cache: CacheFuentes, ahora: datetime, id_fuente: str, ids: dict[str, Canal]):
+    """Programas guardados de la última descarga buena (≤72 h), o None si no hay."""
+    previo = cache.cargar(id_fuente)
+    if previo is None:
+        return None
+    desde = ahora - timedelta(hours=cfg.umbrales["publicar_horas_atras"])
+    programas = [q for f in previo["programas"] if (q := programa_de_json(f, ids, id_fuente)) and q.fin_utc > desde]
+    return programas, previo
 
 
 @protegida(FUENTE)
-def leer(cfg: Config, proveedor: Proveedor, ahora: datetime):
+def leer(cfg: Config, proveedor: Proveedor, ahora: datetime, cache: Optional[CacheFuentes] = None):
     """EPG principal (dobleM). Nunca lanza: un fallo devuelve `([], EstadoFuente(ok=False))`."""
     p = cfg.catalogo.epg["principal"]
     return _leer_fuente(cfg, proveedor, ahora, p["id"], p["url"], "epg/guiatv.xml.gz",
-                        cfg.catalogo.ids_doblem(), int(p["dias"]))
+                        cfg.catalogo.ids_doblem(), int(p["dias"]), cache)
 
 
 def respaldos_a_usar(cfg: Config, doblem_ok: bool) -> list[dict]:
