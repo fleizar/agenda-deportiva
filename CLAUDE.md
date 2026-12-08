@@ -23,7 +23,7 @@ Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0 + plugin compose, Compose BOM 2024.12.01,
 - Paquete `es.gonzalo.agenda`; minSdk 26, targetSdk y compileSdk 35.
 - El wrapper de Gradle lleva `gradle-wrapper.properties` pero no el `.jar`; el flujo usa `gradle/actions/setup-gradle` con versión fija.
 - Firma: keystore fijo, **nunca en el repositorio** (es público). Se lee de los secrets `KEYSTORE_B64` y `KEYSTORE_PASS`.
-- Ninguna marca ni escudo de terceros: las insignias son monogramas.
+- Iconos de las entidades: según `recursos/marca/LEEME.md`. Los escudos oficiales se descargan en el móvil y se guardan en caché (nunca se suben al repositorio, que es público), con los SVG de `recursos/marca/svg/` como respaldo. Alcaraz usa siempre su monograma, sin fotografía. Nombre visible del Alavés: «Alavés».
 
 ## Comprobaciones obligatorias antes de entregar código Android
 1. Compilación de sintaxis de todos los `.kt` con el compilador de Kotlin embebido, si está en el entorno.

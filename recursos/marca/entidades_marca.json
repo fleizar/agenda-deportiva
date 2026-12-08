@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "nota": "Uso personal. Los escudos oficiales NO se guardan en este repositorio (es público): la app los descarga en el móvil desde 'escudo_urls' y los guarda en caché; si fallan, usa el SVG de svg/. Alcaraz usa siempre su monograma (sin fotografía).",
+  "entidades": {
+    "real_madrid": {
+      "id": "real_madrid",
+      "nombre": "Real Madrid",
+      "abreviatura": "RMA",
+      "deporte": "football",
+      "forma": "shield",
+      "margen": 0.08,
+      "colores": {
+        "primary": "#00529F",
+        "secondary": "#FEBE10",
+        "accent": "#EE324E",
+        "surface_dark": "#101B2D",
+        "text_on_primary": "#FFFFFF"
+      },
+      "svg_respaldo": "svg/real_madrid.svg",
+      "ids_externos": {
+        "espn_soccer_id": "86",
+        "thesportsdb_team_id": "133738"
+      },
+      "escudo_urls": [
+        "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+        "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png"
+      ]
+    },
+    "alaves": {
+      "id": "alaves",
+      "nombre": "Alavés",
+      "abreviatura": "ALA",
+      "deporte": "football",
+      "forma": "shield",
+      "margen": 0.08,
+      "colores": {
+        "primary": "#004C99",
+        "secondary": "#FFFFFF",
+        "accent": "#009FE3",
+        "surface_dark": "#0C1E35",
+        "text_on_primary": "#FFFFFF"
+      },
+      "svg_respaldo": "svg/alaves.svg",
+      "ids_externos": {
+        "espn_soccer_id": "96",
+        "thesportsdb_team_id": "134221"
+      },
+      "escudo_urls": [
+        "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+        "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f8/Deportivo_Alaves_logo_%282020%29.svg/330px-Deportivo_Alaves_logo_%282020%29.svg.png"
+      ]
+    },
+    "baskonia": {
+      "id": "baskonia",
+      "nombre": "Baskonia",
+      "abreviatura": "BKN",
+      "deporte": "basketball",
+      "forma": "shield",
+      "margen": 0.08,
+      "colores": {
+        "primary": "#1032CF",
+        "secondary": "#C8102E",
+        "accent": "#B2BCE8",
+        "surface_dark": "#151936",
+        "text_on_primary": "#FFFFFF"
+      },
+      "svg_respaldo": "svg/baskonia.svg",
+      "ids_externos": {
+        "euroleague_code": "BAS",
+        "thesportsdb_team_id": "135088"
+      },
+      "escudo_urls": [
+        "https://r2.thesportsdb.com/images/media/team/badge/p4x3o61767366090.png",
+        "https://upload.wikimedia.org/wikipedia/fr/6/6a/Saski_Baskonia.png",
+        "https://upload.wikimedia.org/wikipedia/commons/8/8c/Baskonia_logo.png"
+      ]
+    },
+    "alcaraz": {
+      "id": "alcaraz",
+      "nombre": "Carlos Alcaraz",
+      "abreviatura": "ALC",
+      "deporte": "tennis",
+      "forma": "circle",
+      "margen": 0.08,
+      "colores": {
+        "primary": "#1B4332",
+        "secondary": "#D4F039",
+        "accent": "#C60B1E",
+        "surface_dark": "#10241B",
+        "text_on_primary": "#FFFFFF"
+      },
+      "svg_respaldo": "svg/carlos_alcaraz.svg",
+      "ids_externos": {
+        "atp_player_id": "a0e2",
+        "thesportsdb_player_id": "34200554"
+      },
+      "escudo_urls": [],
+      "color_anillo": "#D4F039"
+    }
+  }
+}

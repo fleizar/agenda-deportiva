@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="rm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00529F"/>
+      <stop offset="100%" stop-color="#002B5C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#rm-bg)" stroke="#FEBE10" stroke-width="5"/>
+  <path d="M42 36 L52 24 L64 34 L76 24 L86 36 L82 44 L46 44 Z" fill="#FEBE10"/>
+  <text x="64" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="1">RMA</text>
+  <line x1="32" y1="96" x2="96" y2="96" stroke="#FEBE10" stroke-width="3" stroke-linecap="round"/>
+</svg>

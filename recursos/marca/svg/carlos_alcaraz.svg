@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="alc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B4332"/>
+      <stop offset="100%" stop-color="#0B2017"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#alc-bg)" stroke="#D4F039" stroke-width="5"/>
+  <path d="M26 30 C44 48, 44 80, 26 98" fill="none" stroke="#D4F039" stroke-width="3" stroke-opacity="0.45"/>
+  <path d="M102 30 C84 48, 84 80, 102 98" fill="none" stroke="#D4F039" stroke-width="3" stroke-opacity="0.45"/>
+  <text x="64" y="74" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="1">CA</text>
+  <rect x="44" y="88" width="40" height="4" rx="2" fill="#C60B1E"/>
+  <rect x="44" y="92" width="40" height="4" rx="2" fill="#FFC400"/>
+  <rect x="44" y="96" width="40" height="4" rx="2" fill="#C60B1E"/>
+</svg>
