@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -5,6 +6,9 @@ import pytest
 
 from motor import config as config_mod
 from motor.proveedor import ProveedorMuestras
+
+# Las pruebas no heredan FALLA_FUENTE (en Actions puede venir de una ejecución manual con caída simulada)
+os.environ.pop("FALLA_FUENTE", None)
 
 MUESTRAS = Path(__file__).parent / "muestras"
 AHORA = datetime(2026, 12, 8, 17, 0, tzinfo=timezone.utc)
@@ -73,3 +77,4 @@ def buscar_evento(eventos, entidad: str, dia: str, rival: str):
 
 def canales(evento, confianza: str | None = None) -> set[str]:
     return {b.channel_id for b in evento.broadcasts if confianza in (None, b.confidence)}
+
