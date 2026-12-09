@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import config as config_mod
 from . import emparejar, excepciones
-from . import clasificar
+from . import clasificar, escudos
 from .fuentes import clasificaciones, epg_doblem, espn, euroliga, futbolenlatv
 from .cache import CacheFuentes, degradar, iso, leer_iso, partido_a_json, partido_de_json
 from .fusionar import fusionar
@@ -187,6 +187,7 @@ def ejecutar(proveedor: Proveedor, salida: Path, ahora: datetime, cache: CacheFu
         log.error("Todas las fuentes de calendario fallan: no se escribe agenda.json")
         return 3
     tablas, atp = leer_clasificaciones(cfg, proveedor, ahora, cache, estados)
+    log.info("Escudos de respaldo aplicados: %d", escudos.completar_logos(cfg, eventos, tablas))
     log.info("Posiciones asignadas a %d equipos de partido", clasificar.aplicar_posiciones(cfg, eventos, tablas))
     agenda = construir_agenda(cfg, eventos, estados, ahora, tablas, atp)
     escribir(agenda, salida, cache.registro)

@@ -24,6 +24,8 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 **Fase 4b (clasificaciones):** contrato 1.2 con `standings` (LaLiga y Champions de ESPN, Euroliga del feed oficial, Liga Endesa de Wikipedia) y `atp_ranking` (ESPN), más la posición de los dos equipos en cada partido de liga. Cada fuente tiene su lector, su caché en `datos/cache/` (tablas cada 6 h como máximo, ATP cada 24 h) y su estado en `sources`; configuración en `motor/config/clasificaciones.yaml`. La app añade la vista «Tablas», la cápsula de posición en cada partido y la posición bajo cada escudo en el detalle.
 
+**Tarea 4c (escudos de la Liga ACB):** `motor/config/escudos.yaml` da respaldo de escudos (Euroliga / Eurocup, TheSportsDB y futbolenlatv, por ese orden) a los equipos cuyo logo no traen ESPN ni la Euroliga; se rellena en las filas de `standings` y en los eventos.
+
 Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decisiones tomadas tras ella.
 
 Documentación: [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md) · [fuentes de datos](docs/FUENTES.md).

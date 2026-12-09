@@ -1,0 +1,121 @@
+# Escudos de respaldo (tarea 4c): se usan cuando la fuente principal (ESPN, Euroliga) no trae logo del equipo.
+# Solo URLs (nunca imágenes en el repositorio). Cada equipo lleva sus URLs por orden de preferencia: la app prueba
+# una a una si la anterior no carga. Orden elegido: escudo oficial del feed de la Euroliga / Eurocup (500 px) ->
+# insignia de TheSportsDB (512 px, clave pública gratuita, solo la imagen) -> futbolenlatv (32 px, última opción).
+# `alias` son los otros nombres con los que aparece el equipo (patrocinadores, calendarios, tablas); se comparan
+# normalizados (sin tildes ni mayúsculas) y siempre dentro del mismo deporte. Comprobación de las URLs:
+# flujo «Comprobar escudos» (200 e image/*).
+version: 1
+
+escudos:
+  - equipo: "Real Madrid"
+    deporte: basketball
+    alias: ["Real Madrid Baloncesto"]
+    urls:
+      - https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png
+      - https://r2.thesportsdb.com/images/media/team/badge/g4ev2c1522175902.png
+      - https://static.futbolenlatv.com/img/32/20160725122745-real-madrid.png
+  - equipo: "Valencia Basket"
+    deporte: basketball
+    alias: []
+    urls:
+      - https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png
+      - https://static.futbolenlatv.com/img/32/20130803090213-valencia-basket.png
+  - equipo: "La Laguna Tenerife"
+    deporte: basketball
+    alias: ["Tenerife", "CB Canarias", "Fundación CB Canarias"]
+    urls:
+      - https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/59bf7582-6c0b-4e14-bce6-1380aad90f34.png
+      - https://static.futbolenlatv.com/img/32/20130803090548-cb-canarias.png
+  - equipo: "Baskonia"
+    deporte: basketball
+    alias: ["Kosner Baskonia", "Saski Baskonia", "Baskonia Vitoria"]
+    urls:
+      - https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png
+      - https://r2.thesportsdb.com/images/media/team/badge/p4x3o61767366090.png
+      - https://static.futbolenlatv.com/img/32/20160907115208-baskonia.png
+  - equipo: "Barça"
+    deporte: basketball
+    alias: ["Barça Basket", "FC Barcelona Basket", "FC Barcelona", "Barcelona"]
+    urls:
+      - https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png
+      - https://static.futbolenlatv.com/img/32/20150808023001-barcelona-b.png
+  - equipo: "Río Breogán"
+    deporte: basketball
+    alias: ["CB Breogán", "Breogán"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/qzfhcs1645212147.png
+      - https://static.futbolenlatv.com/img/32/20130731070150-cb-breogan-lugo.png
+  - equipo: "Casademont Zaragoza"
+    deporte: basketball
+    alias: ["Basket Zaragoza", "Zaragoza"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/yrames1721554095.png
+      - https://static.futbolenlatv.com/img/32/20190925100947-casademont-zaragoza.png
+  - equipo: "Surne Bilbao"
+    deporte: basketball
+    alias: ["Bilbao Basket", "Surne Bilbao Basket", "RETAbet Bilbao Basket"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/v7bo1i1664476071.png
+      - https://static.futbolenlatv.com/img/32/20161031060317-retabet-bilbao-basket.png
+  - equipo: "Unicaja"
+    deporte: basketball
+    alias: ["Unicaja Málaga", "Baloncesto Málaga"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/xp0jou1792766377.png
+      - https://static.futbolenlatv.com/img/32/20240318163823-unicaja-malaga.png
+  - equipo: "FIATC Girona"
+    deporte: basketball
+    alias: ["Basquet Girona", "Bàsquet Girona", "Girona"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/lfmc951632570105.png
+      - https://static.futbolenlatv.com/img/32/20200910080222-basquet-girona.png
+  - equipo: "Asisa Joventut"
+    deporte: basketball
+    alias: ["Joventut Badalona", "Joventut", "Joventut de Badalona"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/vuqqry1425410580.png
+      - https://static.futbolenlatv.com/img/32/20190925101350-joventut.png
+  - equipo: "UCAM Murcia"
+    deporte: basketball
+    alias: ["UCAM Murcia CB", "CB Murcia"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/sc0nn51645212317.png
+      - https://static.futbolenlatv.com/img/32/20190925101456-ucam-murcia.png
+  - equipo: "Kids&Us Manresa"
+    deporte: basketball
+    alias: ["Basquet Manresa", "Bàsquet Manresa", "ICL Manresa", "Manresa"]
+    urls:
+      - https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/06792bed-0383-4de2-80b9-95ecca3fd973.png
+      - https://r2.thesportsdb.com/images/media/team/badge/vm1il61792765973.png
+      - https://static.futbolenlatv.com/img/32/20260921212424-icl-manresa.png
+  - equipo: "Monbus Obradoiro"
+    deporte: basketball
+    alias: ["Obradoiro", "Obradoiro CAB"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/06qdqv1677768007.png
+      - https://static.futbolenlatv.com/img/32/20200903182202-obradoiro-clube-baloncesto.png
+  - equipo: "Leyma Coruña"
+    deporte: basketball
+    alias: ["Básquet Coruña", "Basquet Coruña", "Leyma Básquet Coruña"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/10iz0v1691223542.png
+      - https://static.futbolenlatv.com/img/32/20210505093652-basquet-coruna.png
+  - equipo: "Recoletas Salud San Pablo Burgos"
+    deporte: basketball
+    alias: ["San Pablo Burgos", "Recoletas Burgos"]
+    urls:
+      - https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/40c97670-177e-4c74-9f5f-76b528a0da86.png
+      - https://static.futbolenlatv.com/img/32/20190925100606-san-pablo-burgos.png
+  - equipo: "MoraBanc Andorra"
+    deporte: basketball
+    alias: ["BC Andorra", "Andorra"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/4oyjtu1538210898.png
+      - https://static.futbolenlatv.com/img/32/20190925100830-morabanc-andorra.png
+  - equipo: "iLerna Lleida"
+    deporte: basketball
+    alias: ["Amara Lleida", "Força Lleida", "Forca Lleida", "Lleida"]
+    urls:
+      - https://r2.thesportsdb.com/images/media/team/badge/xmypxg1786723117.png
+      - https://static.futbolenlatv.com/img/32/20130731064711-forca-lleida-baloncesto.png

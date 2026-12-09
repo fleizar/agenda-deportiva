@@ -495,3 +495,22 @@ Sondeo del 9/12/2026 (flujo `sondeo-clasificaciones.yml`, volcado en `muestras/c
 - **Logos.** ESPN y la Euroliga traen escudo; la tabla de Wikipedia no (la Liga Endesa sale sin escudos en la app).
 - **Emparejar equipos.** Por entidad seguida (alias exactos) o por la similitud normalizada de `fusionar`; con empate entre dos filas no se asigna nada. Los nombres que difieren de verdad (At. Madrid / Atlético, Joventut / Asisa Joventut, Barça / FC Barcelona, Bayern) están en `equivalencias`. El «Real Madrid» de baloncesto no es la entidad de fútbol: se distingue por deporte. «Deportivo» solo se empareja con el RC Deportivo.
 - **Peticiones.** 5 por ejecución en el peor caso, y solo cuando el dato guardado supera el intervalo (6 h tablas, 24 h ATP); la Euroliga puede añadir hasta 2 más si la ronda actual aún no tiene tabla.
+
+## Escudos de la Liga ACB y otros equipos sin logo (tarea 4c)
+
+La tabla de la Liga Endesa (Wikipedia) y los partidos de futbolenlatv (ACB, Copa ACB) no traen escudo. Sondeo del 9/12/2026
+(flujos `sondeo-escudos.yml` y `comprobar-escudos.yml`; solo se guardan textos y URLs, nunca imágenes).
+
+| Fuente | Resultado | Decisión |
+|---|---|---|
+| Feed de la Euroliga y la Eurocup (`.../clubs`, `images.crest`) | 200, PNG de 360 a 512 px con transparencia. Coinciden 7 de los 18: Real Madrid, Valencia Basket, Baskonia, Barça, Kids&Us Manresa, La Laguna Tenerife y San Pablo Burgos | **Primera opción** (oficial y estable) |
+| TheSportsDB (clave pública `123`; con la `3` da 403) | `search_all_teams` solo devuelve 10 equipos de la liga; `searchteams.php?t=` completa Joventut, Obradoiro, Lleida y Murcia («CB Murcia»). PNG de 512 px. Límite de peticiones (429) si se encadenan muchas | **Segunda opción** (solo la imagen, `r2.thesportsdb.com`) |
+| futbolenlatv (`<img alt=…>` de la página de baloncesto) | Los 18 equipos y muchos rivales, pero solo en 32 × 32 px (`/img/48`, `/64`, `/100`… dan 404) | **Última opción** |
+| acb.com | Se pinta en el cliente: sin imágenes en el HTML estático | Descartada |
+| Wikipedia (es) | La tabla de la liga no lleva escudos; los de los clubes son ficheros sueltos en Commons con licencias distintas | Descartada |
+| ESPN | Sin baloncesto español (`basketball/esp.1` da 404). En la Copa del Rey de fútbol solo faltan equipos de categorías bajas, sin fuente fiable | Sin cambios |
+
+- **Configuración:** `motor/config/escudos.yaml` (equipo canónico de la tabla, alias de patrocinador y calendarios, y sus URLs por orden de preferencia). El motor (`motor/escudos.py`) rellena `logo_url` de las filas de `standings` y `home_logo_url` / `away_logo_url` de los eventos **solo si la fuente principal no lo trae**, y publica la primera URL. Se compara por nombre normalizado y dentro del mismo deporte.
+- **Comprobación:** el flujo «Comprobar escudos» pide cada URL de `escudos.yaml` y exige 200 e `image/*`.
+- **Mantenimiento:** al empezar cada temporada hay que revisar los alias (cambian los patrocinadores) y los equipos nuevos.
+- **Sin escudo:** Real Ávila (Copa del Rey de fútbol, ninguna fuente fiable); la app seguirá pintando sus iniciales. Los 18 equipos de la Liga Endesa tienen escudo; el de UCAM Murcia, Joventut, Obradoiro y Lleida viene de TheSportsDB y puede estar desactualizado (cambios de patrocinador en el nombre, no en el escudo).
