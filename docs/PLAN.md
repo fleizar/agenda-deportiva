@@ -209,7 +209,7 @@ agenda-deportiva/
 │     ├─ datos/               # AgendaRepositorio, modelos serializables, caché
 │     ├─ dominio/             # agrupar por día, filtros, «puedo verlo»
 │     ├─ ui/                  # agenda, detalle, tenis, ajustes, estado
-│     ├─ tareas/              # RefrescoWorker, AvisoWorker
+│     ├─ tareas/              # Avisos (programación), AvisoWorker, Notificaciones
 │     └─ tema/                # Material 3 Expressive + MaterialKolor
 ├─ .github/workflows/
 │  ├─ motor.yml                # cron horario + manual
@@ -358,8 +358,10 @@ Las insignias son monogramas dibujados por la app, no escudos ni logotipos ofici
 
 **Refresco y avisos en el móvil**
 
-- `RefrescoWorker` periódico cada 6 horas con red, más una descarga al abrir la app si el fichero tiene más de 1 hora. Usa ETag: si nada cambió, no descarga.
-- Tras cada descarga, `AvisoWorker` reprograma los avisos: un trabajo único por partido con retraso inicial hasta la hora del aviso, identificado por el `id` del evento. Si el partido cambia de hora, se reemplaza; si desaparece, se cancela. Puede llegar con unos minutos de margen, lo que evita pedir el permiso de alarmas exactas.
+- **Sin refresco periódico en segundo plano** (decisión del usuario, 9/12/2026; no existe `RefrescoWorker`). Los datos se descargan solo al abrir la app (si el fichero tiene más de 1 hora), al tirar para recargar y con «Actualizar ahora» en Ajustes. Todas usan ETag: si nada cambió, no se descarga.
+- Avisos: tras cada descarga y al cambiar un ajuste, `Avisos.reprogramar` deja un `OneTimeWorkRequest` por partido con retraso inicial hasta la hora del aviso y nombre único `aviso_<id del evento>`. Si el partido cambia de hora o de antelación, se reemplaza (`REPLACE`); si desaparece o se quita el aviso, se cancela; los que no cambian no se tocan. Sin alarmas exactas: puede llegar con unos minutos de margen. WorkManager persiste los trabajos al reiniciar el móvil.
+- Al saltar, `AvisoWorker` hace UNA descarga rápida de `agenda.json` (ETag, tiempos de 5 a 10 s; si falla, usa la copia local) para mostrar el canal y la hora vigentes. Si el partido se ha movido (o ha pasado a «por confirmar»), reprograma en vez de avisar. La notificación lleva «Local – Visitante · hora», los canales (en abierto primero), la insignia de la entidad y una acción para abrir el detalle. Canal de notificación propio («Avisos de partidos»).
+- Por defecto hay aviso para las 4 entidades, 60 minutos antes (15, 30, 60 o 120 en Ajustes, y activado o no por entidad). «Avísame» en el detalle lo fuerza a favor o en contra para ese partido.
 - Permiso de notificaciones (Android 13 o superior) pedido la primera vez que activas un aviso, no al arrancar.
 
 ## Plan por fases
@@ -420,10 +422,12 @@ Siete fases. El motor va antes que la app porque es donde está el riesgo: tras 
 
 ### Fase 5 · App completa
 
+**Estado (9/12/2026): hecha.** «Avísame» funcional y avisos por defecto (4 entidades, 60 min), `AvisoWorker` con descarga rápida y reprogramación si el partido se mueve, canal de notificación propio, permiso `POST_NOTIFICATIONS` pedido al activar un aviso por primera vez, «Probar aviso»; tarjeta de Alcaraz en la Lista y hoja de tenis desde su chip; Ajustes completos (entidades, Mis plataformas con «solo lo que puedo ver», autonómicas de fuera de Euskadi, hostelería, avisos, tema, URL de origen, estado de las fuentes, «Actualizar ahora», versión); revisión del tema claro (borde de las baldosas de logo claras, franjas de zona más oscuras, píldora de «Próximo» legible).
+
 1. Hoja de detalle con calendario, aviso y compartir.
 2. Sección de tenis.
 3. Ajustes completos, incluidos Mis plataformas y el botón «Probar aviso».
-4. `RefrescoWorker` y `AvisoWorker`.
+4. `AvisoWorker` y la programación de avisos (sin `RefrescoWorker`: no hay descarga periódica).
 5. Pantalla de estado de las fuentes.
 
 **Se acepta si:** «Probar aviso» muestra una notificación; al cambiar la hora de un partido en `excepciones.yaml`, tras la siguiente ejecución el aviso se reprograma; con Mis plataformas = solo Movistar, las emisiones de DAZN dejan de resaltarse.

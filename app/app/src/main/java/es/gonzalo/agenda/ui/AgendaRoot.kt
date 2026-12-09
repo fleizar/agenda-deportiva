@@ -31,6 +31,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import es.gonzalo.agenda.dominio.MADRID
+import es.gonzalo.agenda.dominio.Reglas
+import es.gonzalo.agenda.dominio.aplicar
 import es.gonzalo.agenda.dominio.eventosUi
 import es.gonzalo.agenda.dominio.filtrar
 import es.gonzalo.agenda.tema.Extras
@@ -42,7 +44,7 @@ private const val HORAS_AVISO_DATOS_VIEJOS = 12L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AgendaRoot(vm: AgendaViewModel = viewModel()) {
+fun AgendaRoot(abrirEvento: String? = null, onEventoAbierto: () -> Unit = {}, vm: AgendaViewModel = viewModel()) {
     val estado by vm.estado.collectAsState()
     val ahora by produceState(Instant.now()) {
         while (true) {
@@ -57,31 +59,45 @@ fun AgendaRoot(vm: AgendaViewModel = viewModel()) {
     var avisos by remember { mutableStateOf(false) }
     var eventoId by rememberSaveable { mutableStateOf<String?>(null) }
     var diaTexto by rememberSaveable { mutableStateOf<String?>(null) }
+    var tenis by rememberSaveable { mutableStateOf(false) }
+
+    // Aviso tocado en la notificación: abre el detalle de ese partido
+    LaunchedEffect(abrirEvento) {
+        if (abrirEvento != null) {
+            enAjustes = false
+            diaTexto = null
+            tenis = false
+            eventoId = abrirEvento
+            onEventoAbierto()
+        }
+    }
 
     if (enAjustes) {
-        AjustesScreen(estado, ahora, onAtras = { enAjustes = false }, onBares = vm::mostrarBares, onRefrescar = vm::refrescar)
+        AjustesScreen(estado, ahora, vm, onAtras = { enAjustes = false })
         return
     }
 
     val hoy = ahora.atZone(MADRID).toLocalDate()
     val agenda = estado.agenda
-    val datos = remember(agenda, estado.filtros, estado.mostrarBares) {
-        agenda?.let { DatosVista(it, it.eventosUi().filtrar(estado.filtros), estado.mostrarBares) }
+    val ajustes = estado.ajustes
+    val datos = remember(agenda, ajustes) {
+        agenda?.let { DatosVista(it, it.eventosUi(Reglas.de(ajustes)).aplicar(ajustes).filtrar(ajustes.filtros), ajustes) }
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Cabecera(hoy, onAvisos = { avisos = true }, onAjustes = { enAjustes = true })
         Box(Modifier.padding(top = 14.dp)) { Segmentado(vista) { vista = it } }
         if (agenda != null) {
-            val ids = agenda.entities.map { it.id }
-            ChipsEntidad(agenda.entities, estado.filtros, onTodos = vm::quitarFiltros, onEntidad = { vm.alternarFiltro(it, ids) })
+            val activas = agenda.entities.filter { it.id !in ajustes.entidadesOcultas }
+            val ids = activas.map { it.id }
+            ChipsEntidad(activas, ajustes.filtros, onTodos = vm::quitarFiltros, onEntidad = { vm.alternarFiltro(it, ids) }, onTenis = { tenis = true })
             AvisoDatosViejos(agenda.generatedUtc, ahora)
         }
         PullToRefreshBox(isRefreshing = estado.carga.cargando, onRefresh = vm::refrescar, modifier = Modifier.fillMaxSize()) {
             when {
                 datos == null -> PantallaVacia(estado)
-                vista == Vista.LISTA -> ListaScreen(datos, ahora, estado.comprobadaMs, onEvento = { eventoId = it })
-                vista == Vista.TABLAS -> TablasScreen(datos, estado.filtros, ahora.toEpochMilli())
+                vista == Vista.LISTA -> ListaScreen(datos, ahora, estado.comprobadaMs, onEvento = { eventoId = it }, onTenis = { tenis = true })
+                vista == Vista.TABLAS -> TablasScreen(datos, filtrosTablas(datos), ahora.toEpochMilli())
                 else -> CalendarioScreen(datos, ahora, onDia = { diaTexto = it.toString() })
             }
         }
@@ -92,9 +108,12 @@ fun AgendaRoot(vm: AgendaViewModel = viewModel()) {
         if (dia != null && eventoId == null) {
             DiaSheet(dia, datos, ahora, onEvento = { id -> diaTexto = null; eventoId = id }, onCerrar = { diaTexto = null })
         }
-        val evento = eventoId?.let { id -> datos.porId(id) ?: datos.agenda.eventosUi().firstOrNull { it.ev.id == id } }
+        val evento = eventoId?.let { id -> datos.porId(id) ?: datos.todosLosEventos.firstOrNull { it.ev.id == id } }
         if (evento != null) {
-            DetalleSheet(evento, datos, ahora, estado.comprobadaMs, onCerrar = { eventoId = null })
+            DetalleSheet(evento, datos, ahora, estado.comprobadaMs, onAviso = vm::avisoPartido, onCerrar = { eventoId = null })
+        }
+        if (tenis && eventoId == null) {
+            TenisSheet(datos, ahora, onEvento = { id -> tenis = false; eventoId = id }, onCerrar = { tenis = false })
         }
     }
     if (avisos) {
@@ -105,6 +124,13 @@ fun AgendaRoot(vm: AgendaViewModel = viewModel()) {
             text = { Text("Los avisos antes de cada partido llegan en la fase 5.") },
         )
     }
+}
+
+/** Qué entidades mandan en las tablas: las marcadas en los chips o, sin chips, las que no están desactivadas. */
+private fun filtrosTablas(datos: DatosVista): Set<String> {
+    val a = datos.ajustes
+    if (a.filtros.isNotEmpty()) return a.filtros
+    return if (a.entidadesOcultas.isEmpty()) emptySet() else datos.entidades.map { it.id }.filter { it !in a.entidadesOcultas }.toSet()
 }
 
 @Composable

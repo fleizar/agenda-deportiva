@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -87,7 +88,7 @@ fun iconoDeporte(deporte: String): ImageVector = when (deporte) {
 
 // ---------- Escudos ----------
 
-private fun drawableEntidad(id: String): Int? = when (id) {
+fun drawableEntidad(id: String): Int? = when (id) {
     "real_madrid" -> R.drawable.ic_entidad_real_madrid
     "alaves" -> R.drawable.ic_entidad_alaves
     "baskonia" -> R.drawable.ic_entidad_baskonia
@@ -234,7 +235,9 @@ fun LogoCanal(canal: Canal?, nombre: String, alto: Dp = 34.dp, modifier: Modifie
         return
     }
     val fondo = if (claro == true) Color(0xFFF3F4F6) else Color(0xFF0C0D10)
-    val borde = if (claro == true) Color(0xFFF3F4F6) else Extras.outlineSuave
+    val temaClaro = MaterialTheme.colorScheme.background.luminance() > 0.5f
+    // En tema claro la baldosa clara se funde con la tarjeta: se le da un borde para que se distinga
+    val borde = if (claro == true) (if (temaClaro) Color(0xFFC2C6BC) else Color(0xFFF3F4F6)) else Extras.outlineSuave
     Box(
         modifier.height(alto).widthIn(min = alto * 1.55f).clip(RoundedCornerShape(alto * 0.28f)).background(fondo)
             .border(1.dp, borde, RoundedCornerShape(alto * 0.28f)),

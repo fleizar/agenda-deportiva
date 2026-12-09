@@ -36,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -72,8 +74,12 @@ private fun colorHex(hex: String?): Color? = try {
 }
 
 @Composable
-private fun colorFranja(zona: ZonaTabla?): Color =
-    if (zona == null) Color.Transparent else colorHex(zona.color) ?: colorTipoZona(zona.kind)
+private fun colorFranja(zona: ZonaTabla?): Color {
+    if (zona == null) return Color.Transparent
+    val base = colorHex(zona.color) ?: return colorTipoZona(zona.kind)
+    // Los colores pastel de las fuentes se pierden sobre el fondo claro: se oscurecen un poco en tema claro
+    return if (MaterialTheme.colorScheme.background.luminance() > 0.5f) lerp(base, Color.Black, 0.32f) else base
+}
 
 /** Cápsula «3º» junto al nombre del equipo en la tarjeta de la lista. */
 @Composable

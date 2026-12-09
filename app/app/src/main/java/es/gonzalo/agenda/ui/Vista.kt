@@ -1,6 +1,8 @@
 package es.gonzalo.agenda.ui
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -17,20 +19,30 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.gonzalo.agenda.datos.Agenda
+import es.gonzalo.agenda.datos.Ajustes
 import es.gonzalo.agenda.datos.Canal
 import es.gonzalo.agenda.datos.Entidad
 import es.gonzalo.agenda.datos.PosicionEquipo
 import es.gonzalo.agenda.datos.Tabla
 import es.gonzalo.agenda.dominio.EventoUi
+import es.gonzalo.agenda.dominio.Reglas
+import es.gonzalo.agenda.dominio.aplicar
+import es.gonzalo.agenda.dominio.eventosUi
 import es.gonzalo.agenda.dominio.entidades
 import es.gonzalo.agenda.tema.Extras
 
 /** Todo lo que necesitan las vistas, ya filtrado. */
 class DatosVista(
     val agenda: Agenda,
-    val eventos: List<EventoUi>,       // filtrados por entidad
-    val mostrarBares: Boolean,
+    val eventos: List<EventoUi>,       // filtrados por los chips y los ajustes
+    val ajustes: Ajustes,
 ) {
+    val mostrarBares: Boolean get() = ajustes.mostrarBares
+    val reglas: Reglas = Reglas.de(ajustes)
+
+    /** Todos los eventos de las entidades activas, sin el filtro de los chips (para la sección de tenis). */
+    val todosLosEventos: List<EventoUi> by lazy { agenda.eventosUi(reglas).aplicar(ajustes) }
+
     val canales: Map<String, Canal> = agenda.channels.associateBy { it.id }
     val entidades: List<Entidad> = agenda.entities
     fun porId(id: String): EventoUi? = eventos.firstOrNull { it.ev.id == id }
@@ -82,7 +94,16 @@ fun FilaLogos(e: EventoUi, datos: DatosVista, alto: Dp = 34.dp, modifier: Modifi
     if (lista.isEmpty()) return
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         lista.forEach { b ->
-            LogoCanal(datos.canales[b.channelId], b.channelName, alto, Modifier.alpha(if (b.venueOnly) 0.55f else 1f))
+            val propio = datos.reglas.resaltar && !b.venueOnly
+            val puedo = datos.reglas.puedeVer(b)
+            val forma = RoundedCornerShape(alto * 0.28f + 3.dp)
+            val marco = if (propio && puedo) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, forma).padding(2.dp) else Modifier
+            val tenue = when {
+                b.venueOnly -> 0.55f
+                propio && !puedo -> 0.45f   // fuera de Mis plataformas: atenuada
+                else -> 1f
+            }
+            LogoCanal(datos.canales[b.channelId], b.channelName, alto, marco.alpha(tenue))
         }
     }
 }

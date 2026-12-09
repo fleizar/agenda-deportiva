@@ -26,6 +26,8 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 **Tarea 4c (escudos de la Liga ACB):** `motor/config/escudos.yaml` da respaldo de escudos (Euroliga / Eurocup, TheSportsDB y futbolenlatv, por ese orden) a los equipos cuyo logo no traen ESPN ni la Euroliga; se rellena en las filas de `standings` y en los eventos.
 
+**Fase 5 (app completa):** avisos con WorkManager (un trabajo por partido, sin alarmas exactas; al saltar hace una descarga rápida para mostrar el canal y la hora vigentes), sección de tenis, Ajustes completos y tema claro revisado. No hay refresco periódico en segundo plano: los datos se descargan al abrir la app (si tienen más de 1 h), al tirar para recargar y con «Actualizar ahora».
+
 Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decisiones tomadas tras ella.
 
 Documentación: [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md) · [fuentes de datos](docs/FUENTES.md).

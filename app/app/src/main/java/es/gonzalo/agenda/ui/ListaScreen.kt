@@ -88,6 +88,7 @@ fun ListaScreen(
     ahora: Instant,
     comprobadaMs: Long?,
     onEvento: (String) -> Unit,
+    onTenis: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val hoy = ahora.atZone(MADRID).toLocalDate()
@@ -123,6 +124,7 @@ fun ListaScreen(
             ) {
                 items(pasados, key = { "p" + it.fecha }) { el -> ElementoLineaVista(el, datos, ahora, hoy, onEvento) }
                 item(key = "bento") { Bento(datos, ahora, hoy, onEvento) }
+                item(key = "tenis") { TarjetaTenis(datos, ahora, onTenis) }
                 item(key = "agenda") {
                     Row(
                         Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 20.dp, bottom = 10.dp),
@@ -179,7 +181,7 @@ private fun TarjetaProximo(datos: DatosVista, ahora: Instant, onEvento: (String)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("PRÓXIMO", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, letterSpacing = 0.8.sp)
             if (e != null) {
-                Box(Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.22f)).padding(horizontal = 10.dp, vertical = 5.dp)) {
+                Box(Modifier.clip(CircleShape).background(sobre.copy(alpha = 0.14f)).padding(horizontal = 10.dp, vertical = 5.dp)) {
                     Text(if (e.tbd) "por confirmar" else cuentaAtras(e.inicio, ahora), color = sobre, style = MaterialTheme.typography.labelLarge)
                 }
             }

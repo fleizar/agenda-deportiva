@@ -5,11 +5,17 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.gonzalo.agenda.AgendaApp
 import es.gonzalo.agenda.datos.Agenda
+import es.gonzalo.agenda.datos.Ajustes
 import es.gonzalo.agenda.datos.Refresco
+import es.gonzalo.agenda.datos.URL_AGENDA
+import es.gonzalo.agenda.tareas.Avisos
+import es.gonzalo.agenda.tareas.Notificaciones
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -18,14 +24,17 @@ data class Carga(val cargando: Boolean = false, val error: String? = null)
 data class UiState(
     val agenda: Agenda? = null,
     val comprobadaMs: Long? = null,
-    val filtros: Set<String> = emptySet(),
-    val mostrarBares: Boolean = false,
+    val ajustes: Ajustes = Ajustes(),
     val carga: Carga = Carga(),
-)
+    val urlOrigen: String = URL_AGENDA,
+) {
+    val filtros: Set<String> get() = ajustes.filtros
+    val mostrarBares: Boolean get() = ajustes.mostrarBares
+}
 
 private const val UNA_HORA_MS = 3_600_000L
 
-class AgendaViewModel(app: Application) : AndroidViewModel(app) {
+class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
     private val contenedor = (app as AgendaApp).contenedor
     private val repositorio = contenedor.repositorio
     private val preferencias = contenedor.preferencias
@@ -33,12 +42,24 @@ class AgendaViewModel(app: Application) : AndroidViewModel(app) {
     private var localCargado = false
 
     val estado: StateFlow<UiState> = combine(
-        repositorio.agenda, repositorio.comprobada, preferencias.filtros, preferencias.mostrarBares, carga,
-    ) { agenda, comprobada, filtros, bares, c ->
-        UiState(agenda, comprobada, filtros, bares, c)
+        repositorio.agenda, repositorio.comprobada, preferencias.ajustes, carga, repositorio.urlOrigen,
+    ) { agenda, comprobada, ajustes, c, url ->
+        UiState(agenda, comprobada, ajustes, c, url)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, UiState())
 
-    /** Al abrir: se lee lo guardado y, si tiene más de 1 h, se refresca. */
+    init {
+        // Los avisos se reprograman solos cuando cambia la agenda (descarga) o algún ajuste que les afecta
+        viewModelScope.launch {
+            estado.map { it.agenda to it.ajustes.paraAvisos() }.distinctUntilChanged().collect { (agenda, ajustes) ->
+                if (agenda != null) {
+                    Avisos.reprogramar(app, agenda, ajustes)
+                    preferencias.podarAvisosPartido(agenda.events.map { it.id }.toSet())
+                }
+            }
+        }
+    }
+
+    /** Al abrir: se lee lo guardado y, si tiene más de 1 h, se refresca. No hay descarga periódica en segundo plano. */
     fun alIniciar() {
         viewModelScope.launch {
             if (!localCargado) {
@@ -58,6 +79,11 @@ class AgendaViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun cambiarUrl(url: String) {
+        repositorio.cambiarUrl(url)
+        refrescar()
+    }
+
     fun alternarFiltro(id: String, todos: List<String>) {
         viewModelScope.launch {
             val actual = estado.value.filtros
@@ -71,7 +97,21 @@ class AgendaViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { preferencias.guardarFiltros(emptySet()) }
     }
 
-    fun mostrarBares(valor: Boolean) {
-        viewModelScope.launch { preferencias.guardarMostrarBares(valor) }
+    fun mostrarBares(valor: Boolean) { viewModelScope.launch { preferencias.guardarMostrarBares(valor) } }
+    fun entidadActiva(id: String, activa: Boolean) {
+        viewModelScope.launch {
+            preferencias.entidadActiva(id, activa)
+            if (!activa) preferencias.guardarFiltros(estado.value.filtros - id)
+        }
     }
+    fun plataformaMarcada(nombre: String, marcada: Boolean) { viewModelScope.launch { preferencias.plataformaMarcada(nombre, marcada) } }
+    fun soloPuedoVer(valor: Boolean) { viewModelScope.launch { preferencias.soloPuedoVer(valor) } }
+    fun autonomicasFuera(valor: Boolean) { viewModelScope.launch { preferencias.autonomicasFuera(valor) } }
+    fun avisoMinutos(valor: Int) { viewModelScope.launch { preferencias.avisoMinutos(valor) } }
+    fun avisoEntidad(id: String, activo: Boolean) { viewModelScope.launch { preferencias.avisoEntidad(id, activo) } }
+    fun avisoPartido(id: String, activo: Boolean) { viewModelScope.launch { preferencias.avisoPartido(id, activo) } }
+    fun tema(valor: String) { viewModelScope.launch { preferencias.tema(valor) } }
+
+    /** «Probar aviso»: una notificación inmediata con el próximo partido (o uno de ejemplo). */
+    fun probarAviso(): Boolean = Notificaciones.mostrarPrueba(app, estado.value.agenda, estado.value.ajustes)
 }

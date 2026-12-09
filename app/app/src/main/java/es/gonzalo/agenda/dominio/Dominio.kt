@@ -1,6 +1,7 @@
 package es.gonzalo.agenda.dominio
 
 import es.gonzalo.agenda.datos.Agenda
+import es.gonzalo.agenda.datos.Ajustes
 import es.gonzalo.agenda.datos.Emision
 import es.gonzalo.agenda.datos.Entidad
 import es.gonzalo.agenda.datos.Evento
@@ -18,8 +19,27 @@ import java.util.Locale
 val MADRID: ZoneId = ZoneId.of("Europe/Madrid")
 val ES: Locale = Locale("es", "ES")
 
+/**
+ * Qué emisiones se ven y cuáles puede ver el usuario según sus ajustes (Mis plataformas, autonómicas de fuera de
+ * Euskadi). Con todas las plataformas marcadas no se resalta nada: no hay nada que distinguir.
+ */
+data class Reglas(val plataformasNo: Set<String> = emptySet(), val autonomicasFuera: Boolean = false) {
+    val resaltar: Boolean get() = plataformasNo.isNotEmpty()
+
+    fun puedeVer(b: Emision): Boolean = b.isFreeToAir || b.platform !in plataformasNo
+
+    private fun esEuskadi(b: Emision): Boolean = b.platform.equals("EITB", ignoreCase = true) || b.channelId.startsWith("etb")
+
+    /** Las autonómicas de fuera de Euskadi se ocultan salvo que el ajuste las pida. */
+    fun visible(b: Emision): Boolean = b.venueOnly || autonomicasFuera || b.scope != "regional" || esEuskadi(b)
+
+    companion object {
+        fun de(a: Ajustes) = Reglas(a.plataformasNo, a.autonomicasFuera)
+    }
+}
+
 /** Un evento con sus instantes ya interpretados (todo el JSON viaja en UTC; aquí se convierte a Madrid). */
-class EventoUi(val ev: Evento, val inicio: Instant) {
+class EventoUi(val ev: Evento, val inicio: Instant, val reglas: Reglas = Reglas()) {
     val fecha: LocalDate = inicio.atZone(MADRID).toLocalDate()
     val hora: LocalTime = inicio.atZone(MADRID).toLocalTime()
     val tbd: Boolean get() = ev.timeStatus == "tbd"
@@ -31,16 +51,24 @@ class EventoUi(val ev: Evento, val inicio: Instant) {
     fun enDirecto(ahora: Instant) = !tbd && !ahora.isBefore(inicio) && !ahora.isAfter(fin)
 
     /** Emisiones en el orden de futbolenlatv (`order`); las que no lo traen, al final. */
-    val emisiones: List<Emision> = ev.broadcasts.sortedBy { it.order ?: Int.MAX_VALUE }
+    val emisiones: List<Emision> = ev.broadcasts.filter { reglas.visible(it) }
+        .sortedWith(compareBy<Emision> { if (reglas.puedeVer(it)) 0 else 1 }.thenBy { it.order ?: Int.MAX_VALUE })
     val emisionesCasa: List<Emision> = emisiones.filter { !it.venueOnly }
     val emisionesBares: List<Emision> = emisiones.filter { it.venueOnly }
     val abierto: Boolean = emisionesCasa.any { it.isFreeToAir }
     val titulo: String get() = "${ev.homeTeam} – ${ev.awayTeam}"
 }
 
-fun Agenda.eventosUi(): List<EventoUi> = events.mapNotNull {
-    try { EventoUi(it, Instant.parse(it.startTimeUtc)) } catch (e: Exception) { null }
+fun Agenda.eventosUi(reglas: Reglas = Reglas()): List<EventoUi> = events.mapNotNull {
+    try { EventoUi(it, Instant.parse(it.startTimeUtc), reglas) } catch (e: Exception) { null }
 }.sortedBy { it.inicio }
+
+/** Quita los partidos de entidades desactivadas y, si se pide, los que el usuario no puede ver con sus plataformas. */
+fun List<EventoUi>.aplicar(a: Ajustes): List<EventoUi> = filter { e ->
+    val ids = e.ev.entityIds.ifEmpty { listOf(e.ev.entityId) }
+    ids.any { it !in a.entidadesOcultas } &&
+        (!a.soloPuedoVer || e.emisionesCasa.isEmpty() || e.emisionesCasa.any { e.reglas.puedeVer(it) })
+}
 
 fun List<EventoUi>.filtrar(filtros: Set<String>): List<EventoUi> =
     if (filtros.isEmpty()) this else filter { e -> e.ev.entityIds.ifEmpty { listOf(e.ev.entityId) }.any { it in filtros } }

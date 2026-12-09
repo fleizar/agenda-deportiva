@@ -16,7 +16,15 @@ data class Agenda(
     val events: List<Evento> = emptyList(),
     // Contrato 1.2 (aditivo): tablas de clasificación y ranking ATP
     val standings: List<Tabla> = emptyList(),
+    @SerialName("tennis_status") val tennisStatus: EstadoTenis? = null,
     @SerialName("atp_ranking") val atpRanking: RankingAtp? = null,
+)
+
+@Serializable
+data class EstadoTenis(
+    @SerialName("current_tournament") val currentTournament: String? = null,
+    @SerialName("next_tournament") val nextTournament: String? = null,
+    @SerialName("next_start") val nextStart: String? = null,
 )
 
 @Serializable

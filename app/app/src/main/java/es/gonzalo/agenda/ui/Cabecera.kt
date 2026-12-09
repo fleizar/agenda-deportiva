@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.FormatListBulleted
 import androidx.compose.material.icons.rounded.Leaderboard
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SportsTennis
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -100,7 +101,7 @@ private fun Opcion(texto: String, icono: ImageVector, activa: Boolean, modifier:
 
 /** Chips de filtro por entidad (selección múltiple; sin ninguna marcada = Todos). */
 @Composable
-fun ChipsEntidad(entidades: List<Entidad>, seleccion: Set<String>, onTodos: () -> Unit, onEntidad: (String) -> Unit) {
+fun ChipsEntidad(entidades: List<Entidad>, seleccion: Set<String>, onTodos: () -> Unit, onEntidad: (String) -> Unit, onTenis: () -> Unit) {
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.padding(top = 12.dp),
@@ -119,11 +120,17 @@ fun ChipsEntidad(entidades: List<Entidad>, seleccion: Set<String>, onTodos: () -
             Row(
                 Modifier.height(40.dp).clip(CircleShape).background(if (sel) Extras.s4 else androidx.compose.ui.graphics.Color.Transparent)
                     .border(1.dp, if (sel) androidx.compose.ui.graphics.Color.Transparent else MaterialTheme.colorScheme.outline, CircleShape)
-                    .clickable { onEntidad(ent.id) }.padding(start = 7.dp, end = 14.dp),
+                    .clickable { onEntidad(ent.id) }.padding(start = 7.dp, end = if (ent.sport == "tennis") 4.dp else 14.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Escudo(ent.name, ent.crestUrls, ent, 26.dp)
                 Text(ent.name, style = MaterialTheme.typography.labelLarge)
+                if (ent.sport == "tennis") {
+                    // Acceso directo a la sección de tenis (torneo, ronda, próximo partido y ranking)
+                    Box(Modifier.size(32.dp).clip(CircleShape).clickable(onClick = onTenis), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Rounded.SportsTennis, contentDescription = "Sección de tenis de ${ent.name}", modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.tertiary)
+                    }
+                }
             }
         }
     }

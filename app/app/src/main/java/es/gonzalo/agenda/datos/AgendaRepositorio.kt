@@ -9,6 +9,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 const val URL_AGENDA = "https://raw.githubusercontent.com/fleizar/agenda-deportiva/datos/agenda.json"
 
@@ -29,6 +30,17 @@ class AgendaRepositorio(context: Context, private val http: OkHttpClient) {
     private val _agenda = MutableStateFlow<Agenda?>(null)
     val agenda: StateFlow<Agenda?> = _agenda
 
+    /** URL de origen de los datos (editable en Ajustes, para cambiar de repositorio sin reinstalar). */
+    private val _urlOrigen = MutableStateFlow(meta.getString("url_origen", null)?.takeIf { it.startsWith("https://") } ?: URL_AGENDA)
+    val urlOrigen: StateFlow<String> = _urlOrigen
+
+    fun cambiarUrl(nueva: String) {
+        val url = nueva.trim().ifEmpty { URL_AGENDA }
+        if (url == _urlOrigen.value) return
+        meta.edit().putString("url_origen", url).remove("etag").apply()   // otro origen: descarga completa
+        _urlOrigen.value = url
+    }
+
     /** Instante (ms) de la última comprobación con éxito (descarga nueva o 304). */
     private val _comprobada = MutableStateFlow<Long?>(meta.getLong("comprobada", 0L).takeIf { it > 0 })
     val comprobada: StateFlow<Long?> = _comprobada
@@ -44,11 +56,26 @@ class AgendaRepositorio(context: Context, private val http: OkHttpClient) {
         }
     }
 
-    suspend fun refrescar(): Refresco = withContext(Dispatchers.IO) {
+    /** Lee la copia local si todavía no hay nada en memoria (el aviso se dispara sin que la app esté abierta). */
+    suspend fun asegurarLocal() {
+        if (_agenda.value == null) cargarLocal()
+    }
+
+    /**
+     * Descarga con ETag. `rapido` (la descarga que hace un aviso al saltar) usa tiempos cortos: si falla, quien llama
+     * sigue con la copia local.
+     */
+    suspend fun refrescar(rapido: Boolean = false): Refresco = withContext(Dispatchers.IO) {
         val etag = if (fichero.exists()) meta.getString("etag", null) else null
-        val peticion = Request.Builder().url(URL_AGENDA).apply { if (etag != null) header("If-None-Match", etag) }.build()
+        val cliente = if (rapido) http.newBuilder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS)
+            .callTimeout(10, TimeUnit.SECONDS).build() else http
+        val peticion = try {
+            Request.Builder().url(_urlOrigen.value).apply { if (etag != null) header("If-None-Match", etag) }.build()
+        } catch (e: IllegalArgumentException) {
+            return@withContext Refresco.Fallo("URL de origen no válida")
+        }
         try {
-            http.newCall(peticion).execute().use { r ->
+            cliente.newCall(peticion).execute().use { r ->
                 when {
                     r.code == 304 -> {
                         marcarComprobada()

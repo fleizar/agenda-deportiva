@@ -5,6 +5,7 @@ import android.content.Intent
 import android.provider.CalendarContract
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Tv
@@ -46,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -55,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.gonzalo.agenda.datos.Dial
+import es.gonzalo.agenda.datos.avisoActivo
 import es.gonzalo.agenda.datos.Emision
 import es.gonzalo.agenda.datos.PosicionEquipo
 import es.gonzalo.agenda.dominio.EventoUi
@@ -84,9 +88,13 @@ private val NOMBRE_FUENTE = mapOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetalleSheet(e: EventoUi, datos: DatosVista, ahora: Instant, comprobadaMs: Long?, onCerrar: () -> Unit) {
+fun DetalleSheet(
+    e: EventoUi, datos: DatosVista, ahora: Instant, comprobadaMs: Long?, onAviso: (String, Boolean) -> Unit, onCerrar: () -> Unit,
+) {
     val hoja = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val contexto = LocalContext.current
+    val pedirPermiso = rememberPedirPermisoAvisos()
+    val avisoOn = avisoActivo(e.ev, datos.ajustes)
     ModalBottomSheet(
         onDismissRequest = onCerrar,
         sheetState = hoja,
@@ -166,17 +174,28 @@ fun DetalleSheet(e: EventoUi, datos: DatosVista, ahora: Instant, comprobadaMs: L
             // Acciones
             Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Button(
-                    onClick = { Toast.makeText(contexto, "Los avisos llegan en la fase 5", Toast.LENGTH_SHORT).show() },
-                    enabled = false,
+                    onClick = {
+                        onAviso(e.ev.id, !avisoOn)
+                        if (!avisoOn) {
+                            pedirPermiso { }
+                            if (e.tbd) Toast.makeText(contexto, "Te avisaremos cuando el partido tenga hora", Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    enabled = !e.terminado(ahora),
                     shape = CircleShape,
                     modifier = Modifier.weight(1.25f).height(56.dp),
                     colors = ButtonDefaults.buttonColors(
+                        containerColor = if (avisoOn) MaterialTheme.colorScheme.primaryContainer else Extras.s3,
+                        contentColor = if (avisoOn) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
                         disabledContainerColor = Extras.s3, disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 ) {
-                    Icon(Icons.Rounded.Notifications, null, modifier = Modifier.size(20.dp))
+                    Icon(if (avisoOn) Icons.Rounded.NotificationsActive else Icons.Rounded.Notifications, null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Avísame · fase 5", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        if (avisoOn) "Aviso: ${datos.ajustes.avisoMinutos} min antes" else "Avísame",
+                        fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 Button(
                     onClick = { anadirAlCalendario(contexto, e, datos) },
@@ -250,8 +269,12 @@ private fun textoDial(d: Dial?): String? {
 
 @Composable
 private fun FilaEmision(b: Emision, datos: DatosVista) {
+    val resaltar = datos.reglas.resaltar
+    val puedo = datos.reglas.puedeVer(b)
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Extras.s2).padding(12.dp),
+        Modifier.fillMaxWidth().alpha(if (resaltar && !puedo) 0.55f else 1f).clip(RoundedCornerShape(20.dp)).background(Extras.s2)
+            .then(if (resaltar && puedo) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(20.dp)) else Modifier)
+            .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         LogoCanal(datos.canales[b.channelId], b.channelName, 52.dp)
@@ -259,6 +282,10 @@ private fun FilaEmision(b: Emision, datos: DatosVista) {
             Text(b.channelName, style = MaterialTheme.typography.titleMedium, maxLines = 2)
             textoDial(b.dial ?: datos.canales[b.channelId]?.dial)?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
             if (b.isFreeToAir) Text("En abierto", color = MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.labelMedium)
+            if (resaltar) Text(
+                if (puedo) "Lo tienes en tus plataformas" else "No está en tus plataformas",
+                color = if (puedo) MaterialTheme.colorScheme.primary else Extras.tenue, style = MaterialTheme.typography.labelMedium,
+            )
             b.note?.let { Text(it, color = Extras.tenue, style = MaterialTheme.typography.bodySmall) }
         }
         when (b.confidence) {

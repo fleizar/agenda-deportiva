@@ -33,4 +33,9 @@ class MosaicosLogo(context: Context) {
 
 class AgendaApp : Application() {
     val contenedor: AppContainer by lazy { AppContainer(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        es.gonzalo.agenda.tareas.Notificaciones.crearCanal(this)   // solo crea el canal: el permiso se pide al activar un aviso
+    }
 }
