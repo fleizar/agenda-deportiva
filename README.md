@@ -2,7 +2,7 @@
 
 App Android personal (Kotlin + Jetpack Compose) y motor de datos en Python que corre gratis en GitHub Actions. Responde a dos preguntas sobre cuatro entidades (Real Madrid, Deportivo Alavés, Kosner Baskonia y Carlos Alcaraz): **cuándo juegan** (hora peninsular) y **dónde se ve en España** (en abierto o de pago, confirmado o estimado).
 
-El motor publica un único `agenda.json` en la rama `datos` cada 3 horas; la app lo descarga y lo guarda en el móvil. No hay servidor, VPS ni Docker.
+El motor publica un único `agenda.json` en la rama `datos` cada hora (cada fuente se descarga como mucho cada 2 h 45 min); la app lo descarga y lo guarda en el móvil. No hay servidor, VPS ni Docker.
 
 ## Estructura prevista
 
@@ -38,6 +38,6 @@ Configuración (sin tocar Python): `motor/config/entidades.yaml` (alias y exclus
 
 Prueba con la guía entera de dobleM (95 MB, no se guarda en el repositorio): `AGENDA_EPG_COMPLETA=guiatv.xml.gz python -m pytest motor/tests/test_emparejar.py`.
 
-Producción (`.github/workflows/motor.yml`): cron `17 5,8,11,14,17,20,23 * * *` y `17 2 * * *` (UTC) más ejecución manual. Descarga la rama `datos` anterior como caché: un JSON compacto por fuente con su último resultado ya procesado (nunca el HTML, las respuestas de las API ni la guía de TV enteros, porque la rama es pública) y, para la guía de dobleM, el ETag / Last-Modified y solo sus programas filtrados; si una fuente falla se reutiliza ese resultado (72 h como máximo) y queda con `ok: false` en `sources`, pasa `pytest`, ejecuta el motor, valida el JSON (`python -m motor.validar`), escribe el resumen en el panel de Actions (`python -m motor.resumen`) y sube la rama huérfana `datos`. Para simular la caída de una fuente: ejecución manual con `falla_fuente=futbolenlatv` (o la variable `FALLA_FUENTE`). `reactivar.yml` vuelve a activar `motor.yml` una vez al mes.
+Producción (`.github/workflows/motor.yml`): cron `17 * * * *` (UTC; futbolenlatv, ESPN y Euroliga solo se descargan si su dato guardado tiene más de 2 h 45 min, la guía de TV en cada ejecución) más ejecución manual (con `forzar` ignora el intervalo). Descarga la rama `datos` anterior como caché: un JSON compacto por fuente con su último resultado ya procesado (nunca el HTML, las respuestas de las API ni la guía de TV enteros, porque la rama es pública) y, para la guía de dobleM, el ETag / Last-Modified y solo sus programas filtrados; si una fuente falla se reutiliza ese resultado (72 h como máximo) y queda con `ok: false` en `sources`, pasa `pytest`, ejecuta el motor, valida el JSON (`python -m motor.validar`), escribe el resumen en el panel de Actions (`python -m motor.resumen`) y sube la rama huérfana `datos`. Para simular la caída de una fuente: ejecución manual con `falla_fuente=futbolenlatv` (o la variable `FALLA_FUENTE`). `reactivar.yml` vuelve a activar `motor.yml` una vez al mes.
 
 Para regenerar las muestras de las fuentes: pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».

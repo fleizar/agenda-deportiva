@@ -16,6 +16,7 @@ from . import emparejar, excepciones
 from .fuentes import epg_doblem, espn, euroliga, futbolenlatv
 from .cache import CacheFuentes, degradar, iso, leer_iso, partido_a_json, partido_de_json
 from .fusionar import fusionar
+from .modelos import EstadoFuente
 from .proveedor import ConFallos, Proveedor, ProveedorMuestras, ProveedorRed
 from .publicar import construir_agenda, escribir
 
@@ -33,6 +34,13 @@ def _ahora(texto: str | None) -> datetime:
 def leer_calendario(cfg, proveedor, ahora, cache: CacheFuentes, nombre, modulo):
     """Una fuente de calendario con su caché de resultados ya procesados. Si falla y hay datos de hace
     ≤72 h, se usan y la fuente queda `ok: false` con la fecha del último dato bueno."""
+    reciente = cache.reciente(nombre, cfg.umbrales["intervalo_fuente_minutos"])
+    if reciente is not None:   # dato bueno de hace poco: no se vuelve a pedir (volumen de peticiones a terceros)
+        partidos = [partido_de_json(d) for d in reciente["partidos"]]
+        cache.guardar(nombre, reciente)
+        cache.anotar(nombre, "reutilizada", reciente["fetched_utc"])
+        log.info("%s: dato de hace menos de %d min, se reutiliza sin petición", nombre, cfg.umbrales["intervalo_fuente_minutos"])
+        return partidos, EstadoFuente(ok=True, last_ok_utc=leer_iso(reciente["fetched_utc"]), events=len(partidos))
     partidos, estado = modulo.leer(cfg, proveedor, ahora)   # nunca lanza
     if estado.ok:
         cache.guardar(nombre, {"fetched_utc": iso(ahora), "partidos": [partido_a_json(p) for p in partidos]})
@@ -147,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache-nueva", type=Path, help="Dónde guardar la caché de esta ejecución (por defecto SALIDA/cache)")
     ap.add_argument("--falla", default=os.environ.get("FALLA_FUENTE", ""),
                     help="Fuentes a las que simular una caída, separadas por comas (por defecto, la variable FALLA_FUENTE)")
+    ap.add_argument("--forzar", action="store_true", help="Descargar todas las fuentes aunque su dato guardado sea reciente")
     ap.add_argument("--ahora", help="Fecha de referencia ISO 8601 (para pruebas reproducibles)")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -165,7 +174,8 @@ def main(argv: list[str] | None = None) -> int:
         proveedor = ProveedorRed()
     if falla:
         proveedor = ConFallos(proveedor, falla)
-    cache = CacheFuentes(args.cache_previa, args.cache_nueva or args.salida / "cache", ahora)
+    forzadas = falla | ({n for n, _ in FUENTES} if args.forzar else set())
+    cache = CacheFuentes(args.cache_previa, args.cache_nueva or args.salida / "cache", ahora, forzadas=frozenset(forzadas))
     return ejecutar(proveedor, args.salida, ahora, cache)
 
 

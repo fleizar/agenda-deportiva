@@ -7,6 +7,9 @@
 version: 1
 
 umbrales:
+  # futbolenlatv, ESPN y Euroliga solo se vuelven a descargar si su último dato bueno (rama `datos`) tiene más de
+  # estos minutos (2 h 45 min); si no, se reutiliza la caché sin petición. La EPG va en cada ejecución (ETag).
+  intervalo_fuente_minutos: 165
   # Ventana para considerar que dos fuentes hablan del mismo partido (horas a cada lado)
   ventana_fusion_horas: 36
   # Similitud mínima (rapidfuzz token_set_ratio, 0-100) entre rivales para fusionar

@@ -302,3 +302,38 @@ def test_las_etiquetas_sin_mapear_llegan_a_sources(tmp_path, monkeypatch):
     from motor.__main__ import calcular
     _, estados, _ = calcular(cfg, ProveedorMuestras(MUESTRAS), AHORA)
     assert estados["futbolenlatv"].unmapped_labels and "sin mapear" in estados["futbolenlatv"].aviso
+
+
+# ---- intervalo mínimo por fuente ----------------------------------------------------------------
+class _Contador(ProveedorMuestras):
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.pedidos = []
+
+    def texto(self, recurso):
+        self.pedidos.append(recurso.fuente)
+        return super().texto(recurso)
+
+
+def test_una_fuente_con_dato_reciente_no_se_vuelve_a_pedir(tmp_path):
+    _, a = _ejecutar(tmp_path, ProveedorMuestras(MUESTRAS), "a")
+    p = _Contador(MUESTRAS)
+    codigo, b = _ejecutar(tmp_path, p, "b", previa=a / "cache", ahora=AHORA + timedelta(hours=2, minutes=30))
+    assert codigo == 0 and p.pedidos == []
+    src = _json(b / "estado.json")["sources"]
+    assert all(src[f]["ok"] for f in ("futbolenlatv", "espn", "euroliga")) and src["futbolenlatv"]["last_ok_utc"] == "2026-12-08T17:00:00Z"
+    assert {r["estado"] for r in _json(b / "estado.json")["cache"] if r["fuente"] != "epg_doblem"} == {"reutilizada"}
+    assert _json(b / "cache" / "futbolenlatv.json") == _json(a / "cache" / "futbolenlatv.json")   # se arrastra tal cual
+
+
+def test_pasadas_2h45_se_vuelve_a_pedir_y_forzar_lo_ignora(tmp_path):
+    _, a = _ejecutar(tmp_path, ProveedorMuestras(MUESTRAS), "a")
+    p = _Contador(MUESTRAS)
+    _ejecutar(tmp_path, p, "b", previa=a / "cache", ahora=AHORA + timedelta(hours=2, minutes=46))
+    assert {"futbolenlatv", "espn", "euroliga"} <= set(p.pedidos)
+    from motor.cache import CacheFuentes
+    p2 = _Contador(MUESTRAS)
+    salida = tmp_path / "c"
+    ejecutar(p2, salida, AHORA + timedelta(hours=1),
+             CacheFuentes(a / "cache", salida / "cache", AHORA + timedelta(hours=1), forzadas=frozenset({"futbolenlatv", "espn", "euroliga"})))
+    assert "futbolenlatv" in p2.pedidos

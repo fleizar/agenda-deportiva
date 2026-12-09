@@ -86,7 +86,7 @@ El motor combina cuatro fuentes automáticas y un fichero de excepciones escrito
 
 **La guía de TV no mueve la hora (decidido tras la fase 2).** futbolenlatv es la fuente de WOSTI y es más precisa que la guía de los operadores (cuyas emisiones empiezan antes del partido), así que la EPG **nunca** mueve la hora de un partido que futbolenlatv o una fuente oficial ya fijan. Si una emisión **en directo** (`DIRECTO`) de un canal de la lista blanca, con la entidad y el rival en el título, la competición, la temporada y la categoría del deporte correctas y el mismo día de Madrid, no cuadra con la hora del calendario (fuera de −25/+15 min), se mantiene la hora del calendario y el partido pasa a `time_status: "estimated"` con `time_note: «La guía de TV lo sitúa a las HH:MM»` (hora de Madrid redondeada al cuarto de hora siguiente). Esa emisión no cuenta como confirmada: los canales confirmados siguen siendo los de futbolenlatv. Una hora oficial (Euroliga, ESPN con `timeValid=true`, `excepciones.yaml`) no se toca. Solo si el partido no tiene hora en ninguna otra fuente («PD», `tbd`), la hora de la guía redondeada se usa como `estimated` («Hora estimada · según la guía de TV»). No cuentan reposiciones (sin `DIRECTO`), previas, resúmenes, otros días, emisiones en directo que no coinciden entre sí ni si otra emisión en directo ya cuadra con el calendario. Las discrepancias van a `sources.epg_doblem.aviso` y `.discrepancias`.
 
-**Frecuencia y respeto a las fuentes:** el motor corre cada 3 horas entre las 6:17 y las 0:17 (hora de Madrid en invierno), más una vez de madrugada. En cada ejecución hace como máximo 4 peticiones a futbolenlatv, 6 a ESPN (Real Madrid: LaLiga, Copa, Champions y Supercopa; Alavés: LaLiga y Copa), 1 a Euroliga y 1 descarga de la EPG (8 MB comprimida). Usa `If-None-Match` / `If-Modified-Since` cuando el servidor lo admite, un User-Agent propio con contacto y 2 segundos de pausa entre peticiones al mismo dominio.
+**Frecuencia y respeto a las fuentes:** el motor se programa cada hora (minuto 17), porque GitHub pierde disparos programados (la noche del 8 al 9/12/2026 lanzó 1 de las 4 previstas). Para no subir el volumen de peticiones a terceros, futbolenlatv, ESPN y Euroliga solo se descargan si su último dato bueno (el de la caché de la rama `datos`) tiene más de 2 h 45 min (`umbrales.intervalo_fuente_minutos`); si no, se reutiliza la caché sin petición y la fuente queda `ok`. La EPG de dobleM se pide en cada ejecución (es condicional con `ETag`: casi siempre un 304). Una ejecución manual con `forzar` ignora el intervalo. Cuando descarga, hace como máximo 4 peticiones a futbolenlatv, 6 a ESPN (Real Madrid: LaLiga, Copa, Champions y Supercopa; Alavés: LaLiga y Copa), 1 a Euroliga y 1 descarga de la EPG (8 MB comprimida). Usa `If-None-Match` / `If-Modified-Since` cuando el servidor lo admite, un User-Agent propio con contacto y 2 segundos de pausa entre peticiones al mismo dominio.
 
 ## Canales: EPG y emparejamiento de nombres
 
@@ -144,7 +144,7 @@ La tabla vive en `entidades.yaml`, no en el código, para corregirla desde el m�
 
 ## Arquitectura
 
-Un solo repositorio público en GitHub, `agenda-deportiva`, con dos piezas: el **motor** en Python, que GitHub Actions ejecuta cada 3 horas y que publica `agenda.json` en la rama `datos`, y la **app** Android, que descarga ese fichero y lo guarda en el móvil. Tiene que ser público para que la app lea el JSON sin token; no contiene nada privado, y la clave de firma del APK va en un *secret* del repositorio, no en el código.
+Un solo repositorio público en GitHub, `agenda-deportiva`, con dos piezas: el **motor** en Python, que GitHub Actions ejecuta cada hora (con intervalos mínimos por fuente) y que publica `agenda.json` en la rama `datos`, y la **app** Android, que descarga ese fichero y lo guarda en el móvil. Tiene que ser público para que la app lea el JSON sin token; no contiene nada privado, y la clave de firma del APK va en un *secret* del repositorio, no en el código.
 
 &#91;embedded content: arquitectura · motor en GitHub Actions y app Android\]
 
@@ -160,7 +160,7 @@ La app lee `https://raw.githubusercontent.com/<usuario>/agenda-deportiva/datos/a
 
 **Tolerancia a fallos.** Si una fuente falla, el motor reutiliza lo último bueno de esa fuente (lo lee de la propia rama `datos`, en `cache/<fuente>.json`) y lo marca en `estado.json`. Si el motor entero falla, la rama no se toca y la app sigue mostrando el último fichero con un aviso «Datos de hace X horas» a partir de 12 horas.
 
-**Programación.** El cron de GitHub va en UTC y puede retrasarse en horas de carga, así que se programa en minutos no redondos: `17 5,8,11,14,17,20,23 * * *` (de 6:17 a 0:17 en invierno) y `17 2 * * *` para la madrugada. GitHub desactiva los cron de repositorios públicos tras 60 días sin actividad ([documentación de GitHub](https://docs.github.com/en/enterprise-server@3.13/actions/how-tos/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow)); la subida de la rama `datos` en cada ejecución debería bastar, y como red de seguridad un paso mensual reactiva el flujo con `gh workflow enable`.
+**Programación.** El cron de GitHub va en UTC, se retrasa en horas de carga y pierde disparos, así que se programa cada hora en un minuto no redondo: `17 * * * *`. El refresco real de los datos lo gobierna el intervalo mínimo por fuente (2 h 45 min), no el cron. GitHub desactiva los cron de repositorios públicos tras 60 días sin actividad ([documentación de GitHub](https://docs.github.com/en/enterprise-server@3.13/actions/how-tos/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow)); la subida de la rama `datos` en cada ejecución debería bastar, y como red de seguridad un paso mensual reactiva el flujo con `gh workflow enable`.
 
 ### Stack
 
@@ -212,7 +212,7 @@ agenda-deportiva/
 │     ├─ tareas/              # RefrescoWorker, AvisoWorker
 │     └─ tema/                # Material 3 Expressive + MaterialKolor
 ├─ .github/workflows/
-│  ├─ motor.yml                # cron cada 3 h + manual
+│  ├─ motor.yml                # cron horario + manual
 │  ├─ sondeo.yml               # fase 0: guarda muestras de cada fuente
 │  └─ construir-apk.yml        # compila y publica el APK en Releases
 └─ docs/

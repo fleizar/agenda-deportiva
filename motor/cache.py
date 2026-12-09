@@ -75,7 +75,8 @@ def degradar(estado: EstadoFuente, previo: dict, error: str | None, eventos: int
 # ---- caché ----------------------------------------------------------------------------------
 class CacheFuentes:
     def __init__(self, previa: Path | None, nueva: Path | None, ahora: datetime,
-                 edad_maxima_horas: int = EDAD_MAXIMA_HORAS):
+                 edad_maxima_horas: int = EDAD_MAXIMA_HORAS, forzadas: frozenset[str] = frozenset()):
+        self.forzadas = forzadas
         self.previa = Path(previa) if previa else None
         self.nueva = Path(nueva) if nueva else None
         self.ahora = ahora
@@ -95,6 +96,15 @@ class CacheFuentes:
             log.warning("Caché de %s demasiado antigua (%s): se ignora", fuente, datos["fetched_utc"])
             return None
         return datos
+
+    def reciente(self, fuente: str, minutos: int) -> Optional[dict]:
+        """Último dato bueno si tiene menos de `minutos` y la fuente no está forzada (descarga manual o caída simulada)."""
+        if fuente in self.forzadas:
+            return None
+        previo = self.cargar(fuente)
+        if previo is None or self.ahora - leer_iso(previo["fetched_utc"]) >= timedelta(minutes=minutos):
+            return None
+        return previo
 
     def guardar(self, fuente: str, datos: dict) -> None:
         if self.nueva is None:

@@ -1,13 +1,18 @@
 name: Motor de la agenda
 
-# Cada 3 horas (de 6:17 a 0:17 en invierno, hora de Madrid) y una vez de madrugada. El cron de GitHub va en UTC
-# y se retrasa en horas de carga, por eso los minutos no son redondos.
+# Cada hora (minuto 17). GitHub pierde disparos programados, así que se pide más a menudo de lo necesario y el
+# motor limita las peticiones a terceros: futbolenlatv, ESPN y Euroliga solo se descargan si su último dato bueno
+# tiene más de 2 h 45 min (`intervalo_fuente_minutos`); la EPG de dobleM va en cada ejecución (condicional, ETag).
 on:
   schedule:
-    - cron: "17 5,8,11,14,17,20,23 * * *"
-    - cron: "17 2 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
+      forzar:
+        description: "Descargar todas las fuentes aunque su dato guardado tenga menos de 2 h 45 min"
+        required: false
+        default: false
+        type: boolean
       falla_fuente:
         description: "Simular la caída de fuentes (separadas por comas): futbolenlatv, espn, euroliga, epg_doblem"
         required: false
@@ -63,7 +68,7 @@ jobs:
 
       - name: Ejecutar el motor
         run: |
-          python -m motor --salida "$RUNNER_TEMP/out" --cache-previa "$RUNNER_TEMP/prev/cache"
+          python -m motor --salida "$RUNNER_TEMP/out" --cache-previa "$RUNNER_TEMP/prev/cache" ${{ inputs.forzar && '--forzar' || '' }}
 
       - name: Validar agenda.json contra el modelo
         run: python -m motor.validar "$RUNNER_TEMP/out/agenda.json"
