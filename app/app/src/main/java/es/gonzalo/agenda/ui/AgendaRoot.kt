@@ -100,12 +100,13 @@ fun AgendaRoot(abrirEvento: String? = null, onEventoAbierto: () -> Unit = {}, vm
             ChipsEntidad(activas, ajustes.filtros, onTodos = vm::quitarFiltros, onEntidad = { vm.alternarFiltro(it, ids) }, onTenis = { tenis = true })
             AvisoDatosViejos(agenda.generatedUtc, ahora)
         }
+        estado.carga.fase?.let { BannerActualizando(it) }
         if (vista == Vista.LISTA && !hayPermiso && avisosActivos(agenda, ajustes)) {
             TarjetaActivaAvisos(ajustes.avisoMinutos, onActivar = {
                 pedirPermiso { revisionPermiso++; vm.reprogramarAvisos() }
             })
         }
-        PullToRefreshBox(isRefreshing = estado.carga.cargando, onRefresh = vm::refrescar, modifier = Modifier.fillMaxSize()) {
+        PullToRefreshBox(isRefreshing = estado.carga.cargando && estado.carga.fase == null, onRefresh = vm::refrescar, modifier = Modifier.fillMaxSize()) {
             when {
                 datos == null -> PantallaVacia(estado)
                 vista == Vista.LISTA -> ListaScreen(datos, ahora, estado.comprobadaMs, onEvento = { eventoId = it }, onTenis = { tenis = true })
@@ -135,6 +136,22 @@ private fun filtrosTablas(datos: DatosVista): Set<String> {
     val a = datos.ajustes
     if (a.filtros.isNotEmpty()) return a.filtros
     return if (a.entidadesOcultas.isEmpty()) emptySet() else datos.entidades.map { it.id }.filter { it !in a.entidadesOcultas }.toSet()
+}
+
+/** Aviso visible y no bloqueante mientras el motor actualiza las fuentes. */
+@Composable
+private fun BannerActualizando(fase: es.gonzalo.agenda.datos.FaseMotor) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 10.dp).clip(RoundedCornerShape(16.dp))
+            .background(Extras.s2).padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween) {
+            Text("Actualizando fuentes… (1-2 min)", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+            Text(fase.texto, style = MaterialTheme.typography.labelLarge, color = Extras.tenue)
+        }
+        androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
+    }
 }
 
 /** ¿Hay algún aviso que debería saltar? Sin agenda todavía cuenta como sí (los avisos vienen activados de fábrica). */

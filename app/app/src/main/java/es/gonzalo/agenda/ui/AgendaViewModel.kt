@@ -5,6 +5,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.gonzalo.agenda.AgendaApp
 import es.gonzalo.agenda.datos.Agenda
+import es.gonzalo.agenda.datos.FaseMotor
+import es.gonzalo.agenda.datos.MotorRemoto
+import es.gonzalo.agenda.datos.ResultadoMotor
 import es.gonzalo.agenda.datos.Ajustes
 import es.gonzalo.agenda.datos.Refresco
 import es.gonzalo.agenda.datos.URL_AGENDA
@@ -19,7 +22,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class Carga(val cargando: Boolean = false, val error: String? = null)
+data class Carga(val cargando: Boolean = false, val error: String? = null, val fase: FaseMotor? = null)
 
 data class UiState(
     val agenda: Agenda? = null,
@@ -33,6 +36,8 @@ data class UiState(
 }
 
 private const val UNA_HORA_MS = 3_600_000L
+private const val TRES_HORAS_MS = 3 * 3_600_000L
+private const val DIEZ_MIN_MS = 10 * 60_000L
 
 class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
     private val contenedor = (app as AgendaApp).contenedor
@@ -40,6 +45,12 @@ class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
     private val preferencias = contenedor.preferencias
     private val carga = MutableStateFlow(Carga())
     private var localCargado = false
+    private var remotoActivo = false
+    private val almacenToken = contenedor.almacenToken
+    private val lanzador = app.getSharedPreferences("lanzador", android.content.Context.MODE_PRIVATE)
+
+    /** ¿Hay token de GitHub configurado? (activa la actualización de fuentes desde el móvil) */
+    val hayToken: StateFlow<Boolean> = almacenToken.configurado
 
     val estado: StateFlow<UiState> = combine(
         repositorio.agenda, repositorio.comprobada, preferencias.ajustes, carga, repositorio.urlOrigen,
@@ -84,11 +95,63 @@ class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
                 localCargado = true
             }
             val ultima = repositorio.comprobada.value
-            if (ultima == null || System.currentTimeMillis() - ultima > UNA_HORA_MS) refrescar()
+            val generado = repositorio.agenda.value?.generatedUtc?.let { try { java.time.Instant.parse(it).toEpochMilli() } catch (e: Exception) { null } }
+            val vieja = generado == null || System.currentTimeMillis() - generado > TRES_HORAS_MS
+            if (almacenToken.configurado.value && vieja) {
+                actualizarFuentes()   // sustituye en la práctica al cron: lanza el motor en silencio (con el aviso de la cabecera)
+            } else if (ultima == null || System.currentTimeMillis() - ultima > UNA_HORA_MS) {
+                refrescarRaw()
+            }
         }
     }
 
+    /** Tirar para recargar / «Actualizar ahora»: con token, lanza el motor; sin él, descarga lo publicado. */
     fun refrescar() {
+        if (almacenToken.configurado.value) actualizarFuentes() else refrescarRaw()
+    }
+
+    /** Lanza (o espera) `motor.yml`, y cuando termina bien descarga `agenda.json` con la API de contenidos. */
+    private fun actualizarFuentes() {
+        if (remotoActivo) return
+        val token = almacenToken.leer()
+        if (token == null) { refrescarRaw(); return }
+        remotoActivo = true
+        viewModelScope.launch {
+            try {
+                carga.value = Carga(cargando = true, fase = FaseMotor.COMPROBANDO)
+                val forzar = estado.value.ajustes.forzarFuentes
+                val puede = System.currentTimeMillis() - lanzador.getLong("ultimo", 0L) > DIEZ_MIN_MS
+                val r = MotorRemoto(contenedor.http, token).ejecutar(
+                    forzar, puede,
+                    alLanzar = { lanzador.edit().putLong("ultimo", System.currentTimeMillis()).apply() },
+                    alFase = { carga.value = Carga(cargando = true, fase = it) },
+                )
+                when (r) {
+                    is ResultadoMotor.Listo -> {
+                        carga.value = Carga(cargando = true, fase = FaseMotor.DESCARGANDO)
+                        val d = repositorio.descargarConToken(token)
+                        carga.value = Carga(error = (d as? Refresco.Fallo)?.motivo)
+                    }
+                    is ResultadoMotor.Fallo -> carga.value = Carga(error = r.motivo + " (se mantienen los datos actuales)")
+                }
+            } finally {
+                remotoActivo = false
+            }
+        }
+    }
+
+    // ---- token de GitHub (Ajustes › Actualizar desde el móvil) ----
+    fun guardarToken(token: String): Boolean = almacenToken.guardar(token)
+    fun borrarToken() = almacenToken.borrar()
+    fun forzarFuentes(valor: Boolean) { viewModelScope.launch { preferencias.forzarFuentes(valor) } }
+
+    /** «Comprobar»: devuelve null si el token funciona, o el motivo en claro. */
+    suspend fun comprobarToken(): String? {
+        val token = almacenToken.leer() ?: return "Pega primero el token"
+        return MotorRemoto(contenedor.http, token).comprobar()
+    }
+
+    private fun refrescarRaw() {
         viewModelScope.launch {
             carga.value = Carga(cargando = true)
             val r = repositorio.refrescar()
@@ -98,7 +161,7 @@ class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun cambiarUrl(url: String) {
         repositorio.cambiarUrl(url)
-        refrescar()
+        refrescarRaw()
     }
 
     fun alternarFiltro(id: String, todos: List<String>) {

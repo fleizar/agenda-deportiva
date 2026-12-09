@@ -442,6 +442,8 @@ Siete fases. El motor va antes que la app porque es donde está el riesgo: tras 
 4. `docs/DESDE-EL-MOVIL.md` con alta del repositorio, *secret* de firma, ejecución manual del motor, edición de `excepciones.yaml` desde el móvil e instalación del APK.
 5. Se borra la rama `muestras`.
 
+**Ampliación 1.1.0 (9/12/2026):** como el cron de GitHub no dispara, la app puede lanzar el motor con un token fine-grained guardado cifrado (AndroidKeyStore): lanza o espera a `motor.yml`, sondea y descarga `agenda.json` con la API de contenidos; automático al abrir con datos de más de 3 h; opción «Forzar todas las fuentes».
+
 **Se acepta si:** versión 1.0 instalada, widget funcionando y suscripción iCal visible en Google Calendar.
 
 **Comprobaciones que Sonnet hace siempre antes de entregar código Android**, por lo aprendido en Portadas (el primer intento falló por una referencia sin resolver):

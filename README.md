@@ -32,6 +32,8 @@ Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decision
 
 **Fase 6 (extras y entrega, versión 1.0.0):** `agenda.ics` en la rama `datos` (suscripción desde Google Calendar con un botón en Ajustes), widget «Próximo partido» 4x2 con Jetpack Glance 1.1.1, tarjeta «Activa los avisos» en la Lista con el estado «N avisos programados» en Ajustes, y [guía de uso desde el móvil](docs/DESDE-EL-MOVIL.md).
 
+**Versión 1.1.0 (actualizar desde el móvil):** con un token fine-grained de GitHub (Actions lectura/escritura, Contents solo lectura) guardado cifrado en el AndroidKeyStore, la app lanza `motor.yml` (o espera a la ejecución en curso), sondea hasta que termina y descarga `agenda.json` con la API de contenidos. Al abrir con datos de más de 3 h lo hace sola. Ver [DESDE-EL-MOVIL.md](docs/DESDE-EL-MOVIL.md).
+
 Documentación: [guía desde el móvil](docs/DESDE-EL-MOVIL.md) · [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md) · [fuentes de datos](docs/FUENTES.md).
 
 ## Motor

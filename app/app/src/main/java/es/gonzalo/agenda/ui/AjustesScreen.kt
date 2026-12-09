@@ -48,6 +48,9 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -159,6 +162,11 @@ fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras:
     val programados by vm.avisosProgramados.collectAsState()
     val portapapeles = LocalClipboardManager.current
     var dialogoIcal by remember { mutableStateOf(false) }
+    val hayToken by vm.hayToken.collectAsState()
+    val ambito = rememberCoroutineScope()
+    var tokenTexto by remember { mutableStateOf("") }
+    var resultadoToken by remember { mutableStateOf<String?>(null) }
+    var comprobando by remember { mutableStateOf(false) }
     val version = remember { try { contexto.packageManager.getPackageInfo(contexto.packageName, 0).versionName } catch (e: Exception) { null } ?: "?" }
 
     if (dialogoIcal) {
@@ -306,6 +314,9 @@ fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras:
                     "Los datos se descargan al abrir la app (si tienen más de 1 h), al tirar hacia abajo y con este botón. No hay descargas periódicas en segundo plano.",
                     color = Extras.tenue, style = MaterialTheme.typography.bodySmall,
                 )
+                if (!hayToken) {
+                    Text("Configura el token para actualizar las fuentes al momento (más abajo: «Actualizar desde el móvil»).", color = Extras.tenue, style = MaterialTheme.typography.bodySmall)
+                }
                 Button(onClick = vm::refrescar, enabled = !estado.carga.cargando, shape = CircleShape, modifier = Modifier.height(48.dp)) {
                     Text(if (estado.carga.cargando) "Actualizando…" else "Actualizar ahora")
                 }
@@ -317,6 +328,54 @@ fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras:
                     shape = CircleShape, modifier = Modifier.height(48.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Extras.s3, contentColor = MaterialTheme.colorScheme.onSurface),
                 ) { Text("Suscribirse en Google Calendar") }
+            }
+            // ---- Actualizar desde el móvil ----
+            Seccion("Actualizar desde el móvil") {
+                Text(
+                    if (hayToken) "Token guardado (cifrado en este móvil). «Actualizar ahora», tirar de la lista y abrir la app con datos de más de 3 h lanzan el motor y descargan los datos nuevos."
+                    else "Configura el token para actualizar las fuentes al momento.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
+                )
+                OutlinedTextField(
+                    value = tokenTexto, onValueChange = { tokenTexto = it; resultadoToken = null },
+                    label = { Text(if (hayToken) "Token nuevo (opcional)" else "Token de GitHub") },
+                    singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Password),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
+                        enabled = !comprobando && (tokenTexto.isNotBlank() || hayToken),
+                        onClick = {
+                            val guardado = tokenTexto.isBlank() || vm.guardarToken(tokenTexto)
+                            if (!guardado) {
+                                resultadoToken = "No se ha podido guardar el token cifrado"
+                            } else {
+                                tokenTexto = ""
+                                comprobando = true
+                                resultadoToken = "Comprobando…"
+                                ambito.launch {
+                                    resultadoToken = vm.comprobarToken() ?: "Token correcto"
+                                    comprobando = false
+                                }
+                            }
+                        },
+                    ) { Text("Comprobar") }
+                    TextButton(enabled = hayToken, onClick = { vm.borrarToken(); tokenTexto = ""; resultadoToken = "Token borrado" }) { Text("Borrar token") }
+                }
+                resultadoToken?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = if (it == "Token correcto" || it == "Token borrado" || it == "Comprobando…") MaterialTheme.colorScheme.onSurface else Extras.aviso)
+                }
+                FilaInterruptor(
+                    "Forzar todas las fuentes", "Ignora el intervalo mínimo de 2 h 45 min entre descargas de cada fuente. Déjalo apagado salvo que haga falta.",
+                    a.forzarFuentes, vm::forzarFuentes,
+                )
+                Text(
+                    "Cómo crear el token, desde el navegador del móvil: github.com › tu foto › Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token. " +
+                        "Repository access: Only select repositories › fleizar/agenda-deportiva. Permissions: Actions = Read and write y Contents = Read-only. " +
+                        "Generate token, cópialo y pégalo aquí. Se guarda cifrado, no sale del móvil salvo hacia GitHub y no entra en las copias de seguridad.",
+                    color = Extras.tenue, style = MaterialTheme.typography.bodySmall,
+                )
             }
             // ---- Estado de las fuentes ----
             Seccion("Estado de las fuentes") {

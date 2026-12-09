@@ -26,6 +26,7 @@ class Preferencias(private val context: Context) {
     private val kAvisoSi = stringSetPreferencesKey("aviso_partido_si")
     private val kAvisoNo = stringSetPreferencesKey("aviso_partido_no")
     private val kTema = stringPreferencesKey("tema")
+    private val kForzar = booleanPreferencesKey("forzar_fuentes")
 
     val ajustes: Flow<Ajustes> = context.almacen.data.map { p ->
         Ajustes(
@@ -40,6 +41,7 @@ class Preferencias(private val context: Context) {
             avisosPartidoSi = p[kAvisoSi] ?: emptySet(),
             avisosPartidoNo = p[kAvisoNo] ?: emptySet(),
             tema = p[kTema] ?: TEMA_SISTEMA,
+            forzarFuentes = p[kForzar] ?: false,
         )
     }
 
@@ -63,6 +65,7 @@ class Preferencias(private val context: Context) {
     suspend fun avisoMinutos(valor: Int) = poner(kAvisoMin, valor)
     suspend fun avisoEntidad(id: String, activo: Boolean) = enConjunto(kAvisosSin, id, !activo)
     suspend fun tema(valor: String) = poner(kTema, valor)
+    suspend fun forzarFuentes(valor: Boolean) = poner(kForzar, valor)
 
     /** «Avísame» en un partido: queda marcado a mano (sí o no) y manda sobre el ajuste de la entidad. */
     suspend fun avisoPartido(id: String, activo: Boolean) {

@@ -56,7 +56,25 @@ El motor publica el calendario en <https://raw.githubusercontent.com/fleizar/age
 
 Cada partido lleva competición, fase y canales en la descripción y un aviso 60 minutos antes. Los partidos sin hora aparecen como evento de todo el día con la nota «Hora por confirmar». Google refresca los calendarios suscritos cada pocas horas (no se puede forzar).
 
-## 8. Lanzar el motor desde fuera (cron-job.org)
+## 7 bis. Actualizar las fuentes desde la propia app (token)
+
+El cron de GitHub puede no dispararse. Con un token de GitHub, la app lanza el motor ella misma y descarga los datos nuevos.
+
+**Crear el token (desde el navegador del móvil):**
+1. Entra en github.com con tu cuenta › tu foto › «Settings» › «Developer settings» › «Personal access tokens» › «Fine-grained tokens» › «Generate new token».
+2. Nombre: `agenda-movil`. Caducidad: la que prefieras (si caduca, la app dirá «Token no válido o caducado» y habrá que crear otro).
+3. «Repository access» › «Only select repositories» › `fleizar/agenda-deportiva`.
+4. «Permissions» › «Repository permissions»: **Actions = Read and write** y **Contents = Read-only**. Nada más.
+5. «Generate token» y copia el valor (empieza por `github_pat_`; solo se muestra una vez).
+
+**Pegarlo en la app:** Ajustes › «Actualizar desde el móvil» › pega el token › «Comprobar». Debe decir «Token correcto». «Borrar token» lo elimina. Se guarda cifrado con el AndroidKeyStore del móvil, no entra en las copias de seguridad ni en el APK ni en el repositorio.
+
+**Qué hace entonces:**
+- «Actualizar ahora» y tirar de la lista hacia abajo: si hay una ejecución de `motor.yml` en cola o en curso, espera a esa; si no, la lanza (como mucho una vez cada 10 min). Sondea cada 10 s (máximo 6 min) mientras la cabecera muestra «Actualizando fuentes… (1-2 min)» con el estado (en cola, ejecutando, descargando). Al terminar bien descarga `agenda.json` con la API de GitHub, saltándose la caché de unos 5 min de `raw.githubusercontent.com`. Si algo falla, conserva los datos actuales y explica el motivo.
+- Al abrir la app con datos de más de 3 h hace lo mismo en silencio. Sustituye en la práctica al cron.
+- «Forzar todas las fuentes» (apagado de fábrica) envía `forzar=true` y ignora el intervalo de 2 h 45 min de cada fuente.
+
+## 8. Lanzar el motor desde fuera (cron-job.org, opcional)
 
 El cron de GitHub puede retrasarse. Si quieres ejecuciones puntuales, un servicio externo puede llamar a la API de GitHub.
 

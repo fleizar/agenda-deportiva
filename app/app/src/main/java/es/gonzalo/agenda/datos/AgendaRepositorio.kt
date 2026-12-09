@@ -102,6 +102,37 @@ class AgendaRepositorio(context: Context, private val http: OkHttpClient) {
         }
     }
 
+    /**
+     * Descarga `agenda.json` de la rama `datos` con la API de contenidos de GitHub y el token del usuario: se salta la
+     * caché de unos 5 min de raw.githubusercontent. Si falla, los datos actuales se conservan.
+     */
+    suspend fun descargarConToken(token: String): Refresco = withContext(Dispatchers.IO) {
+        val url = "https://api.github.com/repos/$REPO/contents/agenda.json?ref=datos"
+        val peticion = Request.Builder().url(url)
+            .header("Authorization", "Bearer $token")
+            .header("Accept", "application/vnd.github.raw+json")
+            .header("X-GitHub-Api-Version", "2022-11-28")
+            .build()
+        try {
+            http.newCall(peticion).execute().use { r ->
+                if (!r.isSuccessful) return@withContext Refresco.Fallo(MotorRemoto.explicarHttp(r.code))
+                val cuerpo = r.body?.string().orEmpty()
+                val nueva = JsonAgenda.decodeFromString(Agenda.serializer(), cuerpo)
+                val tmp = File(fichero.parentFile, "agenda.json.tmp")
+                tmp.writeText(cuerpo)
+                if (!tmp.renameTo(fichero)) fichero.writeText(cuerpo)
+                meta.edit().remove("etag").apply()   // el ETag de raw no vale para esta respuesta
+                marcarComprobada()
+                _agenda.value = nueva
+                Refresco.Nuevo
+            }
+        } catch (e: IOException) {
+            Refresco.Fallo("Sin conexión")
+        } catch (e: Exception) {
+            Refresco.Fallo("Datos ilegibles")
+        }
+    }
+
     private fun marcarComprobada() {
         val ahora = System.currentTimeMillis()
         meta.edit().putLong("comprobada", ahora).apply()

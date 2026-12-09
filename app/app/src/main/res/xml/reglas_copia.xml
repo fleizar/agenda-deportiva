@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copia de seguridad (Android 11 o anterior): sin el token de GitHub ni las preferencias cifradas -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="token_seguro.xml" />
+    <exclude domain="sharedpref" path="lanzador.xml" />
+</full-backup-content>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copia en la nube y transferencia entre móviles (Android 12+): sin el token de GitHub -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="token_seguro.xml" />
+        <exclude domain="sharedpref" path="lanzador.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="token_seguro.xml" />
+        <exclude domain="sharedpref" path="lanzador.xml" />
+    </device-transfer>
+</data-extraction-rules>

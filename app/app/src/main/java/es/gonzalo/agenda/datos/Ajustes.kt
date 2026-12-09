@@ -22,6 +22,7 @@ data class Ajustes(
     val avisosPartidoSi: Set<String> = emptySet(),         // «Avísame» activado a mano en un partido
     val avisosPartidoNo: Set<String> = emptySet(),         // aviso quitado a mano en un partido
     val tema: String = TEMA_SISTEMA,
+    val forzarFuentes: Boolean = false,                    // al lanzar el motor, ignorar el intervalo mínimo (forzar=true)
 ) {
     /** Lo único que cambia qué avisos hay programados. */
     fun paraAvisos(): Ajustes = Ajustes(

@@ -3,6 +3,7 @@ package es.gonzalo.agenda
 import android.app.Application
 import android.content.Context
 import es.gonzalo.agenda.datos.AgendaRepositorio
+import es.gonzalo.agenda.datos.AlmacenToken
 import es.gonzalo.agenda.datos.Preferencias
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
@@ -15,6 +16,7 @@ class AppContainer(app: Application) {
         .build()
     val repositorio = AgendaRepositorio(app, http)
     val preferencias = Preferencias(app)
+    val almacenToken = AlmacenToken(app)
     val mosaicos = MosaicosLogo(app)
 }
 
