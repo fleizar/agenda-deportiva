@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.gonzalo.agenda.datos.Dial
 import es.gonzalo.agenda.datos.Emision
+import es.gonzalo.agenda.datos.PosicionEquipo
 import es.gonzalo.agenda.dominio.EventoUi
 import es.gonzalo.agenda.dominio.MADRID
 import es.gonzalo.agenda.dominio.cap
@@ -105,7 +106,7 @@ fun DetalleSheet(e: EventoUi, datos: DatosVista, ahora: Instant, comprobadaMs: L
             }
             // Escudos y hora
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                EquipoGrande(e.ev.homeTeam, e.urlsLocal(entL), entL, Modifier.weight(1f))
+                EquipoGrande(e.ev.homeTeam, e.urlsLocal(entL), entL, e.ev.homeStanding, e.ev.sport, datos.tipoZona(e.ev.competitionId, e.ev.homeStanding), Modifier.weight(1f))
                 Column(Modifier.weight(1.1f).padding(top = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     if (e.tbd) {
                         Text("Hora por confirmar", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
@@ -120,7 +121,7 @@ fun DetalleSheet(e: EventoUi, datos: DatosVista, ahora: Instant, comprobadaMs: L
                         color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                     )
                 }
-                EquipoGrande(e.ev.awayTeam, e.urlsVisitante(entV), entV, Modifier.weight(1f))
+                EquipoGrande(e.ev.awayTeam, e.urlsVisitante(entV), entV, e.ev.awayStanding, e.ev.sport, datos.tipoZona(e.ev.competitionId, e.ev.awayStanding), Modifier.weight(1f))
             }
             // Cuenta atrás y estado de la hora
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
@@ -208,7 +209,10 @@ fun DetalleSheet(e: EventoUi, datos: DatosVista, ahora: Instant, comprobadaMs: L
 }
 
 @Composable
-private fun EquipoGrande(nombre: String, urls: List<String>, entidad: es.gonzalo.agenda.datos.Entidad?, modifier: Modifier) {
+private fun EquipoGrande(
+    nombre: String, urls: List<String>, entidad: es.gonzalo.agenda.datos.Entidad?,
+    posicion: PosicionEquipo?, deporte: String, tipoZona: String?, modifier: Modifier,
+) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Escudo(nombre, urls, entidad, 84.dp)
         Text(
@@ -216,6 +220,14 @@ private fun EquipoGrande(nombre: String, urls: List<String>, entidad: es.gonzalo
             fontWeight = if (entidad != null) FontWeight.Bold else FontWeight.Normal,
             style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp),
         )
+        if (posicion != null) {
+            val colorPuesto = if (tipoZona == "alta" || tipoZona == "baja") colorTipoZona(tipoZona) else MaterialTheme.colorScheme.onSurfaceVariant
+            Text(
+                posicion.resumen(deporte), color = colorPuesto,
+                style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center,
+            )
+            PuntosForma(posicion.form)
+        }
     }
 }
 

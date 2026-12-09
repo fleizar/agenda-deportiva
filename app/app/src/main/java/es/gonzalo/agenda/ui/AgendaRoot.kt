@@ -81,6 +81,7 @@ fun AgendaRoot(vm: AgendaViewModel = viewModel()) {
             when {
                 datos == null -> PantallaVacia(estado)
                 vista == Vista.LISTA -> ListaScreen(datos, ahora, estado.comprobadaMs, onEvento = { eventoId = it })
+                vista == Vista.TABLAS -> TablasScreen(datos, estado.filtros, ahora.toEpochMilli())
                 else -> CalendarioScreen(datos, ahora, onDia = { diaTexto = it.toString() })
             }
         }

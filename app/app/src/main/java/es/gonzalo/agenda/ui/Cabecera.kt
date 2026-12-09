@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.FormatListBulleted
+import androidx.compose.material.icons.rounded.Leaderboard
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
@@ -37,7 +38,7 @@ import es.gonzalo.agenda.dominio.fechaLarga
 import es.gonzalo.agenda.tema.Extras
 import java.time.LocalDate
 
-enum class Vista { LISTA, CALENDARIO }
+enum class Vista { LISTA, CALENDARIO, TABLAS }
 
 @Composable
 fun Cabecera(hoy: LocalDate, onAvisos: () -> Unit, onAjustes: () -> Unit) {
@@ -71,7 +72,7 @@ fun BotonIcono(icono: ImageVector, descripcion: String, onClick: () -> Unit) {
     }
 }
 
-/** Segmentado en píldora Lista | Calendario. */
+/** Segmentado en píldora Lista | Calendario | Tablas. */
 @Composable
 fun Segmentado(vista: Vista, onCambia: (Vista) -> Unit) {
     Row(
@@ -80,6 +81,7 @@ fun Segmentado(vista: Vista, onCambia: (Vista) -> Unit) {
     ) {
         Opcion("Lista", Icons.Rounded.FormatListBulleted, vista == Vista.LISTA, Modifier.weight(1f)) { onCambia(Vista.LISTA) }
         Opcion("Calendario", Icons.Rounded.CalendarMonth, vista == Vista.CALENDARIO, Modifier.weight(1f)) { onCambia(Vista.CALENDARIO) }
+        Opcion("Tablas", Icons.Rounded.Leaderboard, vista == Vista.TABLAS, Modifier.weight(1f)) { onCambia(Vista.TABLAS) }
     }
 }
 
@@ -91,8 +93,8 @@ private fun Opcion(texto: String, icono: ImageVector, activa: Boolean, modifier:
         modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(fondo).clickable(onClick = onClick),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icono, null, tint = color, modifier = Modifier.size(20.dp))
-        Text(" $texto", color = color, style = MaterialTheme.typography.labelLarge)
+        Icon(icono, null, tint = color, modifier = Modifier.size(18.dp))
+        Text(" $texto", color = color, style = MaterialTheme.typography.labelLarge, fontSize = 13.sp, maxLines = 1)
     }
 }
 

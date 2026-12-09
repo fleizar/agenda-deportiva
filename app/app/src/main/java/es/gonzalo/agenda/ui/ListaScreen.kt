@@ -357,8 +357,14 @@ fun TarjetaPartido(e: EventoUi, datos: DatosVista, ahora: Instant, onEvento: (St
                     Icon(iconoDeporte(e.ev.sport), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                     Text(e.competicionTexto(), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                EquipoFila(e.ev.homeTeam, e.urlsLocal(entL), entL, 32.dp)
-                EquipoFila(e.ev.awayTeam, e.urlsVisitante(entV), entV, 32.dp)
+                EquipoFila(
+                    e.ev.homeTeam, e.urlsLocal(entL), entL, 32.dp,
+                    posicion = e.ev.homeStanding?.position, tipoZona = datos.tipoZona(e.ev.competitionId, e.ev.homeStanding),
+                )
+                EquipoFila(
+                    e.ev.awayTeam, e.urlsVisitante(entV), entV, 32.dp,
+                    posicion = e.ev.awayStanding?.position, tipoZona = datos.tipoZona(e.ev.competitionId, e.ev.awayStanding),
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (e.abierto) Etiqueta("ABIERTO", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
                     if (e.tbd) EtiquetaDiscontinua("Hora por confirmar", Extras.tenue)

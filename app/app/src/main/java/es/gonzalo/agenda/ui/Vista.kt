@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.sp
 import es.gonzalo.agenda.datos.Agenda
 import es.gonzalo.agenda.datos.Canal
 import es.gonzalo.agenda.datos.Entidad
+import es.gonzalo.agenda.datos.PosicionEquipo
+import es.gonzalo.agenda.datos.Tabla
 import es.gonzalo.agenda.dominio.EventoUi
 import es.gonzalo.agenda.dominio.entidades
 import es.gonzalo.agenda.tema.Extras
@@ -32,6 +34,15 @@ class DatosVista(
     val canales: Map<String, Canal> = agenda.channels.associateBy { it.id }
     val entidades: List<Entidad> = agenda.entities
     fun porId(id: String): EventoUi? = eventos.firstOrNull { it.ev.id == id }
+
+    private val tablas: Map<String, Tabla> = agenda.standings.associateBy { it.id }
+
+    /** Tipo de zona (alta / media / baja) de la posición de un equipo en la tabla de una competición. */
+    fun tipoZona(competicion: String?, posicion: PosicionEquipo?): String? {
+        val zona = posicion?.zone ?: return null
+        val tabla = competicion?.let { tablas[it] } ?: return null
+        return tabla.zones.firstOrNull { it.id == zona }?.kind
+    }
 }
 
 fun EventoUi.urlsLocal(ent: Entidad?): List<String> = listOfNotNull(ev.homeLogoUrl) + ent?.crestUrls.orEmpty()
@@ -44,17 +55,22 @@ fun EventoUi.competicionTexto(): String = ev.competition + (ev.stage?.let { " ·
 
 /** Fila «escudo + nombre del equipo» (la entidad en negrita). */
 @Composable
-fun EquipoFila(nombre: String, urls: List<String>, entidad: Entidad?, tamano: Dp, modifier: Modifier = Modifier, atenuado: Boolean = false) {
+fun EquipoFila(
+    nombre: String, urls: List<String>, entidad: Entidad?, tamano: Dp, modifier: Modifier = Modifier, atenuado: Boolean = false,
+    posicion: Int? = null, tipoZona: String? = null,
+) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Escudo(nombre, urls, entidad, tamano)
         Text(
             nombre,
+            modifier = Modifier.weight(1f, fill = false),
             style = MaterialTheme.typography.titleMedium.copy(fontSize = 19.sp),
             fontWeight = if (entidad != null) FontWeight.Bold else FontWeight.Normal,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (atenuado) 0.6f else 1f),
             maxLines = 1,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         )
+        if (posicion != null) CapsulaPosicion(posicion, tipoZona)
     }
 }
 

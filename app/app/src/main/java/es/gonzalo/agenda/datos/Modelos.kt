@@ -14,6 +14,9 @@ data class Agenda(
     val channels: List<Canal> = emptyList(),
     val entities: List<Entidad> = emptyList(),
     val events: List<Evento> = emptyList(),
+    // Contrato 1.2 (aditivo): tablas de clasificación y ranking ATP
+    val standings: List<Tabla> = emptyList(),
+    @SerialName("atp_ranking") val atpRanking: RankingAtp? = null,
 )
 
 @Serializable
@@ -84,9 +87,87 @@ data class Evento(
     @SerialName("time_note") val timeNote: String? = null,
     @SerialName("home_logo_url") val homeLogoUrl: String? = null,
     @SerialName("away_logo_url") val awayLogoUrl: String? = null,
+    @SerialName("competition_id") val competitionId: String? = null,
+    @SerialName("home_standing") val homeStanding: PosicionEquipo? = null,
+    @SerialName("away_standing") val awayStanding: PosicionEquipo? = null,
     val broadcasts: List<Emision> = emptyList(),
     val sources: List<String> = emptyList(),
     @SerialName("last_updated_utc") val lastUpdatedUtc: String? = null,
+)
+
+/** Posición de un equipo en la tabla de la competición del evento (solo si esa competición y fase tienen tabla). */
+@Serializable
+data class PosicionEquipo(
+    val position: Int,
+    val played: Int? = null,
+    val won: Int? = null,
+    val drawn: Int? = null,
+    val lost: Int? = null,
+    val points: Int? = null,
+    val form: List<String> = emptyList(),   // «W» / «D» / «L»; vacío si la fuente no lo da
+    val zone: String? = null,
+)
+
+@Serializable
+data class ZonaTabla(
+    val id: String,
+    val label: String,
+    val kind: String = "media",   // alta | media | baja
+    val color: String? = null,
+)
+
+@Serializable
+data class FilaTabla(
+    val position: Int,
+    val team: String,
+    @SerialName("team_code") val teamCode: String? = null,
+    @SerialName("logo_url") val logoUrl: String? = null,
+    val played: Int? = null,
+    val won: Int? = null,
+    val drawn: Int? = null,
+    val lost: Int? = null,
+    val points: Int? = null,
+    @SerialName("win_pct") val winPct: Double? = null,
+    val diff: Int? = null,
+    val form: List<String> = emptyList(),
+    val zone: String? = null,
+    @SerialName("entity_id") val entityId: String? = null,
+)
+
+@Serializable
+data class GrupoTabla(val name: String? = null, val rows: List<FilaTabla> = emptyList())
+
+@Serializable
+data class Tabla(
+    val id: String,
+    val name: String,
+    val sport: String = "football",
+    val season: String? = null,
+    val note: String? = null,
+    @SerialName("updated_utc") val updatedUtc: String? = null,
+    val source: String = "",
+    val groups: List<GrupoTabla> = emptyList(),
+    val zones: List<ZonaTabla> = emptyList(),
+)
+
+@Serializable
+data class FilaRanking(
+    val position: Int,
+    val previous: Int? = null,
+    val movement: Int? = null,
+    val player: String,
+    val country: String? = null,
+    @SerialName("flag_url") val flagUrl: String? = null,
+    val points: Int? = null,
+    @SerialName("entity_id") val entityId: String? = null,
+)
+
+@Serializable
+data class RankingAtp(
+    val name: String = "ATP",
+    @SerialName("updated_utc") val updatedUtc: String? = null,
+    val source: String = "",
+    val rows: List<FilaRanking> = emptyList(),
 )
 
 val JsonAgenda = Json {
