@@ -1,14 +1,30 @@
-futbolenlatv-baloncesto.html	https://www.futbolenlatv.es/deporte/baloncesto	200	text/html; charset=utf-8	82425
-euroliga-clubs-E.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/clubs	200	application/json	4290
-euroliga-clubs-U.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/U/seasons/U2026/clubs	200	application/json	6518
-euroliga-clubs-U-2025.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/U/seasons/U2025/clubs	200	application/json	4547
+futbolenlatv-baloncesto.html	https://www.futbolenlatv.es/deporte/baloncesto	200	text/html; charset=utf-8	82088
+euroliga-clubs-E.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/clubs	200	application/json	4410
+euroliga-clubs-U.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/U/seasons/U2026/clubs	200	application/json	6453
+euroliga-clubs-U-2025.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/U/seasons/U2025/clubs	200	application/json	4439
 tsdb-acb-3.json	https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=Spanish%20Liga%20ACB	403	text/plain	127
 tsdb-ligas-3.json	https://www.thesportsdb.com/api/v1/json/3/search_all_leagues.php?c=Spain&s=Basketball	403	text/plain	127
-tsdb-acb-123.json	https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=Spanish%20Liga%20ACB	200	application/json; charset=utf-8	5312
+tsdb-acb-123.json	https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=Spanish%20Liga%20ACB	200	application/json; charset=utf-8	5314
 tsdb-ligas-123.json	https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?c=Spain&s=Basketball	200	application/json; charset=utf-8	3572
-acb-clubes.html	https://www.acb.com/club	200	text/html; charset=utf-8	90684
-acb-home.html	https://www.acb.com/	200	text/html; charset=utf-8	90684
-wikipedia-acb-es.html	https://es.wikipedia.org/wiki/Liga_ACB_2026-27	200	text/html; charset=UTF-8	59472
+tsdb-q-Joventut%20Badalona.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Joventut%20Badalona	200	application/json; charset=utf-8	1804
+tsdb-q-Joventut.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Joventut	200	application/json; charset=utf-8	1821
+tsdb-q-UCAM%20Murcia.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=UCAM%20Murcia	200	application/json; charset=utf-8	1224
+tsdb-q-Obradoiro.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Obradoiro	200	application/json; charset=utf-8	1307
+tsdb-q-Monbus%20Obradoiro.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Monbus%20Obradoiro	200	application/json; charset=utf-8	14
+tsdb-q-Lleida.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Lleida	200	application/json; charset=utf-8	750
+tsdb-q-Forca%20Lleida.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Forca%20Lleida	200	application/json; charset=utf-8	666
+tsdb-q-iLerna%20Lleida.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=iLerna%20Lleida	200	application/json; charset=utf-8	14
+tsdb-q-Leyma%20Coruna.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Leyma%20Coruna	429	text/html; charset=UTF-8	7110
+tsdb-q-Unicaja%20Malaga.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Unicaja%20Malaga	429	text/html; charset=UTF-8	7110
+tsdb-q-Real%20Madrid%20Baloncesto.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Real%20Madrid%20Baloncesto	429	text/html; charset=UTF-8	7110
+tsdb-q-Barcelona%20Basket.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Barcelona%20Basket	429	text/html; charset=UTF-8	7110
+tsdb-q-Valencia%20Basket.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Valencia%20Basket	429	text/html; charset=UTF-8	7110
+tsdb-q-Tenerife.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Tenerife	429	text/html; charset=UTF-8	7110
+tsdb-q-Burgos%20Basket.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Burgos%20Basket	429	text/html; charset=UTF-8	7110
+tsdb-q-Girona.json	https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Girona	429	text/html; charset=UTF-8	7110
+acb-clubes.html	https://www.acb.com/club	200	text/html; charset=utf-8	90694
+acb-home.html	https://www.acb.com/	200	text/html; charset=utf-8	90694
+wikipedia-acb-es.html	https://es.wikipedia.org/wiki/Liga_ACB_2026-27	200	text/html; charset=UTF-8	59478
 wikipedia-api-acb.json	https://es.wikipedia.org/w/api.php?action=parse&page=Liga_ACB_2026-27&prop=images&format=json	200	application/json; charset=utf-8	473
 espn-bask-esp.json	https://site.api.espn.com/apis/site/v2/sports/basketball/esp.1/teams	404	application/json	83
 espn-copa-teams.json	https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/teams?limit=200	200	application/json	9422
