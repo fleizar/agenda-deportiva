@@ -1,0 +1,25 @@
+name: Comprobar escudos (tarea 4c)
+
+# Solo manual: comprueba que las URLs de `motor/config/escudos.yaml` responden 200 con image/* y mide su tamaño.
+on:
+  workflow_dispatch:
+    inputs:
+      extra:
+        description: "Fichero de URLs sueltas a medir (opcional, p. ej. .github/scripts/escudos_variantes.txt)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python .github/scripts/comprobar_escudos.py ${{ inputs.extra }}
