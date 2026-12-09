@@ -1,1 +1,0 @@
-{"error":{"code":"UnsupportedApiVersion","message":"The HTTP resource that matches the request URI 'https://api-live.euroleague.net/v3/competitions/E/seasons/E2026/rounds/1/standings' with API version '3' does not support HTTP method 'GET'.","innerError":null}}

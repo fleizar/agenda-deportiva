@@ -1,31 +1,11 @@
-espn-laliga-standings.json	https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings	200	application/json;charset=UTF-8	4306
-espn-laliga-standings-2026.json	https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings?season=2026	200	application/json;charset=UTF-8	4306
-espn-champions-standings.json	https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings	200	application/json;charset=UTF-8	7839
-espn-champions-standings-2026.json	https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings?season=2026	200	application/json;charset=UTF-8	7839
-espn-atp-rankings.json	https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings	200	application/json;charset=UTF-8	25033
-espn-atp-rankings-web.json	https://site.web.api.espn.com/apis/v2/sports/tennis/atp/rankings	404		12
-espn-atp-rankings-core.json	https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/rankings	200	application/json;charset=utf-8	167
-espn-basketball-leagues.json	https://sports.core.api.espn.com/v2/sports/basketball/leagues?limit=200	200	application/json;charset=utf-8	262
-espn-liga-acb.json	https://site.api.espn.com/apis/v2/sports/basketball/esp.acb/standings	200	application/json;charset=UTF-8	54
-euroliga-standings-v2.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/standings	404		0
-euroliga-standings-v3-rounds.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v3/competitions/E/seasons/E2026/rounds/1/standings	405	application/json; charset=utf-8	261
-euroliga-standings-basic.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v3/competitions/E/seasons/E2026/standings/basic	404		0
-euroliga-standings-v3.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v3/competitions/E/seasons/E2026/standings	404		0
-euroliga-standings-v2-basic.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/standings/basic	404		0
-euroliga-standings-v2-round.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/1/standings	200	application/json; charset=utf-8	4349
-euroliga-clubs.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/clubs	200	application/json	4286
-acb-clasificacion.html	https://www.acb.com/clasificacion	200	text/html; charset=utf-8	92091
-acb-clasificacion-temporada.html	https://www.acb.com/clasificacion/temporada_id/2026	404	text/html; charset=utf-8	34275
-acb-home.html	https://www.acb.com/	200	text/html; charset=utf-8	92803
-wikipedia-acb.html	https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_ACB_season	404	text/html; charset=UTF-8	11107
-wikipedia-acb-es.html	https://es.wikipedia.org/wiki/Liga_ACB_2026-27	200	text/html; charset=UTF-8	59484
-eurobasket-acb.html	https://www.eurobasket.com/Spain/basketball-Liga-ACB-Standings.aspx	200	text/html; charset=utf-8	18973
-flashscore-acb.html	https://www.flashscore.es/baloncesto/espana/acb/clasificacion/	200	text/html; charset=UTF-8	67157
-sofascore-acb.json	https://api.sofascore.com/api/v1/unique-tournament/264/season/0/standings/total	403	application/json	48
-futbolenlatv-clasificacion.html	https://www.futbolenlatv.es/clasificacion	404	text/html; charset=utf-8	1434
-atptour-rankings.html	https://www.atptour.com/en/rankings/singles	403	text/html; charset=UTF-8	3068
-wikipedia-atp.html	https://en.wikipedia.org/wiki/ATP_rankings	200	text/html; charset=UTF-8	125522
-tennisabstract-atp.html	https://www.tennisabstract.com/reports/atpRankings.html	200	text/html	65552
-ultimatetennis-atp.html	https://www.ultimatetennisstatistics.com/rankingsTable?rankType=RANK&season=&date=&current=true&rowCount=100&current=1&searchPhrase=&_=1	200	text/html;charset=UTF-8	8174
-espn-atp-rankings-site-v2b.json	https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings?limit=100	200	application/json;charset=UTF-8	25033
-espn-atp-web-site.json	https://site.web.api.espn.com/apis/site/v2/sports/tennis/atp/rankings	200	application/json;charset=UTF-8	25033
+euroliga-standings-ronda-2.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/2/standings	200	application/json; charset=utf-8	4392
+euroliga-standings-ronda-8.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/8/standings	200	application/json; charset=utf-8	4423
+euroliga-standings-ronda-12.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/12/standings	200	application/json; charset=utf-8	4461
+euroliga-standings-ronda-14.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/14/standings	200	application/json; charset=utf-8	4445
+euroliga-standings-ronda-16.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/16/standings	200	application/json; charset=utf-8	2
+euroliga-standings-ronda-20.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/20/standings	200	application/json; charset=utf-8	2
+euroliga-standings-ronda-38.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/38/standings	200	application/json; charset=utf-8	2
+euroliga-games-recientes.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/games?roundNumber=14	200	application/json	4416
+euroliga-games-todos.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/games	200	application/json	5483
+euroliga-rondas.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds	200	application/json; charset=utf-8	789
+euroliga-seasons.json	https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons	200	application/json; charset=utf-8	1475
