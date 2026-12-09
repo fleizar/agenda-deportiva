@@ -18,7 +18,9 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 ## Estado
 
-**Fases 1 a 3 completadas:** motor de calendario (ESPN, Euroliga y fechas de futbolenlatv, fusión y reglas de derechos) y de canales (EPG de dobleM, catálogo `canales.yaml`, emparejamiento y excepciones manuales). El flujo `motor.yml` publica `agenda.json` cada 3 horas en la rama `datos` ([agenda.json](https://raw.githubusercontent.com/fleizar/agenda-deportiva/datos/agenda.json)). Todavía sin app (fase 4).
+**Fases 1 a 3 completadas:** motor de calendario (ESPN, Euroliga y fechas de futbolenlatv, fusión y reglas de derechos) y de canales (EPG de dobleM, catálogo `canales.yaml`, emparejamiento y excepciones manuales). El flujo `motor.yml` publica `agenda.json` cada hora en la rama `datos` ([agenda.json](https://raw.githubusercontent.com/fleizar/agenda-deportiva/datos/agenda.json)). Todavía sin app (fase 4).
+
+**Fase 4 (app base, lista, calendario y detalle):** proyecto Android en `app/` (Compose, Material 3, tema Sonora Carbon). `construir-apk.yml` compila y publica el APK en [Releases](https://github.com/fleizar/agenda-deportiva/releases/tag/apk) como `AgendaDeportiva.apk` (con cambios en `app/` o a mano). Firma: con los secrets `KEYSTORE_B64` y `KEYSTORE_PASS` usa el keystore fijo (alias `agenda`); sin ellos firma con la clave debug del ejecutor y lo indica en el resumen. El keystore se genera con `keytool` fuera del repositorio y nunca se sube.
 
 Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decisiones tomadas tras ella.
 

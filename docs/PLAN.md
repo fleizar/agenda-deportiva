@@ -412,6 +412,8 @@ Siete fases. El motor va antes que la app porque es donde está el riesgo: tras 
 
 **Se acepta si:** el APK compila en Actions, se instala y muestra la agenda real, y en modo avión muestra la última descargada.
 
+**Estado (9/12/2026).** Hecho: proyecto `app/`, capa de datos (OkHttp + ETag, copia en `filesDir`, DataStore), tema, cabecera con segmentado y chips, lista (bento, línea de tiempo, huecos, finales compactados, botón «Hoy»), calendario continuo con ventana de 15 días y hoja del día, hoja de detalle (calendario y compartir funcionales; «Avísame» deshabilitado hasta la fase 5), escudos y logos de canal con caché de Coil, y `construir-apk.yml`. Decisiones: las insignias de las entidades son VectorDrawables sin texto (la abreviatura se pinta encima en Compose, porque un VectorDrawable no admite `<text>`); el fondo de la baldosa de cada logo de canal (claro u oscuro) se decide por la luminancia media de sus píxeles opacos y se guarda en `SharedPreferences`; los partidos terminan a las 2 h (fútbol), 2 h 10 min (baloncesto) o 3 h (tenis) tras el inicio, solo para decidir «Final» y «en juego».
+
 ### Fase 5 · App completa
 
 1. Hoja de detalle con calendario, aviso y compartir.
