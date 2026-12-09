@@ -23,6 +23,9 @@ for k in 3 123; do
   f "tsdb-acb-$k.json" "https://www.thesportsdb.com/api/v1/json/$k/search_all_teams.php?l=Spanish%20Liga%20ACB"
   f "tsdb-ligas-$k.json" "https://www.thesportsdb.com/api/v1/json/$k/search_all_leagues.php?c=Spain&s=Basketball"
 done
+for q in Joventut%20Badalona Joventut UCAM%20Murcia Obradoiro Monbus%20Obradoiro Lleida Forca%20Lleida iLerna%20Lleida Leyma%20Coruna Unicaja%20Malaga Real%20Madrid%20Baloncesto Barcelona%20Basket Valencia%20Basket Tenerife Burgos%20Basket Girona; do
+  f "tsdb-q-$q.json" "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=$q"
+done
 f acb-clubes.html https://www.acb.com/club
 f acb-home.html https://www.acb.com/
 f wikipedia-acb-es.html https://es.wikipedia.org/wiki/Liga_ACB_2026-27
