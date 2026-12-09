@@ -5,7 +5,7 @@ name: Motor de la agenda
 # tiene más de 2 h 45 min (`intervalo_fuente_minutos`); la EPG de dobleM va en cada ejecución (condicional, ETag).
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       forzar:
