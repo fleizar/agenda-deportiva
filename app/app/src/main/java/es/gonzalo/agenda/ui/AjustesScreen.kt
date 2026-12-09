@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -33,6 +34,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +44,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -55,6 +59,7 @@ import es.gonzalo.agenda.datos.TEMA_SISTEMA
 import es.gonzalo.agenda.datos.URL_AGENDA
 import es.gonzalo.agenda.dominio.ES
 import es.gonzalo.agenda.dominio.MADRID
+import es.gonzalo.agenda.dominio.diaCorto
 import es.gonzalo.agenda.dominio.haceTiempo
 import es.gonzalo.agenda.tareas.Notificaciones
 import es.gonzalo.agenda.tema.Extras
@@ -117,6 +122,29 @@ private fun ChipOpcion(texto: String, marcado: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** La URL del calendario `.ics` va junto al `agenda.json` del mismo origen. */
+private fun urlIcal(urlOrigen: String): String =
+    if (urlOrigen.endsWith("agenda.json")) urlOrigen.removeSuffix("agenda.json") + "agenda.ics"
+    else URL_AGENDA.removeSuffix("agenda.json") + "agenda.ics"
+
+/** «3 avisos programados · próximo: Real Madrid – Alavés, hoy 19:45». */
+private fun textoProgramados(r: es.gonzalo.agenda.tareas.Avisos.Resumen, agenda: es.gonzalo.agenda.datos.Agenda?, ahora: Instant): String {
+    if (r.total == 0) return "0 avisos programados"
+    val n = if (r.total == 1) "1 aviso programado" else "${r.total} avisos programados"
+    val aviso = r.proximoAviso ?: return n
+    val ev = agenda?.events?.firstOrNull { it.id == r.proximoId }
+    val z = aviso.atZone(MADRID)
+    val hoy = ahora.atZone(MADRID).toLocalDate()
+    val dia = when (z.toLocalDate()) {
+        hoy -> "hoy"
+        hoy.plusDays(1) -> "mañana"
+        else -> z.toLocalDate().diaCorto() + " " + z.dayOfMonth
+    }
+    val hora = "%02d:%02d".format(z.hour, z.minute)
+    val partido = ev?.let { "${it.homeTeam} – ${it.awayTeam}, " } ?: ""
+    return "$n · próximo: $partido$dia $hora"
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras: () -> Unit) {
@@ -128,7 +156,27 @@ fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras:
     var revision by remember { mutableIntStateOf(0) }   // vuelve a comprobar el permiso al volver de los ajustes del sistema
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { revision++ }
     val permiso = remember(revision, a.avisoMinutos) { Notificaciones.hayPermiso(contexto) }
+    val programados by vm.avisosProgramados.collectAsState()
+    val portapapeles = LocalClipboardManager.current
+    var dialogoIcal by remember { mutableStateOf(false) }
     val version = remember { try { contexto.packageManager.getPackageInfo(contexto.packageName, 0).versionName } catch (e: Exception) { null } ?: "?" }
+
+    if (dialogoIcal) {
+        AlertDialog(
+            onDismissRequest = { dialogoIcal = false },
+            confirmButton = { TextButton(onClick = { dialogoIcal = false }) { Text("Entendido") } },
+            title = { Text("Dirección copiada") },
+            text = {
+                Text(
+                    "He copiado la dirección del calendario. Para suscribirte:\n\n" +
+                        "1. Abre Google Calendar en el navegador del ordenador (calendar.google.com); la app del móvil no permite suscribirse.\n" +
+                        "2. A la izquierda, junto a «Otros calendarios», pulsa «+» y elige «Desde URL».\n" +
+                        "3. Pega la dirección y pulsa «Añadir calendario».\n\n" +
+                        "Cada partido lleva un aviso 60 minutos antes. Google tarda unas horas en actualizarlo.",
+                )
+            },
+        )
+    }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -182,9 +230,13 @@ fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras:
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text("Falta el permiso de notificaciones", color = Extras.aviso, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { pedirPermiso { revision++ } }) { Text("Conceder") }
+                        TextButton(onClick = { pedirPermiso { revision++; vm.reprogramarAvisos() } }) { Text("Conceder") }
                     }
                 }
+                Text(
+                    textoProgramados(programados, agenda, ahora),
+                    color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyLarge,
+                )
                 Text("Cuánto antes", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OPCIONES_AVISO.forEach { m ->
@@ -257,6 +309,14 @@ fun AjustesScreen(estado: UiState, ahora: Instant, vm: AgendaViewModel, onAtras:
                 Button(onClick = vm::refrescar, enabled = !estado.carga.cargando, shape = CircleShape, modifier = Modifier.height(48.dp)) {
                     Text(if (estado.carga.cargando) "Actualizando…" else "Actualizar ahora")
                 }
+                Button(
+                    onClick = {
+                        portapapeles.setText(AnnotatedString(urlIcal(estado.urlOrigen)))
+                        dialogoIcal = true
+                    },
+                    shape = CircleShape, modifier = Modifier.height(48.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Extras.s3, contentColor = MaterialTheme.colorScheme.onSurface),
+                ) { Text("Suscribirse en Google Calendar") }
             }
             // ---- Estado de las fuentes ----
             Seccion("Estado de las fuentes") {

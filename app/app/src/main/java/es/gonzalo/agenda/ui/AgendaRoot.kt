@@ -18,6 +18,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,6 +27,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -35,6 +37,7 @@ import es.gonzalo.agenda.dominio.Reglas
 import es.gonzalo.agenda.dominio.aplicar
 import es.gonzalo.agenda.dominio.eventosUi
 import es.gonzalo.agenda.dominio.filtrar
+import es.gonzalo.agenda.tareas.Notificaciones
 import es.gonzalo.agenda.tema.Extras
 import kotlinx.coroutines.delay
 import java.time.Instant
@@ -53,13 +56,17 @@ fun AgendaRoot(abrirEvento: String? = null, onEventoAbierto: () -> Unit = {}, vm
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.alIniciar() }
+    val contexto = LocalContext.current
+    var revisionPermiso by remember { mutableIntStateOf(0) }   // se vuelve a comprobar al volver de los ajustes del sistema
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { revisionPermiso++ }
+    val pedirPermiso = rememberPedirPermisoAvisos()
 
     var vista by rememberSaveable { mutableStateOf(Vista.LISTA) }
     var enAjustes by rememberSaveable { mutableStateOf(false) }
-    var avisos by remember { mutableStateOf(false) }
     var eventoId by rememberSaveable { mutableStateOf<String?>(null) }
     var diaTexto by rememberSaveable { mutableStateOf<String?>(null) }
     var tenis by rememberSaveable { mutableStateOf(false) }
+    val hayPermiso = remember(revisionPermiso, enAjustes) { Notificaciones.hayPermiso(contexto) }
 
     // Aviso tocado en la notificación: abre el detalle de ese partido
     LaunchedEffect(abrirEvento) {
@@ -85,13 +92,18 @@ fun AgendaRoot(abrirEvento: String? = null, onEventoAbierto: () -> Unit = {}, vm
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        Cabecera(hoy, onAvisos = { avisos = true }, onAjustes = { enAjustes = true })
+        Cabecera(hoy, onAvisos = { enAjustes = true }, onAjustes = { enAjustes = true })
         Box(Modifier.padding(top = 14.dp)) { Segmentado(vista) { vista = it } }
         if (agenda != null) {
             val activas = agenda.entities.filter { it.id !in ajustes.entidadesOcultas }
             val ids = activas.map { it.id }
             ChipsEntidad(activas, ajustes.filtros, onTodos = vm::quitarFiltros, onEntidad = { vm.alternarFiltro(it, ids) }, onTenis = { tenis = true })
             AvisoDatosViejos(agenda.generatedUtc, ahora)
+        }
+        if (vista == Vista.LISTA && !hayPermiso && avisosActivos(agenda, ajustes)) {
+            TarjetaActivaAvisos(ajustes.avisoMinutos, onActivar = {
+                pedirPermiso { revisionPermiso++; vm.reprogramarAvisos() }
+            })
         }
         PullToRefreshBox(isRefreshing = estado.carga.cargando, onRefresh = vm::refrescar, modifier = Modifier.fillMaxSize()) {
             when {
@@ -116,14 +128,6 @@ fun AgendaRoot(abrirEvento: String? = null, onEventoAbierto: () -> Unit = {}, vm
             TenisSheet(datos, ahora, onEvento = { id -> tenis = false; eventoId = id }, onCerrar = { tenis = false })
         }
     }
-    if (avisos) {
-        AlertDialog(
-            onDismissRequest = { avisos = false },
-            confirmButton = { TextButton(onClick = { avisos = false }) { Text("Entendido") } },
-            title = { Text("Avisos") },
-            text = { Text("Los avisos antes de cada partido llegan en la fase 5.") },
-        )
-    }
 }
 
 /** Qué entidades mandan en las tablas: las marcadas en los chips o, sin chips, las que no están desactivadas. */
@@ -131,6 +135,30 @@ private fun filtrosTablas(datos: DatosVista): Set<String> {
     val a = datos.ajustes
     if (a.filtros.isNotEmpty()) return a.filtros
     return if (a.entidadesOcultas.isEmpty()) emptySet() else datos.entidades.map { it.id }.filter { it !in a.entidadesOcultas }.toSet()
+}
+
+/** ¿Hay algún aviso que debería saltar? Sin agenda todavía cuenta como sí (los avisos vienen activados de fábrica). */
+private fun avisosActivos(agenda: es.gonzalo.agenda.datos.Agenda?, a: es.gonzalo.agenda.datos.Ajustes): Boolean {
+    if (a.avisosPartidoSi.isNotEmpty()) return true
+    if (agenda == null) return true
+    return agenda.entities.any { it.id !in a.entidadesOcultas && it.id !in a.avisosSinEntidad }
+}
+
+/** Tarjeta amable que aparece en la Lista mientras los avisos estén activos pero falte el permiso de notificaciones. */
+@Composable
+private fun TarjetaActivaAvisos(minutos: Int, onActivar: () -> Unit) {
+    val antes = if (minutos < 60) "$minutos min" else "${minutos / 60} h"
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 10.dp).clip(RoundedCornerShape(24.dp))
+            .background(Extras.s1).padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("Activa los avisos", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text("Te avisaré $antes antes de cada partido con el canal", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        androidx.compose.material3.Button(onClick = onActivar) { Text("Activar") }
+    }
 }
 
 @Composable

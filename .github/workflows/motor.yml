@@ -94,12 +94,13 @@ jobs:
           set -euo pipefail
           PUB="$RUNNER_TEMP/pub"
           rm -rf "$PUB" && mkdir -p "$PUB"
-          cp "$RUNNER_TEMP/out/agenda.json" "$RUNNER_TEMP/out/estado.json" "$PUB/"
+          cp "$RUNNER_TEMP/out/agenda.json" "$RUNNER_TEMP/out/agenda.ics" "$RUNNER_TEMP/out/estado.json" "$PUB/"
           cp -r "$RUNNER_TEMP/out/cache" "$PUB/cache"
           cat > "$PUB/LEEME.md" <<'TXT'
           Rama generada por `.github/workflows/motor.yml`; no editar a mano. Se reescribe en cada ejecución.
 
           - `agenda.json`: el contrato que lee la app.
+          - `agenda.ics`: el mismo calendario en iCalendar, para suscribirse desde Google Calendar (aviso 60 min antes).
           - `estado.json`: estado de cada fuente y de la caché de la última ejecución.
           - `cache/`: un JSON compacto por fuente con el último resultado ya procesado (partidos normalizados o,
             en la guía de TV, solo los programas de la lista blanca de los próximos 8 días) y su fecha de

@@ -14,7 +14,7 @@ def _flujo(nombre):
 
 def test_motor_yml():
     f = _flujo("motor.yml")
-    assert [c["cron"] for c in f["on"]["schedule"]] == ["17 * * * *"]
+    assert [c["cron"] for c in f["on"]["schedule"]] == ["23 * * * *"]
     assert "falla_fuente" in f["on"]["workflow_dispatch"]["inputs"]
     assert f["concurrency"] == {"group": "motor", "cancel-in-progress": False}
     job = f["jobs"]["motor"]

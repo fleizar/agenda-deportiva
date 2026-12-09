@@ -14,7 +14,7 @@ app/                 proyecto Android                      [fase 4 en adelante]
 docs/                PLAN.md, ESPECIFICACION-ORIGINAL.md, FUENTES.md
 ```
 
-Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fase 6) y, a partir de la fase 3, `datos` (salida del motor).
+Ramas: `main` (código), `datos` (salida del motor) y, solo cuando se regenera con los sondeos, `muestras` (volcado de las fuentes; se borró en la fase 6, ver [DESDE-EL-MOVIL.md](docs/DESDE-EL-MOVIL.md)).
 
 ## Estado
 
@@ -30,7 +30,9 @@ Ramas: `main` (código), `muestras` (volcado de la fase 0, se borrará en la fas
 
 Fase 0 (sondeo de fuentes): [docs/FUENTES.md](docs/FUENTES.md), con las decisiones tomadas tras ella.
 
-Documentación: [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md) · [fuentes de datos](docs/FUENTES.md).
+**Fase 6 (extras y entrega, versión 1.0.0):** `agenda.ics` en la rama `datos` (suscripción desde Google Calendar con un botón en Ajustes), widget «Próximo partido» 4x2 con Jetpack Glance 1.1.1, tarjeta «Activa los avisos» en la Lista con el estado «N avisos programados» en Ajustes, y [guía de uso desde el móvil](docs/DESDE-EL-MOVIL.md).
+
+Documentación: [guía desde el móvil](docs/DESDE-EL-MOVIL.md) · [plan por fases](docs/PLAN.md) · [especificación original](docs/ESPECIFICACION-ORIGINAL.md) · [fuentes de datos](docs/FUENTES.md).
 
 ## Motor
 
@@ -40,12 +42,12 @@ python -m pytest
 python -m motor --sin-red --muestras motor/tests/muestras --salida dist/
 ```
 
-Sin `--sin-red` el motor descarga las fuentes (User-Agent propio, 2 s entre peticiones al mismo dominio). `--ahora 2026-12-08T17:00:00Z` fija la fecha de referencia para resultados reproducibles. La salida (`dist/agenda.json`, `dist/estado.json`) no se sube al repositorio.
+Sin `--sin-red` el motor descarga las fuentes (User-Agent propio, 2 s entre peticiones al mismo dominio). `--ahora 2026-12-08T17:00:00Z` fija la fecha de referencia para resultados reproducibles. La salida (`dist/agenda.json`, `dist/agenda.ics`, `dist/estado.json`) no se sube al repositorio.
 
 Configuración (sin tocar Python): `motor/config/entidades.yaml` (alias y exclusiones), `canales.yaml` (lista blanca de canales y ids de las guías), `derechos.yaml` (reglas de derechos) y `excepciones.yaml` (partidos de ETB, correcciones de hora y partidos manuales).
 
 Prueba con la guía entera de dobleM (95 MB, no se guarda en el repositorio): `AGENDA_EPG_COMPLETA=guiatv.xml.gz python -m pytest motor/tests/test_emparejar.py`.
 
-Producción (`.github/workflows/motor.yml`): cron `17 * * * *` (UTC; futbolenlatv, ESPN y Euroliga solo se descargan si su dato guardado tiene más de 2 h 45 min, la guía de TV en cada ejecución) más ejecución manual (con `forzar` ignora el intervalo). Descarga la rama `datos` anterior como caché: un JSON compacto por fuente con su último resultado ya procesado (nunca el HTML, las respuestas de las API ni la guía de TV enteros, porque la rama es pública) y, para la guía de dobleM, el ETag / Last-Modified y solo sus programas filtrados; si una fuente falla se reutiliza ese resultado (72 h como máximo) y queda con `ok: false` en `sources`, pasa `pytest`, ejecuta el motor, valida el JSON (`python -m motor.validar`), escribe el resumen en el panel de Actions (`python -m motor.resumen`) y sube la rama huérfana `datos`. Para simular la caída de una fuente: ejecución manual con `falla_fuente=futbolenlatv` (o la variable `FALLA_FUENTE`). `reactivar.yml` vuelve a activar `motor.yml` una vez al mes.
+Producción (`.github/workflows/motor.yml`): cron `23 * * * *` (UTC; futbolenlatv, ESPN y Euroliga solo se descargan si su dato guardado tiene más de 2 h 45 min, la guía de TV en cada ejecución) más ejecución manual (con `forzar` ignora el intervalo). Descarga la rama `datos` anterior como caché: un JSON compacto por fuente con su último resultado ya procesado (nunca el HTML, las respuestas de las API ni la guía de TV enteros, porque la rama es pública) y, para la guía de dobleM, el ETag / Last-Modified y solo sus programas filtrados; si una fuente falla se reutiliza ese resultado (72 h como máximo) y queda con `ok: false` en `sources`, pasa `pytest`, ejecuta el motor, valida el JSON (`python -m motor.validar`), escribe el resumen en el panel de Actions (`python -m motor.resumen`) y sube la rama huérfana `datos`. Para simular la caída de una fuente: ejecución manual con `falla_fuente=futbolenlatv` (o la variable `FALLA_FUENTE`). `reactivar.yml` vuelve a activar `motor.yml` una vez al mes.
 
-Para regenerar las muestras de las fuentes: pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».
+Para regenerar las muestras de las fuentes (la rama `muestras` ya no existe): pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».

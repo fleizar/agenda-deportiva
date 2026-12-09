@@ -20,7 +20,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = (System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1)
-        versionName = "0.5.0"
+        versionName = "1.0.0"
     }
 
     signingConfigs {
@@ -74,4 +74,5 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.work.runtime)
+    implementation(libs.glance.appwidget)
 }

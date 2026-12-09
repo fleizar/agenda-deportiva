@@ -47,6 +47,17 @@ class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
         UiState(agenda, comprobada, ajustes, c, url)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, UiState())
 
+    /** Avisos programados en WorkManager (para el estado visible en Ajustes). */
+    val avisosProgramados: StateFlow<Avisos.Resumen> = Avisos.resumen(app)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, Avisos.Resumen())
+
+    /** Reprograma los avisos ya (p. ej. al conceder el permiso de notificaciones). */
+    fun reprogramarAvisos() {
+        val e = estado.value
+        val agenda = e.agenda ?: return
+        viewModelScope.launch { Avisos.reprogramar(app, agenda, e.ajustes.paraAvisos()) }
+    }
+
     init {
         // Los avisos se reprograman solos cuando cambia la agenda (descarga) o algún ajuste que les afecta
         viewModelScope.launch {
@@ -55,6 +66,12 @@ class AgendaViewModel(private val app: Application) : AndroidViewModel(app) {
                     Avisos.reprogramar(app, agenda, ajustes)
                     preferencias.podarAvisosPartido(agenda.events.map { it.id }.toSet())
                 }
+            }
+        }
+        // El widget se repinta con los datos locales cuando cambia la agenda o los ajustes (nunca descarga por su cuenta)
+        viewModelScope.launch {
+            estado.map { it.agenda to it.ajustes }.distinctUntilChanged().collect { (agenda, _) ->
+                if (agenda != null) es.gonzalo.agenda.widget.ActualizadorWidget.actualizar(app)
             }
         }
     }

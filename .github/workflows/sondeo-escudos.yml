@@ -21,14 +21,17 @@ jobs:
         env:
           SALIDA: ${{ runner.temp }}/escudos
         run: bash .github/scripts/sondeo_escudos.sh
-      - name: Añadir a la rama `muestras` (sin borrar lo que ya hay)
+      - name: Añadir a la rama `muestras` (sin borrar lo que ya hay; si no existe, la crea)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" clone -q --branch muestras "https://github.com/${REPO}.git" "$RUNNER_TEMP/m"
+          if ! git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" clone -q --branch muestras "https://github.com/${REPO}.git" "$RUNNER_TEMP/m" 2>/dev/null; then
+            # La rama `muestras` no existe (se borró en la fase 6): se crea huérfana
+            mkdir -p "$RUNNER_TEMP/m" && git -C "$RUNNER_TEMP/m" init -q -b muestras
+          fi
           rm -rf "$RUNNER_TEMP/m/escudos"; mkdir -p "$RUNNER_TEMP/m/escudos"
           cp -r "$RUNNER_TEMP/escudos/." "$RUNNER_TEMP/m/escudos/"
           cat "$RUNNER_TEMP/escudos/informe.tsv" >> "$GITHUB_STEP_SUMMARY" || true

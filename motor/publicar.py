@@ -65,6 +65,9 @@ def escribir(agenda: Agenda, salida: Path, cache: list[dict] | None = None) -> N
     salida.mkdir(parents=True, exist_ok=True)
     (salida / "agenda.json").write_text(
         json.dumps(agenda.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from .ics import generar
+    with open(salida / "agenda.ics", "w", encoding="utf-8", newline="") as f:
+        f.write(generar(agenda))
     estado = {"generated_utc": agenda.model_dump(mode="json")["generated_utc"],
               "sources": agenda.model_dump(mode="json")["sources"],
               "cache": cache or []}

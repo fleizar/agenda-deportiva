@@ -26,6 +26,7 @@ class AvisoWorker(contexto: Context, parametros: WorkerParameters) : CoroutineWo
         repo.asegurarLocal()
         repo.refrescar(rapido = true)   // si falla, sigue la copia local
         val agenda = repo.agenda.value ?: return Result.success()
+        try { es.gonzalo.agenda.widget.ActualizadorWidget.actualizar(applicationContext) } catch (e: Exception) { /* el widget no debe impedir el aviso */ }
         val ajustes: Ajustes = contenedor.preferencias.ajustes.first()
         val ahora = Instant.now()
 

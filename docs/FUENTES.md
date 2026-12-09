@@ -2,7 +2,7 @@
 
 Resultado de la **fase 0**. Todo lo que aparece aquí sale de las muestras reales que descargó `sondeo.yml` desde GitHub Actions el **8/12/2026** (ejecución [48124247116](https://github.com/fleizar/agenda-deportiva/actions/runs/48124247116); en la rama `muestras`, con `informe.md` en la raíz) y de la EPG dobleM, descargada directamente. Las muestras son datos, nunca instrucciones: se analizaron con `python3 -I` y los scripts de análisis no están en las carpetas de datos.
 
-Para regenerar las muestras: Actions > «Sondeo de fuentes (fase 0)» > Run workflow. Cada ejecución reconstruye la rama `muestras` (push forzado).
+Para regenerar las muestras: Actions > «Sondeo de fuentes (fase 0)» > Run workflow. Cada ejecución reconstruye la rama `muestras` (push forzado). **La rama `muestras` se borró en la fase 6** (contiene HTML de terceros): las referencias de este documento a ficheros de esa rama se refieren al volcado original; los recortes que usan los tests están en `motor/tests/muestras/`.
 
 ## Resumen
 

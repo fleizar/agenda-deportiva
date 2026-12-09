@@ -10,7 +10,9 @@ import es.gonzalo.agenda.datos.Agenda
 import es.gonzalo.agenda.datos.Ajustes
 import es.gonzalo.agenda.datos.avisoActivo
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.Duration
 import java.time.Instant
@@ -67,6 +69,23 @@ object Avisos {
             wm.enqueueUniqueWork(nombre(id), ExistingWorkPolicy.REPLACE, peticion)
         }
     }
+
+    /** Lo que hay programado ahora: cuántos avisos y cuál es el próximo en saltar (instante del aviso, no del partido). */
+    data class Resumen(val total: Int = 0, val proximoId: String? = null, val proximoAviso: Instant? = null)
+
+    fun resumen(contexto: Context): Flow<Resumen> =
+        WorkManager.getInstance(contexto).getWorkInfosByTagFlow(ETIQUETA).map { infos ->
+            val pendientes = infos.filter { it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED }
+            var mejor: Pair<String, Instant>? = null
+            for (info in pendientes) {
+                val id = info.tags.firstOrNull { it.startsWith("evt:") }?.removePrefix("evt:") ?: continue
+                val ini = info.tags.firstOrNull { it.startsWith("ini:") }?.removePrefix("ini:")?.toLongOrNull() ?: continue
+                val min = info.tags.firstOrNull { it.startsWith("min:") }?.removePrefix("min:")?.toLongOrNull() ?: 0L
+                val aviso = Instant.ofEpochSecond(ini).minus(Duration.ofMinutes(min))
+                if (mejor == null || aviso.isBefore(mejor.second)) mejor = id to aviso
+            }
+            Resumen(pendientes.size, mejor?.first, mejor?.second)
+        }
 
     // ---- memoria de lo ya avisado (para no repetir un aviso si luego cambias la antelación) ----
     private fun prefs(contexto: Context) = contexto.getSharedPreferences("avisados", Context.MODE_PRIVATE)

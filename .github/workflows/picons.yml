@@ -32,14 +32,17 @@ jobs:
           print(len(rutas), "rutas; truncado:", t.get("truncated"))
           PY
 
-      - name: Añadir la lista a la rama `muestras` (sin borrar lo que ya hay)
+      - name: Añadir la lista a la rama `muestras` (sin borrar lo que ya hay; si no existe, la crea)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" clone -q --branch muestras "https://github.com/${REPO}.git" "$RUNNER_TEMP/m"
+          if ! git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" clone -q --branch muestras "https://github.com/${REPO}.git" "$RUNNER_TEMP/m" 2>/dev/null; then
+            # La rama `muestras` no existe (se borró en la fase 6): se crea huérfana
+            mkdir -p "$RUNNER_TEMP/m" && git -C "$RUNNER_TEMP/m" init -q -b muestras
+          fi
           cp "$RUNNER_TEMP/arbol/picons_dobleM_rutas.txt" "$RUNNER_TEMP/m/"
           cd "$RUNNER_TEMP/m"
           git config user.name "github-actions[bot]"
