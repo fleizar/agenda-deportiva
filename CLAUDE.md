@@ -18,7 +18,7 @@ Todo en español de España: README, comentarios, textos de la app, mensajes de 
 - La EPG dobleM sí es accesible: `https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml.gz`.
 
 ## App Android: versiones fijas (las de Portadas del Día, que ya compilan)
-Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0 + plugin compose, Compose BOM 2024.12.01, Navigation Compose 2.8.5, WorkManager 2.10.0, DataStore 1.1.1, kotlinx-serialization 1.7.3, OkHttp 4.12.0, MaterialKolor 2.0.0. Catálogo en `gradle/libs.versions.toml`.
+Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0 + plugin compose, Compose BOM 2024.12.01, Navigation Compose 2.8.5, WorkManager 2.10.0, DataStore 1.1.1, kotlinx-serialization 1.7.3, OkHttp 4.12.0, MaterialKolor 2.0.0, Coil 3.0.4 (`coil-compose` y `coil-network-okhttp`, ya probados en Portadas del Día). Catálogo en `gradle/libs.versions.toml`.
 - **Sin Room, sin KSP, sin Hilt.** Inyección manual (`AppContainer`).
 - Paquete `es.gonzalo.agenda`; minSdk 26, targetSdk y compileSdk 35.
 - El wrapper de Gradle lleva `gradle-wrapper.properties` pero no el `.jar`; el flujo usa `gradle/actions/setup-gradle` con versión fija.

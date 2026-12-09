@@ -1,0 +1,99 @@
+name: Construir APK
+
+# Se dispara con cambios en app/ (o en este flujo) y a mano. Publica el APK en Releases como AgendaDeportiva.apk.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/construir-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: construir-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle 8.11.1 (versión fija)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Preparar la firma
+        id: firma
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_B64:-}" ] && [ -n "${KEYSTORE_PASS:-}" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/agenda.keystore"
+            echo "modo=fija" >> "$GITHUB_OUTPUT"
+            echo "Firma: keystore fijo del repositorio (secrets KEYSTORE_B64 y KEYSTORE_PASS)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            # Sin secrets: clave debug del ejecutor. El APK se instala, pero con otra firma que la fija
+            # (al pasar a la firma fija habrá que desinstalar la versión anterior).
+            mkdir -p ~/.android
+            if [ ! -f ~/.android/debug.keystore ]; then
+              keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
+                -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            fi
+            echo "modo=debug" >> "$GITHUB_OUTPUT"
+            echo "**Firma: clave debug del ejecutor** (faltan los secrets KEYSTORE_B64 y KEYSTORE_PASS)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Compilar el APK
+        working-directory: app
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/agenda.keystore
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
+
+      - name: Errores de compilación en el resumen
+        if: failure()
+        run: |
+          {
+            echo "### Errores de compilación"
+            echo '```'
+            grep -E "^e: |error:|FAILED|What went wrong|Execution failed|Could not " "$RUNNER_TEMP/gradle.log" | head -60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preparar el APK
+        run: |
+          set -euo pipefail
+          APK="$(find app/app/build/outputs/apk/release -name '*.apk' | head -n 1)"
+          test -n "$APK"
+          cp "$APK" "$RUNNER_TEMP/AgendaDeportiva.apk"
+          ls -l "$RUNNER_TEMP/AgendaDeportiva.apk"
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODO: ${{ steps.firma.outputs.modo }}
+        run: |
+          set -euo pipefail
+          gh release delete apk --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          NOTAS="APK de la compilación ${GITHUB_RUN_NUMBER} (commit ${GITHUB_SHA::7}). Firma: ${MODO}."
+          gh release create apk "$RUNNER_TEMP/AgendaDeportiva.apk" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Agenda Deportiva (última compilación)" --notes "$NOTAS"
+          echo "APK publicado: https://github.com/${GITHUB_REPOSITORY}/releases/tag/apk" >> "$GITHUB_STEP_SUMMARY"
