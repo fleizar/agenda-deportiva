@@ -11,7 +11,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_serializer, field_validator
 
-SCHEMA_VERSION = "1.1"   # 1.1 (aditiva): `channels`, `entities` y logos de equipos en los eventos
+SCHEMA_VERSION = "1.2"   # 1.1: `channels`, `entities` y logos de equipos; 1.2: `standings`, `atp_ranking` y posiciones en los eventos (todo aditivo)
 ZONA = "Europe/Madrid"
 
 TimeStatus = Literal["confirmed", "estimated", "tbd"]
@@ -54,6 +54,18 @@ class Emision(_Base):
     order: Optional[int] = None  # posición en la lista de futbolenlatv (1, 2…); None si no la trae
 
 
+class PosicionEquipo(_Base):
+    """Posición de un equipo en la tabla de la competición del evento (solo si la competición tiene tabla)."""
+    position: int
+    played: Optional[int] = None
+    won: Optional[int] = None
+    drawn: Optional[int] = None
+    lost: Optional[int] = None
+    points: Optional[int] = None         # fútbol; en baloncesto, null (se usa won-lost)
+    form: list[str] = []                 # últimos partidos, «W» / «D» / «L»; vacío si la fuente no lo da
+    zone: Optional[str] = None           # id de la zona (`standings[].zones[].id`)
+
+
 class Evento(_Base):
     id: str
     entity_id: str
@@ -73,6 +85,9 @@ class Evento(_Base):
     # Logos de los equipos (solo URLs; la app los descarga en el móvil). Nulos si ninguna fuente los da (tenis, ACB…)
     home_logo_url: Optional[str] = None
     away_logo_url: Optional[str] = None
+    competition_id: Optional[str] = None            # clave de la competición (enlaza con `standings[].id`)
+    home_standing: Optional[PosicionEquipo] = None  # solo en competiciones con tabla (no Copa, Supercopa ni exhibiciones)
+    away_standing: Optional[PosicionEquipo] = None
     broadcasts: list[Emision] = []
     sources: list[str]
     last_updated_utc: datetime
@@ -130,6 +145,73 @@ class EntidadPublica(_Base):
     fallback_svg: Optional[str] = None   # ruta relativa en recursos/marca/ (la app lo lleva empaquetado)
 
 
+class ZonaClasificacion(_Base):
+    id: str
+    label: str
+    kind: Literal["alta", "media", "baja"]   # alta: Champions/play-off; media: Europa/play-in; baja: descenso/eliminado
+    color: Optional[str] = None              # #RRGGBB de la fuente (orientativo; la app usa `kind`)
+
+
+class FilaClasificacion(_Base):
+    position: int
+    team: str
+    team_code: Optional[str] = None
+    logo_url: Optional[str] = None
+    played: Optional[int] = None
+    won: Optional[int] = None
+    drawn: Optional[int] = None              # null en baloncesto
+    lost: Optional[int] = None
+    points: Optional[int] = None             # fútbol
+    win_pct: Optional[float] = None          # baloncesto (0-100)
+    diff: Optional[int] = None               # diferencia de goles o de puntos
+    form: list[str] = []
+    zone: Optional[str] = None
+    entity_id: Optional[str] = None          # si el equipo es una de las entidades seguidas
+
+
+class GrupoClasificacion(_Base):
+    name: Optional[str] = None
+    rows: list[FilaClasificacion]
+
+
+class Clasificacion(_Base):
+    id: str
+    name: str
+    sport: Literal["football", "basketball"]
+    season: Optional[str] = None
+    note: Optional[str] = None               # p. ej. «Tras la jornada 15»
+    updated_utc: datetime
+    source: str
+    groups: list[GrupoClasificacion]
+    zones: list[ZonaClasificacion] = []
+
+    @field_serializer("updated_utc")
+    def _ser(self, v: datetime) -> str:
+        return iso_z(v)
+
+
+class FilaRanking(_Base):
+    position: int
+    previous: Optional[int] = None
+    movement: Optional[int] = None           # puestos ganados (+) o perdidos (-)
+    player: str
+    country: Optional[str] = None            # código de país (ESP)
+    flag_url: Optional[str] = None
+    points: Optional[int] = None
+    entity_id: Optional[str] = None          # el jugador seguido (Alcaraz)
+
+
+class RankingAtp(_Base):
+    name: str = "ATP"
+    updated_utc: Optional[datetime] = None
+    source: str
+    rows: list[FilaRanking]
+
+    @field_serializer("updated_utc")
+    def _ser(self, v: Optional[datetime]) -> Optional[str]:
+        return iso_z(v) if v else None
+
+
 class EstadoTenis(_Base):
     current_tournament: Optional[str] = None
     next_tournament: Optional[str] = None
@@ -144,6 +226,8 @@ class Agenda(_Base):
     tennis_status: EstadoTenis
     channels: list[CanalPublico] = []
     entities: list[EntidadPublica] = []
+    standings: list[Clasificacion] = []
+    atp_ranking: Optional[RankingAtp] = None
     events: list[Evento]
 
     @field_serializer("generated_utc")

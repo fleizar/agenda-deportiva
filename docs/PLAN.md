@@ -226,7 +226,7 @@ agenda-deportiva/
 
 ```json
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "generated_utc": "2026-12-08T17:17:00Z",
   "timezone": "Europe/Madrid",
   "sources": {
@@ -300,7 +300,11 @@ El ejemplo es ilustrativo: la jornada, el pabellón y la fecha del Open de Austr
 | `entities` (v1.1) | Lista | Nombre visible, abreviatura, deporte, colores, `crest_urls` y `fallback_svg` de cada entidad, leídos de `motor/config` y `recursos/marca/entidades_marca.json` |
 | `home_logo_url`, `away_logo_url` (v1.1) | URL o `null` | Logo de cada equipo: `team.logos` de ESPN o `imageUrls.crest` de la Euroliga. `null` en tenis y cuando solo hay calendario de futbolenlatv (ACB, Liga F…). Solo URLs: la app los descarga en el móvil y los guarda en caché; nunca se suben imágenes al repositorio |
 
-**Versión 1.1 (aditiva).** Solo añade `channels`, `entities` y los dos logos de cada evento; la app de la versión 1.0 los ignoraría sin más.
+| `standings` (v1.2) | Lista | Una tabla por competición (`laliga`, `champions`, `liga_endesa`, `euroliga`): `id`, `name`, `sport`, `season`, `note`, `updated_utc`, `source`, `groups[]` (`name` solo si hay varios grupos; `rows[]` con `position`, `team`, `team_code`, `logo_url`, `played`, `won`, `drawn`, `lost`, `points` (fútbol), `win_pct` (baloncesto), `diff`, `form`, `zone`, `entity_id` si es una entidad seguida) y `zones[]` (`id`, `label`, `kind` = `alta` / `media` / `baja`, `color`). `form` (V/E/D) va vacío porque ninguna fuente gratuita lo da |
+| `atp_ranking` (v1.2) | Objeto o `null` | `name`, `updated_utc`, `source` y `rows[]` (`position`, `previous`, `movement`, `player`, `country`, `flag_url`, `points`, `entity_id`): los 100 primeros más Alcaraz, que va marcado con `entity_id: "alcaraz"` |
+| `competition_id`, `home_standing`, `away_standing` (v1.2) | Texto / objeto o `null` | Clave de la competición (enlaza con `standings[].id`) y posición de cada equipo (`position`, `played`, `won`, `drawn`, `lost`, `points`, `form`, `zone`). Solo hay posición si la competición y la fase tienen tabla (LaLiga, Fase liga de la Champions, Liga regular de la Liga Endesa y la Euroliga); en Copa del Rey, Supercopa, eliminatorias y exhibiciones va `null` y la app muestra la ronda |
+
+**Versión 1.2 (aditiva).** Añade `standings`, `atp_ranking` y, en cada evento, `competition_id`, `home_standing` y `away_standing`. La 1.1 añadió `channels`, `entities` y los dos logos; una app anterior ignora los campos que no conoce.
 
 La hora siempre viaja en UTC. La conversión a `Europe/Madrid` la hace la app con `java.time`, así los cambios de horario (28 de marzo de 2027) no dependen del motor.
 

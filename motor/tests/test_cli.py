@@ -23,9 +23,10 @@ def agenda(salida):
 
 
 def test_contrato_json(agenda):
-    assert agenda["schema_version"] == "1.1" and agenda["timezone"] == "Europe/Madrid"
+    assert agenda["schema_version"] == "1.2" and agenda["timezone"] == "Europe/Madrid"
     assert agenda["generated_utc"] == "2026-12-08T17:00:00Z"
-    assert set(agenda["sources"]) == {"futbolenlatv", "espn", "euroliga", "epg_doblem"}
+    assert set(agenda["sources"]) == {"futbolenlatv", "espn", "euroliga", "epg_doblem", "clasif_laliga", "clasif_champions",
+                                     "clasif_liga_endesa", "clasif_euroliga", "ranking_atp"}
     assert all(s["ok"] for s in agenda["sources"].values())
     assert set(agenda["tennis_status"]) == {"current_tournament", "next_tournament", "next_start"}
     Agenda.model_validate(agenda)  # el JSON cumple el modelo

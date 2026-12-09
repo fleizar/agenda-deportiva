@@ -478,3 +478,20 @@ Aprobadas por el usuario el 8/12/2026 y trasladadas a `docs/PLAN.md` (regla de f
 - **El icono de la EPG a veces da 404.** `DAZN LaLiga 6` declara `DAZN%20LaLiga%206.png`, que no existe: se usa `DAZN 6.png`.
 - **Logos de equipos.** ESPN (`schedule?fixture=true`) trae `team.logos[]` con `rel: default` y `dark` en cada competidor; se usa el `default` (`a.espncdn.com/i/teamlogos/soccer/500/<id>.png`). Los partidos de la Euroliga traen `home|away.imageUrls.crest` y `feeds/clubs` trae `images.crest`. Algunos equipos de la Copa del Rey (Real Ávila) no tienen logo en ESPN: `null`. futbolenlatv no da logos. Los recortes de `motor/tests/muestras/` incluyen ahora estos campos, copiados de las muestras reales de la rama `muestras`.
 - Solo se guardan URLs en el repositorio y en `agenda.json`; las imágenes las descarga la app en el móvil.
+
+## Clasificaciones y ranking ATP (fase 4b)
+
+Sondeo del 9/12/2026 (flujo `sondeo-clasificaciones.yml`, volcado en `muestras/clasificaciones/`). Fuentes elegidas y descartadas:
+
+| Tabla | Fuente | Notas |
+|---|---|---|
+| LaLiga, Champions (Fase liga) | ESPN `site.api.espn.com/apis/v2/sports/soccer/{esp.1,uefa.champions}/standings` | JSON con posición, PJ, G-E-P, puntos, diferencia, escudo y zona (`note.description`, color). Un color llega con `##` por error de ESPN: se limpia. No da la forma |
+| Euroliga | `feeds.incrowdsports.com/.../seasons/E2026/rounds/{n}/standings` | La tabla solo existe por ronda: se toma la última ronda empezada y, si su tabla viene vacía (`[]`), las dos anteriores. Los demás endpoints de standings dan 404/405 |
+| Liga Endesa | Wikipedia (es), «Liga ACB 2026-27» | La web de la ACB se pinta en el cliente (sin datos en el HTML) y Flashscore, Sofascore y Eurobasket bloquean o piden JavaScript. La tabla se localiza por su cabecera (`Equipo, J, G, P, …, PF, PC, DP`), no por posición. La temporada va en la URL de `clasificaciones.yaml`: hay que cambiarla cada verano |
+| Ranking ATP | ESPN `site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings` | Top 150 con puntos, puesto anterior, país y bandera; se publican los 100 primeros y Alcaraz esté donde esté. atptour.com y Tennis Abstract descartados (bloqueo y HTML frágil) |
+
+- **Zonas.** ESPN da el texto de la zona (Champions, Europa League, Descenso, Octavos, Play-off…) y se traduce con `zonas_espn`. La Euroliga y la Liga Endesa no las traen: van por posición en `clasificaciones.yaml` (play-off 1-8 y descenso 17-18 en la ACB; 1-6 directo y 7-10 Play-In en la Euroliga).
+- **Forma (V/E/D).** Ninguna fuente gratuita la da: `form` va vacío y la app solo pinta los puntos si hay datos.
+- **Logos.** ESPN y la Euroliga traen escudo; la tabla de Wikipedia no (la Liga Endesa sale sin escudos en la app).
+- **Emparejar equipos.** Por entidad seguida (alias exactos) o por la similitud normalizada de `fusionar`; con empate entre dos filas no se asigna nada. Los nombres que difieren de verdad (At. Madrid / Atlético, Joventut / Asisa Joventut, Barça / FC Barcelona, Bayern) están en `equivalencias`. El «Real Madrid» de baloncesto no es la entidad de fútbol: se distingue por deporte. «Deportivo» solo se empareja con el RC Deportivo.
+- **Peticiones.** 5 por ejecución en el peor caso, y solo cuando el dato guardado supera el intervalo (6 h tablas, 24 h ATP); la Euroliga puede añadir hasta 2 más si la ronda actual aún no tiene tabla.

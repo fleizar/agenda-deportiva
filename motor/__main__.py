@@ -13,7 +13,8 @@ from pathlib import Path
 
 from . import config as config_mod
 from . import emparejar, excepciones
-from .fuentes import epg_doblem, espn, euroliga, futbolenlatv
+from . import clasificar
+from .fuentes import clasificaciones, epg_doblem, espn, euroliga, futbolenlatv
 from .cache import CacheFuentes, degradar, iso, leer_iso, partido_a_json, partido_de_json
 from .fusionar import fusionar
 from .modelos import EstadoFuente
@@ -54,6 +55,51 @@ def leer_calendario(cfg, proveedor, ahora, cache: CacheFuentes, nombre, modulo):
     cache.guardar(nombre, previo)   # se arrastra tal cual (con su fecha) para la siguiente ejecución
     cache.anotar(nombre, "caché por fallo", previo["fetched_utc"], estado.error)
     return partidos, degradar(estado, previo, estado.error, len(partidos))
+
+
+def leer_cacheada(cfg, proveedor, ahora, cache: CacheFuentes, nombre, lector, minutos, modelo):
+    """Una fuente de clasificaciones (tabla o ranking) con su caché de resultado ya procesado y su intervalo mínimo
+    (6 h las tablas, 24 h el ATP). Si falla y hay datos de hace ≤72 h, se usan y la fuente queda `ok: false`."""
+    reciente = cache.reciente(nombre, minutos)
+    if reciente is not None:
+        cache.guardar(nombre, reciente)
+        cache.anotar(nombre, "reutilizada", reciente["fetched_utc"])
+        objetos = [modelo.model_validate(d) for d in reciente["objetos"]]
+        return objetos, EstadoFuente(ok=True, last_ok_utc=leer_iso(reciente["fetched_utc"]), events=len(objetos))
+    objetos, estado = lector(cfg, proveedor, ahora)   # nunca lanza
+    if estado.ok:
+        cache.guardar(nombre, {"fetched_utc": iso(ahora), "objetos": [o.model_dump(mode="json") for o in objetos]})
+        cache.anotar(nombre, "descargado", iso(ahora))
+        return objetos, estado
+    previo = cache.cargar(nombre)
+    if previo is None:
+        cache.anotar(nombre, "error", iso(ahora), estado.error)
+        return [], estado
+    try:
+        objetos = [modelo.model_validate(d) for d in previo["objetos"]]
+    except Exception as e:  # noqa: BLE001 - caché de un esquema antiguo: se descarta
+        log.warning("%s: caché ilegible (%s)", nombre, e)
+        cache.anotar(nombre, "error", iso(ahora), estado.error)
+        return [], estado
+    cache.guardar(nombre, previo)
+    cache.anotar(nombre, "caché por fallo", previo["fetched_utc"], estado.error)
+    return objetos, degradar(estado, previo, estado.error, len(objetos))
+
+
+def leer_clasificaciones(cfg, proveedor, ahora, cache: CacheFuentes, estados: dict):
+    """(tablas, ranking ATP o None). Ninguna fuente tumba el motor; cada una deja su estado."""
+    intervalos = cfg.clasificaciones["intervalos_minutos"]
+    tablas, atp = [], None
+    for nombre, lector, tipo, modelo in clasificaciones.lectores(cfg):
+        objetos, estado = leer_cacheada(cfg, proveedor, ahora, cache, nombre, lector, intervalos[tipo], modelo)
+        estados[nombre] = estado
+        log.info("%s: %s, %d elementos%s", nombre, "ok" if estado.ok else "ERROR", len(objetos),
+                 f" ({estado.error})" if estado.error else "")
+        if tipo == "atp":
+            atp = objetos[0] if objetos else None
+        else:
+            tablas += objetos
+    return tablas, atp
 
 
 def leer_guias(cfg, proveedor, ahora, estados, cache: CacheFuentes) -> list:
@@ -140,7 +186,9 @@ def ejecutar(proveedor: Proveedor, salida: Path, ahora: datetime, cache: CacheFu
     if all(not estados[nombre].ok for nombre, _ in FUENTES):
         log.error("Todas las fuentes de calendario fallan: no se escribe agenda.json")
         return 3
-    agenda = construir_agenda(cfg, eventos, estados, ahora)
+    tablas, atp = leer_clasificaciones(cfg, proveedor, ahora, cache, estados)
+    log.info("Posiciones asignadas a %d equipos de partido", clasificar.aplicar_posiciones(cfg, eventos, tablas))
+    agenda = construir_agenda(cfg, eventos, estados, ahora, tablas, atp)
     escribir(agenda, salida, cache.registro)
     log.info("Escritos %d eventos en %s", len(agenda.events), salida)
     return 0
@@ -161,7 +209,8 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ahora = _ahora(args.ahora)
     falla = frozenset(x.strip() for x in args.falla.replace(";", ",").split(",") if x.strip())
-    desconocidas = falla - {n for n, _ in FUENTES} - {"epg_doblem", "epg_tdtchannels"}
+    nombres_clasif = set(clasificaciones.nombres_fuentes(config_mod.cargar()))
+    desconocidas = falla - {n for n, _ in FUENTES} - {"epg_doblem", "epg_tdtchannels"} - nombres_clasif
     if desconocidas:
         ap.error(f"FALLA_FUENTE con fuentes desconocidas: {sorted(desconocidas)}")
     if falla:
@@ -174,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
         proveedor = ProveedorRed()
     if falla:
         proveedor = ConFallos(proveedor, falla)
-    forzadas = falla | ({n for n, _ in FUENTES} if args.forzar else set())
+    forzadas = falla | ({n for n, _ in FUENTES} | nombres_clasif if args.forzar else set())
     cache = CacheFuentes(args.cache_previa, args.cache_nueva or args.salida / "cache", ahora, forzadas=frozenset(forzadas))
     return ejecutar(proveedor, args.salida, ahora, cache)
 

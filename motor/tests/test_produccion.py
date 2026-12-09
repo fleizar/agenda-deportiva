@@ -132,7 +132,8 @@ def test_la_cache_solo_guarda_resultados_procesados_y_pesa_poco(tmp_path):
     codigo, salida = _cli(tmp_path)
     assert codigo == 0
     ficheros = sorted(f.name for f in (salida / "cache").iterdir())
-    assert ficheros == ["epg_doblem.json", "espn.json", "euroliga.json", "futbolenlatv.json"]
+    assert ficheros == ["clasif_champions.json", "clasif_euroliga.json", "clasif_laliga.json", "clasif_liga_endesa.json",
+                        "epg_doblem.json", "espn.json", "euroliga.json", "futbolenlatv.json", "ranking_atp.json"]
     for f in (salida / "cache").iterdir():   # nada de HTML, cuerpos ni .meta.json
         datos = _json(f)
         assert datos["fetched_utc"] == "2026-12-08T17:00:00Z"

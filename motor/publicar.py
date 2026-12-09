@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .config import Config
-from .modelos import Agenda, CanalPublico, EntidadPublica, EstadoFuente, EstadoTenis, Evento
+from .modelos import Agenda, Clasificacion, RankingAtp, CanalPublico, EntidadPublica, EstadoFuente, EstadoTenis, Evento
 from .normalizar import utc_a_madrid_fecha
 
 
@@ -53,10 +53,12 @@ def entidades_publicas(cfg: Config) -> list[EntidadPublica]:
     return salida
 
 
-def construir_agenda(cfg: Config, eventos: list[Evento], estados: dict[str, EstadoFuente], ahora: datetime) -> Agenda:
+def construir_agenda(cfg: Config, eventos: list[Evento], estados: dict[str, EstadoFuente], ahora: datetime,
+                     clasificaciones: list[Clasificacion] | None = None, atp: RankingAtp | None = None) -> Agenda:
     visibles = filtrar_ventana(cfg, eventos, ahora)
     return Agenda(generated_utc=ahora, sources=estados, tennis_status=estado_tenis(visibles, ahora),
-                  channels=canales_usados(cfg, visibles), entities=entidades_publicas(cfg), events=visibles)
+                  channels=canales_usados(cfg, visibles), entities=entidades_publicas(cfg), events=visibles,
+                  standings=clasificaciones or [], atp_ranking=atp)
 
 
 def escribir(agenda: Agenda, salida: Path, cache: list[dict] | None = None) -> None:

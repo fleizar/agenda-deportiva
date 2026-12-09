@@ -63,6 +63,7 @@ class Config:
     emparejamiento: dict[str, Any] = field(default_factory=dict)
     catalogo: Optional[Catalogo] = None
     excepciones: dict[str, Any] = field(default_factory=dict)
+    clasificaciones: dict[str, Any] = field(default_factory=dict)
     marca: dict[str, Any] = field(default_factory=dict)   # recursos/marca/entidades_marca.json (id -> datos de marca)
 
     def entidad(self, id_: str) -> Entidad:
@@ -161,5 +162,6 @@ def cargar(dir_config: Path | None = None) -> Config:
         emparejamiento=ent.get("emparejamiento", {}),
         catalogo=cargar_catalogo(_leer("canales.yaml", d)),
         excepciones=_leer("excepciones.yaml", d),
+        clasificaciones=_leer("clasificaciones.yaml", d),
         marca=_leer_marca(),
     )

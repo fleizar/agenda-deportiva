@@ -21,3 +21,9 @@ y repetir el recorte; los datos reales cambian cada día, por eso las pruebas fi
     `Sky Sports 16`, `FOX SPORTS`, `DAZN Liga F`…), para probar que se descartan.
   - de cada programa solo se conservan `title` (en y es), `sub-title` (en) y `category`; se quitan descripciones, imágenes y valoraciones.
 - Para la prueba con la guía entera (no se guarda en el repositorio): `AGENDA_EPG_COMPLETA=ruta/guiatv.xml.gz python -m pytest`.
+
+## clasificaciones/ (fase 4b, recortes del sondeo del 2026-12-09, rama `muestras`)
+- `espn-laliga.json`, `espn-champions.json`: `site.api.espn.com/apis/v2/sports/soccer/{esp.1,uefa.champions}/standings`, solo los campos que lee el motor.
+- `espn-atp.json`: `site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings` (top 150), sin enlaces ni fotos.
+- `euroliga-rondas.json`, `euroliga-ronda-{12,14}.json`: feed `incrowdsports` (`rounds` y `rounds/{n}/standings`); `euroliga-ronda-16.json` es `[]` (ronda aún sin jugar, como devuelve el feed).
+- `wikipedia-acb.html`: solo la tabla de clasificación de «Liga ACB 2026-27» en es.wikipedia.org (CC BY-SA).

@@ -1,0 +1,65 @@
+# Clasificaciones y ranking ATP (fase 4b). Docs: docs/FUENTES.md, «Clasificaciones».
+# Los nombres de competición salen de `competiciones` en entidades.yaml; aquí solo fuentes, zonas y fases con tabla.
+
+version: 1
+
+# Intervalo mínimo entre descargas (minutos), como el de los calendarios (la caché vive en la rama `datos`).
+intervalos_minutos:
+  tablas: 360     # 6 h
+  atp: 1440       # 24 h
+
+competiciones:
+  laliga:
+    fuente: espn
+    liga: esp.1
+    url: "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings"
+    fases_con_tabla: []            # vacío = todos los partidos de la competición
+  champions:
+    fuente: espn
+    liga: uefa.champions
+    url: "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings"
+    fases_con_tabla: ["Fase liga"]   # las eliminatorias no tienen tabla: la app muestra la ronda
+  liga_endesa:
+    fuente: wikipedia_acb
+    # Temporada en curso. Al empezar la siguiente hay que cambiar el año de la URL.
+    url: "https://es.wikipedia.org/wiki/Liga_ACB_2026-27"
+    temporada: "2026-27"
+    fases_con_tabla: ["Liga regular"]
+    zonas:
+      - {desde: 1, hasta: 8, id: playoff, etiqueta: "Play-off", tipo: alta, color: "#81D6AC"}
+      - {desde: 17, hasta: 18, id: descenso, etiqueta: "Descenso", tipo: baja, color: "#FF7F84"}
+  euroliga:
+    fuente: euroliga
+    fases_con_tabla: ["Liga regular"]
+    zonas:
+      - {desde: 1, hasta: 6, id: playoff, etiqueta: "Play-off directo", tipo: alta, color: "#81D6AC"}
+      - {desde: 7, hasta: 10, id: play_in, etiqueta: "Play-In", tipo: media, color: "#B2BFD0"}
+
+# Zonas de ESPN (`note.description`) -> id, etiqueta visible y tipo
+zonas_espn:
+  "champions league": {id: champions, etiqueta: "Champions League", tipo: alta}
+  "europa league": {id: europa, etiqueta: "Europa League", tipo: media}
+  "conference league qualifying": {id: conference, etiqueta: "Conference League", tipo: media}
+  "conference league": {id: conference, etiqueta: "Conference League", tipo: media}
+  "relegation": {id: descenso, etiqueta: "Descenso", tipo: baja}
+  "qualifies for round of 16": {id: octavos, etiqueta: "Octavos de final", tipo: alta}
+  "knockout phase playoffs - seeded": {id: playoff_cabeza, etiqueta: "Play-off (cabeza de serie)", tipo: media}
+  "knockout phase playoffs - unseeded": {id: playoff, etiqueta: "Play-off", tipo: media}
+  "eliminated": {id: eliminado, etiqueta: "Eliminado", tipo: baja}
+
+euroliga:
+  rondas: "https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds"
+  tabla: "https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/rounds/{ronda}/standings"
+  intentos: 3            # si la ronda en curso aún no tiene tabla, se prueba con las anteriores
+
+atp:
+  url: "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/rankings"
+  maximo: 100            # puestos que se publican (más el jugador seguido, esté donde esté)
+
+# Un mismo equipo con los nombres que le dan las distintas fuentes (calendarios y tablas). Cada lista es un equipo;
+# se comparan normalizados (sin tildes ni mayúsculas). Solo hace falta lo que la similitud de nombres no resuelve.
+equivalencias:
+  - ["At. Madrid", "Atlético", "Atlético de Madrid", "Atlético Madrid"]
+  - ["Joventut Badalona", "Asisa Joventut", "Joventut"]
+  - ["Barça Basket", "Barça", "FC Barcelona Basket", "FC Barcelona"]
+  - ["FC Bayern Basketball", "FC Bayern Munich", "Bayern Munich", "Bayern"]

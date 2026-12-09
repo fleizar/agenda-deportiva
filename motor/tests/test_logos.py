@@ -57,7 +57,7 @@ def test_entities_trae_nombre_colores_y_escudos(agenda):
     assert rm["abbreviation"] == "RMA" and rm["sport"] == "football" and rm["colors"]["primary"] == "#00529F"
     assert rm["crest_urls"] and rm["fallback_svg"] == "svg/real_madrid.svg"
     assert ents["alaves"]["name"] == "Alavés"
-    assert agenda["schema_version"] == "1.1"
+    assert agenda["schema_version"] == "1.2"
 
 
 def test_los_eventos_con_espn_o_euroliga_traen_logos_de_los_dos_equipos(agenda):
