@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- «Campo y reloj»: un campo visto desde arriba cuyo círculo central es un reloj. Viewport 512; el dibujo
+     ocupa el 66 % central del área de 108 dp (zona segura de los iconos adaptativos). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Calendario sencillo: marco, cabecera y un punto resaltado -->
-    <path
-        android:fillColor="#E4E4E8"
-        android:pathData="M30,36 h48 a6,6 0 0 1 6,6 v30 a6,6 0 0 1 -6,6 h-48 a6,6 0 0 1 -6,-6 v-30 a6,6 0 0 1 6,-6 z" />
-    <path
-        android:fillColor="#9CD67E"
-        android:pathData="M24,42 a6,6 0 0 1 6,-6 h48 a6,6 0 0 1 6,6 v8 h-60 z" />
-    <path
-        android:fillColor="#22501A"
-        android:pathData="M54,66 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+    <!-- Campo -->
+    <path android:strokeColor="#9CD67E" android:strokeWidth="14" android:strokeLineJoin="round"
+        android:pathData="M126,140 H386 A34,34 0 0 1 420,174 V338 A34,34 0 0 1 386,372 H126 A34,34 0 0 1 92,338 V174 A34,34 0 0 1 126,140 Z" />
+    <path android:strokeColor="#9CD67E" android:strokeWidth="14" android:pathData="M256,140 V372" />
+    <path android:strokeColor="#9CD67E" android:strokeWidth="14" android:strokeLineJoin="round" android:pathData="M92,210 h46 v92 H92" />
+    <path android:strokeColor="#9CD67E" android:strokeWidth="14" android:strokeLineJoin="round" android:pathData="M420,210 h-46 v92 h46" />
+    <!-- Círculo central = esfera del reloj -->
+    <path android:fillColor="#121813" android:strokeColor="#7FD0E6" android:strokeWidth="14"
+        android:pathData="M190,256 a66,66 0 1,0 132,0 a66,66 0 1,0 -132,0 z" />
+    <!-- Agujas -->
+    <path android:strokeColor="#E4E4E8" android:strokeWidth="13" android:strokeLineCap="round" android:pathData="M256,256 L256,214" />
+    <path android:strokeColor="#E4E4E8" android:strokeWidth="13" android:strokeLineCap="round" android:pathData="M256,256 L288,256" />
+    <path android:fillColor="#E4E4E8" android:pathData="M247,256 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 z" />
 </vector>

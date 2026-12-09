@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono monocromo (Android 13): la misma figura solo con trazos. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+    <path android:strokeColor="#000000" android:strokeWidth="20" android:strokeLineJoin="round"
+        android:pathData="M126,140 H386 A34,34 0 0 1 420,174 V338 A34,34 0 0 1 386,372 H126 A34,34 0 0 1 92,338 V174 A34,34 0 0 1 126,140 Z" />
+    <path android:strokeColor="#000000" android:strokeWidth="20" android:pathData="M256,140 V190 M256,322 V372" />
+    <path android:strokeColor="#000000" android:strokeWidth="20" android:strokeLineJoin="round" android:pathData="M92,210 h46 v92 H92" />
+    <path android:strokeColor="#000000" android:strokeWidth="20" android:strokeLineJoin="round" android:pathData="M420,210 h-46 v92 h46" />
+    <path android:strokeColor="#000000" android:strokeWidth="20" android:pathData="M190,256 a66,66 0 1,0 132,0 a66,66 0 1,0 -132,0 z" />
+    <path android:strokeColor="#000000" android:strokeWidth="18" android:strokeLineCap="round" android:pathData="M256,256 L256,220 M256,256 L284,256" />
+</vector>
