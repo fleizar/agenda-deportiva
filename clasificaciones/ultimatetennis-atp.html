@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+
+
+
+
+
+
+
+
+<head>
+	
+	
+	
+	
+	
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>Ultimate Tennis Statistics - Rankings Table</title>
+	<link href="/webjars/bootstrap/3.4.0/css/bootstrap.min.css" rel="stylesheet" media="screen"/>
+	<link href="/webjars/jquery-ui-themes/1.12.1/smoothness/jquery-ui.css" rel="stylesheet" media="screen"/>
+	<link href="/webjars/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" media="screen"/>
+	<link href="/webjars/jquery-bootgrid/1.3.1/dist/jquery.bootgrid.min.css" rel="stylesheet" media="screen"/>
+	<link href="/css/tennis-stats-a53d331c96d4a820864fb91e8c49f7ff.css" rel="stylesheet" media="screen"/>
+	<link href="/feed.atom" rel="alternate" type="application/atom+xml" title="Ultimate Tennis Statistics"/>
+	<script src="/webjars/jquery/2.2.4/jquery.min.js"></script>
+	<script src="/webjars/jquery-ui/1.12.1/jquery-ui.min.js"></script>
+	<script src="/webjars/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+	<script src="/webjars/jquery-bootgrid/1.3.1/dist/jquery.bootgrid.min.js"></script>
+	<script async src="/js/download.min-c9adb43560ce2d495e34168d3180c9b0.js"></script>
+	<script src="/js/tennis-stats-87710a1b07e119cecc499803d760df7d.js"></script>
+	
+	<meta name="description" content="Weekly ATP and Elo rankings"/>
+	<script type="text/javascript">
+		$(function() {
+			
+			var $rankingsTable = $("#rankingsTable");
+			var device = detectDevice();
+			setBootgridColumnsVisible($rankingsTable, ["bestRank", "rankDiff", "pointsDiff"], deviceGreaterOrEqual(device, "sm"));
+			setBootgridColumnsWidths($rankingsTable, ["name"], [device === "xs" ? 150 : (device === "sm" ? 200 : (device === "md" ? 300 : 400))]);
+			$rankingsTable.bootgrid({
+				ajax: true,
+				ajaxSettings: {
+					method: "GET",
+					cache: false
+				},
+				url: "/rankingsTableTable",
+				requestHandler: function(request) {
+					request.rankType = $("#rankType").val();
+					request.season = $("#season").val();
+					request.date = $("#date").val();
+					return request;
+				},
+				rowCount: [20, 50, 100, -1],
+				searchSettings: {
+					delay: 300,
+					characters: 2
+				},
+				formatters: {
+					"rank": function(column, row) {
+						return row.rank <= row.bestRank ? row.rank + " <span class='career-high' title='Career-high ranking'>CH</span>" : row.rank;
+					},
+					"bestRank": function(column, row) {
+						var date = row.bestRankDate;
+						return date ? ("<span title='" + formatDate(date) + "'>" + row.bestRank + "</span>") : row.bestRank;
+					},
+					"country": countryFormatter,
+					"player": playerFormatter,
+					"rankDiff": function(column, row) { return formatDiff(row.rankDiff); },
+					"pointsDiff": function(column, row) { return row.points > 0 ? formatDiff(row.pointsDiff) : ""; },
+					"points": function(column, row) {
+						var points = row.points;
+						return points > 0 ? (points >= row.bestPoints ? "<span class='career-high' title='Career-high ranking'>CH</span> " + points : points) : "";
+					}
+				},
+				labels: {
+					loading: bootgridTemplateLoading,
+					noResults: "No rankings found"
+				},
+				templates: {
+					paginationItem: bootgridTemplatePaginationItem
+				}
+			});
+			var $rankingsTableHeader = $("#rankingsTable-header");
+			var $search = $rankingsTableHeader.find("div.search");
+			$search.before($("#rankTypeDiv").remove());
+			$search.before($("#seasonDiv").remove());
+			$search.before($("#dateDiv").remove());
+			addBootgridCsvDownload("rankingsTable", "Rankings.csv", ["playerId", "country_code"]);
+			rankTypeChanged(false);
+			$("[data-toggle='tooltip']").tooltip();
+			bindPopovers();
+		});
+		function rankTypeChanged(skipDatesLoad) {
+			var rankType = $("#rankType").val();
+			var $rankingsTable = $("#rankingsTable");
+			$rankingsTable.find("th[data-column-id='points'] > a > span.text").html(rankType === "RANK" ? "Points" : "Elo Rating");
+			$rankingsTable.find("th[data-column-id='pointsDiff'] > a > span.text").html(rankType === "RANK" ? "Pts. +/-" : "Elo +/-");
+			$("#eloInfo").css("display", rankType !== "RANK" ? "inline" : "none");
+			seasonChanged(skipDatesLoad);
+		}
+		function seasonChanged(skipDatesLoad) {
+			var rankType = $("#rankType").val();
+			var season = $("#season").val();
+			var $date = $("#date");
+			var current = season === "";
+			$date.prop("disabled", current);
+			$("#prevDate, #nextDate").prop("disabled", current);
+			if (current)
+				$date.find("option").remove();
+			else if (!skipDatesLoad) {
+				$date.find("option").remove();
+				var url = "/seasonRankingDates?rankType=" + rankType + "&season=" + season;
+				$.get(url, function (data) {
+					populateDates(season, data);
+				});
+			}
+			$("#estimatedRankingInfo").css("display", rankType === "RANK" && season && season <= 1973 ? "inline" : "none");
+		}
+		function populateDates(season, dates) {
+			var $date = $("#date");
+			$date.append("<option value=''>" + (season == new Date().getFullYear() ? "Current" : "Year-end") + "</option>");
+			for (var i = 0; i < dates.length; i++) {
+				var date = formatDate(dates[i]);
+				$date.append("<option value='" + date + "'" + (date == "" ? " selected='selected'" : "") + ">" + date + "</option>");
+			}
+		}
+		function prevRankingDate() {
+			var $date = $("#date");
+			var prevDate = $date.find("option:selected").next().val();
+			if (prevDate) {
+				$date.val(prevDate);
+				reloadRankings();
+			}
+		}
+		function nextRankingDate() {
+			var $date = $("#date");
+			var nextDate = $date.find("option:selected").prev().val();
+			if (nextDate) {
+				$date.val(nextDate);
+				reloadRankings();
+			}
+		}
+		function reloadRankings() {
+			var $rankType = $("#rankType");
+			var url = "/rankingsDate?rankType=" + $rankType.val();
+			var season = $("#season").val();
+			if (season) url += "&season=" + season;
+			var date = $("#date").val();
+			if (date) url += "&date=" + date;
+			$.get(url, function (date) {
+				$("#tableTitle").html($rankType.find("option[value='" + $rankType.val() + "']").text() + "s Table " + formatDate(date));
+			});
+			$("#rankingsTable").bootgrid("reload");
+		}
+		function formatDiff(diff) {
+			if (diff !== undefined)
+				return "<span class='" + (diff > 0 ? "positive" : (diff < 0 ? "negative" : "no-diff")) + " small'>" + (diff > 0 ? "+" + diff : (diff < 0 ? diff : "-"))  + "</span>";
+			else
+				return "<span class='positive small'>+</span>";
+		}
+	</script>
+	<style>
+		.career-high {
+			background-color: coral;
+			color: white;
+			font-size: x-small;
+			padding: 0 2px;
+			border-radius: 3px;
+			vertical-align: text-top;
+		}
+	</style>
+	
+	
+	<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8WG53NL8PJ"></script>
+	<script>
+		(adsbygoogle = window.adsbygoogle || []).push({google_ad_client: "ca-pub-1900145493503169", enable_page_level_ads: true});
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-8WG53NL8PJ');
+	</script>
+</head>
+<body class="container">
+	<header>
+	
+	
+	<script type="text/javascript">
+		$(function() {
+			$("#settingsPriceFormat").val(getCookie("priceFormat"));
+		});
+		autocompletePlayer("player");
+		function saveUserSettings() {
+			setCookie("priceFormat", $("#settingsPriceFormat").val(), 365);
+			var url = window.location.href;
+			if (url.indexOf("tab=") < 0) {
+				var tabContentRef = $(".tab-param li.active a").attr("href");
+				if (tabContentRef)
+					url += (url.indexOf("?") ? "&" : "?") + "tab=" + tabContentRef.substr(1);
+			}
+			window.location.href = url;
+		}
+		function dominanceTimeline() {
+			var url = "/dominanceTimeline";
+			var width = $(window).width();
+			if (width < 1700)
+				url += "?fromSeason=" + Math.min(1969 + Math.round((1700 - width) / 27), 2008);
+			window.location.href = url;
+		}
+	</script>
+	<nav id="navbar" class="navbar navbar-default component">
+		<div class="container-fluid">
+			<div class="navbar-header">
+				<div class="navbar-brand text-nowrap pull-left">
+					<a href="/" style="font-size: larger" title="Home"><span style="color: indianred">Ultimate</span> <span style="color: darkcyan">Tennis</span> <span style="color: royalblue">Statistics</span></a>
+				</div>
+				<div class="navbar-text pull-left text-nowrap text-muted">
+					<small class="hidden-xs">Updated: </small><small title="Last data update">30-12-2024</small>
+				</div>
+				<div class="navbar-text pull-left text-nowrap" style="margin-top: 5px">
+					<a href="https://www.facebook.com/UltimateTennisStatistics" target="_blank" rel="noopener noreferrer" title="Ultimate Tennis Statistics on Facebook"><img src="/images/glyphicons-social-facebook.png" width="24" height="24"/></a>
+					<a href="https://twitter.com/UltmTennisStats" target="_blank" rel="noopener noreferrer" title="Ultimate Tennis Statistics on Twitter"><img src="/images/glyphicons-social-twitter.png" width="24" height="24"/></a>
+					<a href="https://github.com/mcekovic/tennis-crystal-ball" target="_blank" rel="noopener noreferrer" title="Ultimate Tennis Statistics on GitHub"><img src="/images/glyphicons-social-github.png" width="24" height="24"/></a>
+					<a href="/feed.atom" target="_blank" rel="noopener noreferrer" title="Ultimate Tennis Statistics Atom Feed"><img src="/images/glyphicons-social-rss.png" width="24" height="24"/></a>
+				</div>
+			</div>
+			<div class="navbar-header navbar-right">
+				<button type="button" class="navbar-toggle" style="margin: 0" data-toggle="collapse" data-target="#menuNavbar">
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+				<div class="input-group">
+					<label for="player" class="input-group-addon" style="width: auto"><i class="fa fa-user"></i> Player:</label>
+					<input id="player" type="text" class="ui-widget search-field form-control" size="28" placeholder="Search Player"/>
+				</div>
+			</div>
+			<div id="menuNavbar" class="collapse navbar-collapse">
+				<ul class="nav navbar-nav" style="width: 100%">
+					<li><a href="/" title="Home"><i class="fa fa-home fa-b"></i><span class="visible-xs-inline"> Home</span></a></li>
+					<li><a href="/goatList" title="Open Era GOAT List"><i class="fa fa-flag"></i> GOAT List</a></li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Timelines<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="javascript:dominanceTimeline()"><i class="fa fa-history"></i> Dominance Timeline<sup class="cool-feature"></sup></a></li>
+							<li><a href="/tournamentLevelTimeline?level=G"><i class="fa fa-history text-danger"></i> Grand Slam Timeline</a></li>
+							<li><a href="/tournamentLevelGroupTimeline?level=FL"><i class="fa fa-history text-warning"></i> Tour Finals Timeline</a></li>
+							<li><a href="/tournamentLevelTimeline?level=M"><i class="fa fa-history text-info"></i> Masters Timeline</a></li>
+							<li><a href="/tournamentLevelTimeline?level=O"><i class="fa fa-history text-success"></i> Olympics Timeline</a></li>
+							<li><a href="/teamTournamentLevelTimeline?level=D"><i class="fa fa-history"></i> Davis Cup Timeline</a></li>
+							<li><a href="/teamTournamentLevelTimeline?level=T"><i class="fa fa-history"></i> Team Cups Timeline</a></li>
+							<li><a href="/topRankingsTimeline"><i class="fa fa-list-ol"></i> Top Rankings Timeline</a></li>
+							<li><a href="/surfaceTimeline"><i class="fa fa-paw"></i> Surface Timeline</a></li>
+							<li><a href="/statsTimeline"><i class="fa fa-align-left"></i> Statistics Timeline</a></li>
+						</ul>
+					</li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Rivalries<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/headToHead"><i class="fa fa-user"></i><i class="fa fa-user" style="margin-left: -3px"></i> Head-to-Head</a></li>
+							<li><a href="/headsToHeads"><i class="fa fa-users fa-fw"></i> Heads-to-Heads</a></li>
+							<li><a href="/greatestRivalries"><i class="fa fa-handshake-o fa-fw"></i> Greatest Rivalries</a></li>
+							<li><a href="/greatestMatches"><i class="fa fa-signing fa-fw"></i> Greatest Matches</a></li>
+						</ul>
+					</li>
+					<li class="active dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Rankings<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li class="active"><a href="/rankingsTable"><i class="fa fa-list-ol fa-fw"></i> Rankings Table</a></li>
+							<li><a href="/eloRatings"><i class="fa fa-sort-amount-desc fa-fw"></i> Elo Ratings</a></li>
+							<li><a href="/rankingsChart"><i class="fa fa-area-chart fa-fw"></i> Rankings Chart</a></li>
+							<li><a href="/peakEloRatings"><i class="fa fa-tachometer fa-fw"></i> Peak Elo Ratings<sup class="cool-feature"></sup></a></li>
+						</ul>
+					</li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Performance<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/titlesAndResults"><i class="fa fa-trophy fa-fw"></i> Titles and Results</a></li>
+							<li><a href="/resultsChart"><i class="fa fa-area-chart fa-fw"></i> Titles and Results Chart</a></li>
+							<li><a href="/topPerformers"><i class="fa fa-tasks fa-fw"></i> Top Performers</a></li>
+							<li><a href="/performanceChart"><i class="fa fa-bar-chart fa-fw"></i> Performance Chart</a></li>
+							<li><a href="/mentalToughness"><i class="fa fa-heartbeat fa-fw"></i> Mental Toughness<sup class="new-feature"></sup></a></li>
+						</ul>
+					</li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Statistics<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/statsLeaders"><span class="glyphicon glyphicon-stats fa-fw"></span> Statistics Leaders</a></li>
+							<li><a href="/topMatchStats"><span class="fa fa-thermometer fa-fw"></span> Top Match Stats</a></li>
+							<li><a href="/statsChart"><i class="fa fa-bar-chart fa-fw"></i> Statistics Chart</a></li>
+						</ul>
+					</li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Seasons<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/seasons"><i class="fa fa-clone fa-fw"></i> Seasons</a></li>
+							<li><a href="/bestSeasons"><i class="fa fa-check-square-o fa-fw"></i> Best Seasons</a></li>
+						</ul>
+					</li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Tournaments<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/tournaments"><i class="fa fa-calendar-o fa-fw"></i> Tournaments</a></li>
+							<li><a href="/tournamentEvents"><i class="fa fa-calendar fa-fw"></i> Tournament Events</a></li>
+							<li><a href="/inProgressEventsForecasts"><i class="fa fa-eye fa-fw"></i> Tournament Forecasts<sup class="cool-feature"></sup></a></li>
+						</ul>
+					</li>
+					<li><a href="/records"><i class="fa fa-book"></i> Records</a></li>
+					<li class="dropdown">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">Live<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/liveScores"><img src="/images/active.png" title="Live" width="12" height="12" style="vertical-align: 0"/> Live Scores</a></li>
+							<li><a href="https://live-tennis.eu" target="_blank" rel="noopener noreferrer"><i class="fa fa-sort-numeric-asc"></i> Live Rankings</a></li>
+						</ul>
+					</li>
+					<li class="dropdown navbar-left">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#">More<span class="caret"></span></a>
+						<ul class="dropdown-menu">
+							<li><a href="/about"><i class="fa fa-question-circle fa-fw"></i> About</a></li>
+							<li><a href="/glossary"><i class="fa fa-book fa-fw"></i> Glossary</a></li>
+							<li><a href="/blog"><i class="fa fa-pencil-square fa-fw"></i> Blog</a></li>
+							<li><a href="/tips"><i class="fa fa-bullhorn fa-fw"></i> Tips</a></li>
+							<li><a href="/contact"><i class="fa fa-vcard fa-fw"></i> Contact</a></li>
+						</ul>
+					</li>
+					<li class="dropdown navbar-right">
+						<a class="dropdown-toggle" data-toggle="dropdown" href="#" title="User settings"><i class="fa fa-cog fa-b"></i><span class="visible-xs-inline"> Settings</span></a>
+						<div class="dropdown-menu" style="width: 200px; padding: 8px" onclick="event.stopPropagation()">
+							<div class="input-group">
+								<label for="settingsPriceFormat" class="input-group-addon" title="Choose odds format">Odds:</label>
+								<select id="settingsPriceFormat" class="form-control" onchange="saveUserSettings()">
+									<option value="">None</option>
+									<option value="DECIMAL">Decimal</option>
+									<option value="FRACTIONAL">Fractional</option>
+									<option value="AMERICAN">American</option>
+									<option value="HONG_KONG">Hong Kong</option>
+									<option value="INDONESIAN">Indonesian</option>
+									<option value="MALAY">Malay</option>
+								</select>
+							</div>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+</header>
+	
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1900145493503169" data-ad-slot="6720182176" data-ad-format="auto" data-full-width-responsive="true"></ins>
+
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+
+	<h3><i class="fa fa-list-ol"></i> <span id="tableTitle">ATP Rankings Table 30-12-2024</span></h3>
+	<div id="rankTypeDiv" class="btn-group pull-left no-margin-left margin-right">
+		<select id="rankType" class="form-control" onchange="rankTypeChanged(); reloadRankings()" data-toggle="tooltip" data-placement="top" title="Select ranking type">
+			<optgroup label="ATP">
+				<option value="RANK" selected="selected">ATP Ranking</option>
+				
+			</optgroup><optgroup label="Elo">
+				<option value="ELO_RANK">Elo Ranking</option>
+				
+				<option value="RECENT_ELO_RANK">Recent Elo Ranking</option>
+				
+				<option value="HARD_ELO_RANK" class="bg-surface-H">Hard Elo Ranking</option>
+				
+				<option value="CLAY_ELO_RANK" class="bg-surface-C">Clay Elo Ranking</option>
+				
+				<option value="GRASS_ELO_RANK" class="bg-surface-G">Grass Elo Ranking</option>
+				
+				<option value="CARPET_ELO_RANK" class="bg-surface-P">Carpet Elo Ranking</option>
+				
+				<option value="OUTDOOR_ELO_RANK">Outdoor Elo Ranking</option>
+				
+				<option value="INDOOR_ELO_RANK">Indoor Elo Ranking</option>
+				
+				<option value="SET_ELO_RANK">Set Elo Ranking</option>
+				
+				<option value="GAME_ELO_RANK">Game Elo Ranking</option>
+				
+				<option value="SERVICE_GAME_ELO_RANK">Service Game Elo Ranking</option>
+				
+				<option value="RETURN_GAME_ELO_RANK">Return Game Elo Ranking</option>
+				
+				<option value="TIE_BREAK_ELO_RANK">Tie-Break Elo Ranking</option>
+				
+			</optgroup>
+		</select>
+	</div>
+	<div id="seasonDiv" class="btn-group pull-left margin-right">
+		<select id="season" class="form-control" onchange="seasonChanged(); reloadRankings()" data-toggle="tooltip" data-placement="top" title="Select season">
+			<option value="">Current</option>
+			<option value="2024">2024</option>
+			<option value="2023">2023</option>
+			<option value="2022">2022</option>
+			<option value="2021">2021</option>
+			<option value="2020">2020</option>
+			<option value="2019">2019</option>
+			<option value="2018">2018</option>
+			<option value="2017">2017</option>
+			<option value="2016">2016</option>
+			<option value="2015">2015</option>
+			<option value="2014">2014</option>
+			<option value="2013">2013</option>
+			<option value="2012">2012</option>
+			<option value="2011">2011</option>
+			<option value="2010">2010</option>
+			<option value="2009">2009</option>
+			<option value="2008">2008</option>
+			<option value="2007">2007</option>
+			<option value="2006">2006</option>
+			<option value="2005">2005</option>
+			<option value="2004">2004</option>
+			<option value="2003">2003</option>
+			<option value="2002">2002</option>
+			<option value="2001">2001</option>
+			<option value="2000">2000</option>
+			<option value="1999">1999</option>
+			<option value="1998">1998</option>
+			<option value="1997">1997</option>
+			<option value="1996">1996</option>
+			<option value="1995">1995</option>
+			<option value="1994">1994</option>
+			<option value="1993">1993</option>
+			<option value="1992">1992</option>
+			<option value="1991">1991</option>
+			<option value="1990">1990</option>
+			<option value="1989">1989</option>
+			<option value="1988">1988</option>
+			<option value="1987">1987</option>
+			<option value="1986">1986</option>
+			<option value="1985">1985</option>
+			<option value="1984">1984</option>
+			<option value="1983">1983</option>
+			<option value="1982">1982</option>
+			<option value="1981">1981</option>
+			<option value="1980">1980</option>
+			<option value="1979">1979</option>
+			<option value="1978">1978</option>
+			<option value="1977">1977</option>
+			<option value="1976">1976</option>
+			<option value="1975">1975</option>
+			<option value="1974">1974</option>
+			<option value="1973">1973</option>
+			<option value="1972">1972</option>
+			<option value="1971">1971</option>
+			<option value="1970">1970</option>
+			<option value="1969">1969</option>
+			<option value="1968">1968</option>
+		</select>
+	</div>
+	<div id="dateDiv" class="btn-group pull-left margin-right">
+		<button id="prevDate" type="button" class="pull-left btn btn-default" onclick="prevRankingDate()" data-toggle="tooltip" data-placement="top" title="Previous date">
+			<i class="fa fa-backward"></i>
+		</button>
+		<select id="date" class="form-control pull-left" style="width: 125px" onchange="reloadRankings()" data-toggle="tooltip" data-placement="top" title="Select date"></select>
+		<button id="nextDate" type="button" class="pull-right btn btn-default" onclick="nextRankingDate()" data-toggle="tooltip" data-placement="top" title="Next date">
+			<i class="fa fa-forward"></i>
+		</button>
+	</div>
+	<table id="rankingsTable" class="table table-condensed table-hover table-striped">
+		<thead>
+		<tr>
+			<th data-column-id="rank" data-formatter="rank" data-order="asc" data-width="65">Rank</th>
+			<th data-column-id="bestRank" data-formatter="bestRank" data-width="100">Best Rank</th>
+			<th data-column-id="country" data-formatter="country" data-width="85" data-sortable="false">Country</th>
+			<th data-column-id="name" data-formatter="player" data-width="250" data-sortable="false">Name</th>
+			<th data-column-id="rankDiff" data-formatter="rankDiff" data-width="50" data-align="right" data-header-align="right">+/-</th>
+			<th data-column-id="pointsDiff" data-formatter="pointsDiff" data-width="75" data-align="right" data-header-align="right">Pts. +/-</th>
+			<th data-column-id="points" data-formatter="points" data-width="100" data-align="right" data-header-align="right">Points</th>
+		</tr>
+		</thead>
+	</table>
+	<div id="estimatedRankingInfo" style="display: none">
+		
+	<em><strong>*</strong> Rankings before the first ATP official ranking at 23-08-1973 are estimated</em>
+
+	</div>
+	<div id="eloInfo" style="display: none">
+		
+	<em>
+		<strong>*</strong> <a href="https://en.wikipedia.org/wiki/Elo_rating_system" target="_blank" rel="noopener noreferrer" class="external">Elo rating</a> considers opponent rating as well, meaning wins over quality opponents are worth more than wins over lesser rated players.<br/>
+		Ultimate Tennis Statistics uses sophisticated tennis-customized <a href="#" data-toggle="popover" data-trigger="focus" data-placement="top" data-popover="#eloRatingPopover">Elo rating formula</a>.
+	</em>
+
+	</div>
+	
+	<div class="device-check visible-xs" data-device="xs"></div>
+	<div class="device-check visible-sm" data-device="sm"></div>
+	<div class="device-check visible-md" data-device="md"></div>
+	<div class="device-check visible-lg" data-device="lg"></div>
+	<div class="device-check visible-xl" data-device="xl"></div>
+
+	<footer>
+	<script type="text/javascript">
+		$(function() { initCookiesNotification(); });
+	</script>
+	<br/>
+	<div style="white-space: nowrap">
+		<div style="float: left; margin-right: 15px">
+			<div style="font-size: small; white-space: normal">&copy; 2015-2026 Strange Forest Software, feedback at <a href="mailto:mcekovic@gmail.com" target="_blank" rel="noopener noreferrer">mcekovic@gmail.com</a>, issues at <a href="https://github.com/mcekovic/tennis-crystal-ball/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a></div>
+			<div style="font-size: x-small; font-style: italic; white-space: normal">Powered by open-source software: Linux, PostgreSQL, Java, Spring Boot, available at <a href="https://github.com/mcekovic/tennis-crystal-ball" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+		</div>
+		<a href="/actuator/visitors" class="label label-info label-btn" title="People visiting this site"><i class="fa fa-globe fa-lg"></i></a>
+	</div>
+	<br/>
+	<div id="cookiesNotification" style="position: fixed; left: 0; bottom: 0; width:100%; z-index: 100; text-align: center; background-color: indigo; color: wheat; opacity: 0.9; padding: 10px; display: none">
+		To help personalize content, <span style="color: indianred">Ultimate</span> <span style="color: darkcyan">Tennis</span> <span style="color: royalblue">Statistics</span> uses cookies. By navigating this website, you agree to use cookies. <br class="visible-xs"/><button type="button" class="btn btn-warning margin-left" onclick="agreeToUseCookies()">OK, I agree</button>
+	</div>
+</footer>
+	<div>
+	<div class="hidden" id="eloRatingPopover">
+		<div class="popover-title"><strong>Elo Rating Formula</strong></div>
+		<div class="popover-content">
+			Elo rating is calculated in the <a href="https://en.wikipedia.org/wiki/Elo_rating_system#Theory" target="_blank" rel="noopener noreferrer" class="external">standard way</i></a>:
+			<ul>
+				<li>400 points difference means 90% chance for winning</li>
+				<li>Start rating is 1500 points</li>
+				<li>Minimum is 10 matches</li>
+			</ul>
+			However, highly customized <strong>K-factor</strong> function reflecting tournament level, match round, best-of, walkover and player current rating is used:
+			<ul>
+				<li>K-factor base value is <strong>32</strong></li>
+				<li>Tournament level adjustment is: Grand Slam 100%, Tour Finals 90%, Masters 85%, Olympics 80%, ATP 500 75% and all others 70%</li>
+				<li>Match round adjustment is: Final 100%, Semi-Final 90%, Quarter-Final and Round-Robin 85%, Rounds of 16 and 32 80%, Rounds of 64 and 128 75% and For Bronze Medal 95%</li>
+				<li>Best-of sets adjustment: Best-of-5 100% and Best-of-3 90%</li>
+				<li>Walk-over adjustment: 50%</li>
+				<li>Current rating adjustment (this allows lower ranked players to advance more rapidly, while stabilizes ratings at the top):<br/>
+					<div class="row">
+						<div class="col-sm-6">
+							<strong>1 + 18 / (1 + 2 <sup>(rating - 1500) / 63</sup>)</strong>
+							<ul>
+								<li>For rating of 1500: x 10</li>
+								<li>For rating of 1600: x 5.5</li>
+								<li>For rating of 1800: x 1.64</li>
+								<li>For rating of 2000: x 1.07</li>
+								<li>For rating of 2200: x 1.008</li>
+							</ul>
+						</div>
+						<div class="col-sm-6">
+							<img src="/images/blog/k-factor.png" width="220" height="112" alt="K-factor"/>
+						</div>
+					</div>
+				</li>
+				<li>Each of the above coefficients (tournament level, round, best-of, walkover and current rating) are experimentally and carefully optimized for maximum predictability</li>
+				<li>Recent Elo (reflecting more recent form than classic Elo rating): x 2</li>
+				<li>Surface factor (for Elo ratings by surface and by outdoor/indoor): Depends on the percentage of surface or outdoor/indoor matches in the season</li>
+				<li>Set, Game, Service/Return Game and Tie-Break Elo Ratings K-factor adjustments are work in progress, thus subject to change</li>
+			</ul>
+			<strong>Start rating is 1500</strong> for new players joining the ATP circuit, while for players at the beginning of Open Era start rating is the average Elo rating for the current rank.<br/>
+			<strong>Average Elo ratings</strong> of Top 10/20/50/100/200 as calculated by this formula are guaranteed to be constant over time, even at the beginning of Open Era,
+			thus it is a relatively good indication of comparable player strengths across Eras.<br/>
+			<strong>Not playing penalty</strong> - In original Elo, there is no penalty when players are not playing for longer periods of time.
+			However, after they start playing matches again, the Elo rating obviously does not reflect their current form. To address this, non-playing Elo rating penalty is introduced.
+			Penalty is proportional to the number of days passed since the last match and is using special logistic function with several experimentally tuned parameters for maximum predictability.
+			<br/><br/>
+			<strong>Examples</strong> (upsets make bigger points exchange):
+			<ul>
+				<li>Grand Slam final, rating 2450 d. 2350 (winner had 64% chances of win): [+12, -12] (+12 for winner, -12 for loser)</li>
+				<li>Masters semi-final ratings 2000 d. 2350 (winner had 19% chances of win): [+21, -19]</li>
+				<li>ATP 250 round of 32, rating 2250 d. 1800 (winner had 93% chances of win): [+1, -2]</li>
+			</ul>
+		</div>
+	</div>
+</div>
+</body>
+</html>
