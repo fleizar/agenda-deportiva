@@ -434,7 +434,7 @@ Siete fases. El motor va antes que la app porque es donde está el riesgo: tras 
 
 ### Fase 6 · Extras y entrega
 
-**Estado (9/12/2026): hecha.** `motor/ics.py` publica `agenda.ics` (UTC, UID estable, aviso de 60 min, sin hora = día completo); widget Glance 1.1.1; tarjeta de permiso de avisos y estado «N avisos programados» en Ajustes; `docs/DESDE-EL-MOVIL.md`; rama `muestras` borrada (los sondeos la recrean); versión 1.0.0.
+**Estado (9/12/2026): hecha.** `motor/ics.py` publica `agenda.ics` (UTC, UID estable, aviso de 60 min, sin hora = día completo); widget Glance 1.1.1; tarjeta de permiso de avisos y estado «N avisos programados» en Ajustes; `docs/DESDE-EL-MOVIL.md`; rama `muestras` pendiente de borrar a mano en GitHub (el entorno de Claude no puede; los sondeos la recrean si hace falta); versión 1.0.0.
 
 1. `agenda.ics` en la rama `datos` e instrucciones para suscribirse desde Google Calendar.
 2. Widget «Próximo partido» con Glance.

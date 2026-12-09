@@ -14,7 +14,7 @@ app/                 proyecto Android                      [fase 4 en adelante]
 docs/                PLAN.md, ESPECIFICACION-ORIGINAL.md, FUENTES.md
 ```
 
-Ramas: `main` (código), `datos` (salida del motor) y, solo cuando se regenera con los sondeos, `muestras` (volcado de las fuentes; se borró en la fase 6, ver [DESDE-EL-MOVIL.md](docs/DESDE-EL-MOVIL.md)).
+Ramas: `main` (código), `datos` (salida del motor) y, solo cuando se regenera con los sondeos, `muestras` (volcado de las fuentes; hay que borrarla a mano al terminar la fase 6, ver [DESDE-EL-MOVIL.md](docs/DESDE-EL-MOVIL.md)).
 
 ## Estado
 
@@ -50,4 +50,4 @@ Prueba con la guía entera de dobleM (95 MB, no se guarda en el repositorio): `A
 
 Producción (`.github/workflows/motor.yml`): cron `23 * * * *` (UTC; futbolenlatv, ESPN y Euroliga solo se descargan si su dato guardado tiene más de 2 h 45 min, la guía de TV en cada ejecución) más ejecución manual (con `forzar` ignora el intervalo). Descarga la rama `datos` anterior como caché: un JSON compacto por fuente con su último resultado ya procesado (nunca el HTML, las respuestas de las API ni la guía de TV enteros, porque la rama es pública) y, para la guía de dobleM, el ETag / Last-Modified y solo sus programas filtrados; si una fuente falla se reutiliza ese resultado (72 h como máximo) y queda con `ok: false` en `sources`, pasa `pytest`, ejecuta el motor, valida el JSON (`python -m motor.validar`), escribe el resumen en el panel de Actions (`python -m motor.resumen`) y sube la rama huérfana `datos`. Para simular la caída de una fuente: ejecución manual con `falla_fuente=futbolenlatv` (o la variable `FALLA_FUENTE`). `reactivar.yml` vuelve a activar `motor.yml` una vez al mes.
 
-Para regenerar las muestras de las fuentes (la rama `muestras` ya no existe): pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».
+Para regenerar las muestras de las fuentes (la rama `muestras` se borra al cerrar el proyecto): pestaña Actions, «Sondeo de fuentes (fase 0)», «Run workflow».

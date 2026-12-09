@@ -73,7 +73,7 @@ Si revocas o caduca el token, el trabajo empezará a dar 401: crea otro y cámbi
 
 ## 9. Regenerar la rama `muestras`
 
-La rama `muestras` (volcado de las fuentes, con HTML de terceros) se ha borrado al terminar el proyecto. Solo hace falta para reprogramar un lector cuando una fuente cambia de formato. Para recrearla:
+La rama `muestras` (volcado de las fuentes, con HTML de terceros) se borra al terminar el proyecto (desde GitHub: pestaña Code › Branches › papelera junto a `muestras`). Solo hace falta para reprogramar un lector cuando una fuente cambia de formato. Para recrearla:
 
 - «Sondeo de fuentes (fase 0)» (`sondeo.yml`): la reconstruye entera (push forzado).
 - «Sondeo de clasificaciones» (`sondeo-clasificaciones.yml`) y «Sondeo de escudos» (`sondeo-escudos.yml`) añaden su carpeta; si la rama no existe, la crean.
