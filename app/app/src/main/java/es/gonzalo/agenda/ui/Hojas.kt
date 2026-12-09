@@ -323,10 +323,9 @@ private fun FilaCompacta(e: EventoUi, datos: DatosVista, ahora: Instant, onClick
     val (entL, entV) = e.entidades(datos.entidades)
     val color = colorEntidad(e.ev.entityId)
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Extras.s1).clickable(onClick = onClick).height(IntrinsicSize.Min),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Extras.s1).clickable(onClick = onClick).franja(color),
     ) {
-        Box(Modifier.padding(vertical = 12.dp).width(5.dp).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(color))
-        Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(start = 17.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.width(64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(if (e.tbd) "—" else e.hora.texto(), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 if (e.tbd) Text("por confirmar", color = Extras.aviso, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)

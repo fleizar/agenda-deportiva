@@ -338,10 +338,9 @@ fun TarjetaPartido(e: EventoUi, datos: DatosVista, ahora: Instant, onEvento: (St
     val (entL, entV) = e.entidades(datos.entidades)
     val color = colorEntidad(e.ev.entityId)
     Row(
-        Modifier.fillMaxWidth().clip(forma).background(Extras.s1).clickable { onEvento(e.ev.id) }.height(IntrinsicSize.Min),
+        Modifier.fillMaxWidth().clip(forma).background(Extras.s1).clickable { onEvento(e.ev.id) }.franja(color),
     ) {
-        Box(Modifier.padding(start = 0.dp, top = 12.dp, bottom = 12.dp).width(5.dp).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(color))
-        Row(Modifier.padding(start = 12.dp, end = 14.dp, top = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(start = 17.dp, end = 14.dp, top = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.width(78.dp)) {
                 if (e.tbd) {
                     Text("Por confirmar", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)

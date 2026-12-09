@@ -69,6 +69,16 @@ fun Modifier.bordeDiscontinuo(color: Color, radio: Dp, grosor: Dp = 1.5.dp): Mod
     )
 }
 
+/** Franja vertical de color a la izquierda de una tarjeta (la de la entidad). */
+fun Modifier.franja(color: Color): Modifier = drawBehind {
+    drawRoundRect(
+        color = color,
+        topLeft = androidx.compose.ui.geometry.Offset(0f, 12.dp.toPx()),
+        size = androidx.compose.ui.geometry.Size(5.dp.toPx(), (size.height - 24.dp.toPx()).coerceAtLeast(0f)),
+        cornerRadius = CornerRadius(3.dp.toPx()),
+    )
+}
+
 fun iconoDeporte(deporte: String): ImageVector = when (deporte) {
     "basketball" -> Icons.Rounded.SportsBasketball
     "tennis" -> Icons.Rounded.SportsTennis
