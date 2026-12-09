@@ -79,8 +79,8 @@ private fun esquemaClaro(): ColorScheme {
     val hsv = FloatArray(3)
     AColor.RGBToHSV((Semilla.red * 255).toInt(), (Semilla.green * 255).toInt(), (Semilla.blue * 255).toInt(), hsv)
     val desplazada = Color.hsv((hsv[0] + 65f) % 360f, hsv[1], hsv[2])
-    val base = dynamicColorScheme(Semilla, false)
-    val alt = dynamicColorScheme(desplazada, false)
+    val base = dynamicColorScheme(Semilla, false, false)
+    val alt = dynamicColorScheme(desplazada, false, false)
     return base.copy(
         tertiary = alt.primary, onTertiary = alt.onPrimary,
         tertiaryContainer = alt.primaryContainer, onTertiaryContainer = alt.onPrimaryContainer,
