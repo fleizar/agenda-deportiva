@@ -1,0 +1,40 @@
+name: Sondeo de clasificaciones (fase 4b)
+
+# Solo manual. Descarga una vez las fuentes de clasificaciones y las deja en la rama `muestras` (carpeta clasificaciones/).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sondeo
+  cancel-in-progress: false
+
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        env:
+          SALIDA: ${{ runner.temp }}/clasif
+        run: bash .github/scripts/sondeo_clasif.sh
+      - name: Añadir a la rama `muestras` (sin borrar lo que ya hay)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" clone -q --branch muestras "https://github.com/${REPO}.git" "$RUNNER_TEMP/m"
+          rm -rf "$RUNNER_TEMP/m/clasificaciones"; mkdir -p "$RUNNER_TEMP/m/clasificaciones"
+          cp -r "$RUNNER_TEMP/clasif/." "$RUNNER_TEMP/m/clasificaciones/"
+          cat "$RUNNER_TEMP/clasif/informe.tsv" >> "$GITHUB_STEP_SUMMARY" || true
+          cd "$RUNNER_TEMP/m"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sondeo de clasificaciones ($(date -u +%Y-%m-%dT%H:%M:%SZ))" || exit 0
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" push "https://github.com/${REPO}.git" HEAD:refs/heads/muestras
