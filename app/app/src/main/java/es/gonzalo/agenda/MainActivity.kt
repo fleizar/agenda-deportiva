@@ -8,6 +8,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +46,11 @@ class MainActivity : ComponentActivity() {
                 onDispose { }
             }
             AgendaTema(oscuro = oscuro) {
-                AgendaRoot(abrirEvento = eventoDesdeAviso.value, onEventoAbierto = { eventoDesdeAviso.value = null })
+                // Surface raíz: fija el color de texto por defecto (onBackground) para todo el árbol.
+                // Sin ella, los Text sin color explícito salen negros también en modo oscuro.
+                Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
+                    AgendaRoot(abrirEvento = eventoDesdeAviso.value, onEventoAbierto = { eventoDesdeAviso.value = null })
+                }
             }
         }
     }
