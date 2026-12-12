@@ -1,0 +1,163 @@
+{
+  "generated_utc": "2026-12-12T04:22:39Z",
+  "sources": {
+    "futbolenlatv": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 99,
+      "error": null,
+      "aviso": "2 etiquetas de canal sin mapear: LaLiga TV M2, Orange Fútbol 1 (107)",
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": [
+        "LaLiga TV M2",
+        "Orange Fútbol 1 (107)"
+      ]
+    },
+    "espn": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 50,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "euroliga": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 38,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "epg_doblem": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 3817,
+      "error": null,
+      "aviso": null,
+      "epg_generated": "2026-12-11T19:47:00Z",
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_laliga": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 20,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_champions": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 36,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_liga_endesa": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 18,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_euroliga": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 20,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "ranking_atp": {
+      "ok": true,
+      "last_ok_utc": "2026-12-12T04:22:39Z",
+      "events": 100,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    }
+  },
+  "cache": [
+    {
+      "fuente": "futbolenlatv",
+      "recurso": "futbolenlatv",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "espn",
+      "recurso": "espn",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "euroliga",
+      "recurso": "euroliga",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "epg_doblem",
+      "recurso": "epg_doblem",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_laliga",
+      "recurso": "clasif_laliga",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_champions",
+      "recurso": "clasif_champions",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_liga_endesa",
+      "recurso": "clasif_liga_endesa",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_euroliga",
+      "recurso": "clasif_euroliga",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    },
+    {
+      "fuente": "ranking_atp",
+      "recurso": "ranking_atp",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-12T04:22:39Z",
+      "error": null
+    }
+  ]
+}
