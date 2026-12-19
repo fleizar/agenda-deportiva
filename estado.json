@@ -1,0 +1,162 @@
+{
+  "generated_utc": "2026-12-19T06:31:03Z",
+  "sources": {
+    "futbolenlatv": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T06:31:03Z",
+      "events": 93,
+      "error": null,
+      "aviso": "1 etiquetas de canal sin mapear: Orange Fútbol 1 (107)",
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": [
+        "Orange Fútbol 1 (107)"
+      ]
+    },
+    "espn": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T06:31:03Z",
+      "events": 48,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "euroliga": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T06:31:03Z",
+      "events": 38,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "epg_doblem": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T06:31:03Z",
+      "events": 3688,
+      "error": null,
+      "aviso": null,
+      "epg_generated": "2026-12-18T19:48:00Z",
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_laliga": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T00:43:23Z",
+      "events": 1,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_champions": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T00:43:23Z",
+      "events": 1,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_liga_endesa": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T00:43:23Z",
+      "events": 1,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_euroliga": {
+      "ok": true,
+      "last_ok_utc": "2026-12-19T00:43:23Z",
+      "events": 1,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "ranking_atp": {
+      "ok": true,
+      "last_ok_utc": "2026-12-18T16:23:23Z",
+      "events": 1,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    }
+  },
+  "cache": [
+    {
+      "fuente": "futbolenlatv",
+      "recurso": "futbolenlatv",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-19T06:31:03Z",
+      "error": null
+    },
+    {
+      "fuente": "espn",
+      "recurso": "espn",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-19T06:31:03Z",
+      "error": null
+    },
+    {
+      "fuente": "euroliga",
+      "recurso": "euroliga",
+      "estado": "descargado",
+      "fetched_utc": "2026-12-19T06:31:03Z",
+      "error": null
+    },
+    {
+      "fuente": "epg_doblem",
+      "recurso": "epg_doblem",
+      "estado": "sin_cambios",
+      "fetched_utc": "2026-12-19T06:31:03Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_laliga",
+      "recurso": "clasif_laliga",
+      "estado": "reutilizada",
+      "fetched_utc": "2026-12-19T00:43:23Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_champions",
+      "recurso": "clasif_champions",
+      "estado": "reutilizada",
+      "fetched_utc": "2026-12-19T00:43:23Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_liga_endesa",
+      "recurso": "clasif_liga_endesa",
+      "estado": "reutilizada",
+      "fetched_utc": "2026-12-19T00:43:23Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_euroliga",
+      "recurso": "clasif_euroliga",
+      "estado": "reutilizada",
+      "fetched_utc": "2026-12-19T00:43:23Z",
+      "error": null
+    },
+    {
+      "fuente": "ranking_atp",
+      "recurso": "ranking_atp",
+      "estado": "reutilizada",
+      "fetched_utc": "2026-12-18T16:23:23Z",
+      "error": null
+    }
+  ]
+}
