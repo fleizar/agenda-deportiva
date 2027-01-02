@@ -1,0 +1,176 @@
+{
+  "generated_utc": "2027-01-02T15:32:46Z",
+  "sources": {
+    "futbolenlatv": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 86,
+      "error": null,
+      "aviso": "3 etiquetas de canal sin mapear: La 1 TVE, La 2 Cat, Orange Fútbol 1 (107)",
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": [
+        "La 1 TVE",
+        "La 2 Cat",
+        "Orange Fútbol 1 (107)"
+      ]
+    },
+    "espn": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 46,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "euroliga": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 38,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "epg_doblem": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 3800,
+      "error": null,
+      "aviso": "1 partidos con la hora de la guía distinta a la del calendario",
+      "epg_generated": "2027-01-02T11:48:00Z",
+      "discrepancias": [
+        {
+          "event_id": "evt_20270103_baskonia_liga_endesa_barca_basket",
+          "calendar_utc": "2027-01-03T18:00:00Z",
+          "guide_start_utc": "2027-01-03T17:30:00Z",
+          "guide_madrid": "18:30",
+          "action": "marcada_estimada",
+          "reason": null,
+          "channels": [
+            "dazn_baloncesto"
+          ]
+        }
+      ],
+      "unmapped_labels": []
+    },
+    "clasif_laliga": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 20,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_champions": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 36,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_liga_endesa": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 18,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "clasif_euroliga": {
+      "ok": true,
+      "last_ok_utc": "2027-01-02T15:32:46Z",
+      "events": 20,
+      "error": null,
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    },
+    "ranking_atp": {
+      "ok": false,
+      "last_ok_utc": "2027-01-01T02:55:18Z",
+      "events": 1,
+      "error": "ErrorFuente: la respuesta de ESPN no trae `rankings` (datos de la caché del 2027-01-01T02:55:18Z)",
+      "aviso": null,
+      "epg_generated": null,
+      "discrepancias": [],
+      "unmapped_labels": []
+    }
+  },
+  "cache": [
+    {
+      "fuente": "futbolenlatv",
+      "recurso": "futbolenlatv",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "espn",
+      "recurso": "espn",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "euroliga",
+      "recurso": "euroliga",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "epg_doblem",
+      "recurso": "epg_doblem",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_laliga",
+      "recurso": "clasif_laliga",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_champions",
+      "recurso": "clasif_champions",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_liga_endesa",
+      "recurso": "clasif_liga_endesa",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "clasif_euroliga",
+      "recurso": "clasif_euroliga",
+      "estado": "descargado",
+      "fetched_utc": "2027-01-02T15:32:46Z",
+      "error": null
+    },
+    {
+      "fuente": "ranking_atp",
+      "recurso": "ranking_atp",
+      "estado": "caché por fallo",
+      "fetched_utc": "2027-01-01T02:55:18Z",
+      "error": "ErrorFuente: la respuesta de ESPN no trae `rankings`"
+    }
+  ]
+}
